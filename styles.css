@@ -3,7 +3,7 @@
    Shared components live in assets/css/componentes.css.
 
    La cabecera tipo catálogo, las anclas de módulo y las tarjetas
-   grandes (.tarjeta / .tarjeta--money / .tarjeta--goals) viven en
+   grandes (.card-tile / .card-tile--money / .card-tile--goals) viven en
    componentes.css §3.X (estilo Routime). Aquí solo lo genuinamente
    específico de Okeymoney. ========================================================================== */
 
@@ -21,7 +21,7 @@
    The shared cards intentionally stay generous on larger screens, but their
    desktop minimum widths make almost every mobile grid a single long column. */
 @media (max-width: 640px) {
-  .anclas-modulo {
+  .anchor-modules {
     justify-content: flex-start;
     flex-wrap: wrap;
     overflow-x: visible;
@@ -29,10 +29,10 @@
     padding: 0 0 var(--espacio-3);
   }
 
-  .anclas-modulo .ancla-modulo { flex: 1 1 auto; justify-content: center; }
-  .anclas-modulo .ancla-modulo { min-width: 0; max-width: 100%; }
+  .anchor-modules .anchor-module { flex: 1 1 auto; justify-content: center; }
+  .anchor-modules .anchor-module { min-width: 0; max-width: 100%; }
 
-  .modulos { gap: var(--espacio-3); }
+  .modules { gap: var(--espacio-3); }
   .learning-block {
     gap: var(--espacio-3);
     padding: var(--espacio-3) var(--espacio-2) var(--espacio-4);
@@ -42,7 +42,7 @@
   .learning-block h2 { font-size: var(--texto-500); }
   .learning-block__intro { font-size: var(--texto-200); }
   .subgroup-nav { gap: var(--espacio-1); margin-block: var(--espacio-2); }
-  .subgroup-nav .ancla-modulo {
+  .subgroup-nav .anchor-module {
     min-height: 44px;
     padding: var(--espacio-1) var(--espacio-2);
     font-size: var(--texto-200);
@@ -50,27 +50,27 @@
 
   .activity-modules { gap: var(--espacio-3); margin-block: var(--espacio-2) var(--espacio-3); }
   .activity-module h3 { margin-bottom: var(--espacio-2); }
-  .grid-tarjetas,
+  .grid-cards-large,
   .didactic-grid,
   .simulation-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--espacio-2);
   }
 
-  .tarjeta,
+  .card-tile,
   .activity-card {
     min-height: 124px;
     padding: var(--espacio-2);
     gap: 4px;
   }
 
-  .tarjeta .picto,
-  .activity-card .picto { font-size: 36px; }
-  .tarjeta .nombre { font-size: var(--texto-300); }
-  .tarjeta .detalle { font-size: var(--texto-200); }
-  .tarjeta--money .tarjeta__nombre { font-size: var(--texto-500); }
+  .card-tile .pictogram,
+  .activity-card .pictogram { font-size: 36px; }
+  .card-tile .name { font-size: var(--texto-300); }
+  .card-tile .detail { font-size: var(--texto-200); }
+  .card-tile--money .card-tile__name { font-size: var(--texto-500); }
   .topic-card { min-height: 150px; }
-  .topic-card .picto { margin-bottom: var(--espacio-1); }
+  .topic-card .pictogram { margin-bottom: var(--espacio-1); }
   .topic-card__title { font-size: var(--texto-300); }
   .topic-card__detail { font-size: var(--texto-200); }
 
@@ -94,7 +94,7 @@
 .activity-modules { display: grid; gap: 40px; margin-block: 24px 40px; }
 .activity-module h3 { color: var(--acento); border-left: 8px solid var(--acento); padding-left: 12px; margin-bottom: 16px; }
 .activity-card { min-height: 170px; border: 3px solid var(--acento-suave); text-align: center; }
-.activity-card .picto { font-size: 60px; }
+.activity-card .pictogram { font-size: 60px; }
 .activity-card:hover, .activity-card:focus-visible { border-color: var(--acento); }
 .catalog-heading { grid-column: 1 / -1; margin-block: 24px 16px; }
 .lesson-steps { padding-left: 28px; }
@@ -128,7 +128,7 @@
   .activity-modules { gap: var(--espacio-3); margin-block: var(--espacio-2) var(--espacio-3); }
   .activity-module h3 { margin-bottom: var(--espacio-2); }
   .activity-card { min-height: 124px; }
-  .activity-card .picto { font-size: 36px; }
+  .activity-card .pictogram { font-size: 36px; }
   .subgroup-nav { gap: var(--espacio-1); margin-block: var(--espacio-2); }
   .practice-summary { padding: var(--espacio-3); margin-block: var(--espacio-2); }
 }

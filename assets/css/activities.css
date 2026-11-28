@@ -3,8 +3,8 @@
 
    Phase 3 audit (TODO.md §5.3): every selector that duplicated a
    component in `assets/css/componentes.css` has been removed. The
-   shared components (`.feedback`, `.wallet-chip`, `.opcion-btn`,
-   `.hint`, `.actividad-header`, `.options`, `.scene`, `.agent`)
+   shared components (`.feedback`, `.wallet-chip`, `.option-btn`,
+   `.hint`, `.activity-header`, `.options`, `.scene`, `.agent`)
    are now sourced exclusively from `componentes.css`. This file
    keeps ONLY the rules that are genuinely activity-mechanic specific
    and would not belong in the shared components layer.
@@ -17,7 +17,7 @@
    rhythm below applies to every tool so the explanation, example, question
    and choices read as separate moments.
    -------------------------------------------------------------------------- */
-.actividad {
+.activity {
   --acento: var(--acento-3);
   --acento-suave: var(--acento-3-suave);
   max-width: var(--contenedor-lectura);
@@ -28,22 +28,22 @@
 
 /* The activity page wraps its <main> in .container (the page footer shares that
    column); the activity keeps its own top space, so the wrapper adds none. */
-.container:has(> .actividad) {
+.container:has(> .activity) {
   padding-top: 0;
 }
 
 /* The activity's content column takes the activity's own gutters, not a second set. */
-.actividad > .suite-body {
+.activity > .suite-body {
   padding-inline: 0;
 }
 
 /* The activity block is centred by the shared suite header (suite-chrome block).
    This app only sets the space under the header row. */
-.actividad .suite-chrome-header:has(> .suite-chrome-activity) {
+.activity .suite-chrome-header:has(> .suite-chrome-activity) {
   margin-bottom: var(--espacio-7);
 }
 
-.actividad .suite-chrome-activity .back-link {
+.activity .suite-chrome-activity .back-link {
   width: auto;
   min-height: var(--tocable);
   padding: 0;
@@ -54,30 +54,30 @@
   font-weight: var(--peso-fuerte);
 }
 
-.actividad .suite-chrome-activity .back-link:hover {
+.activity .suite-chrome-activity .back-link:hover {
   border-color: transparent;
   color: var(--texto-primario);
 }
 
-.actividad .suite-chrome-activity h1 {
+.activity .suite-chrome-activity h1 {
   font-size: clamp(1.4rem, 2.8vw, 2rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 
-.actividad .suite-chrome-activity .practice-tokens {
+.activity .suite-chrome-activity .practice-tokens {
   min-height: var(--tocable);
   padding: var(--espacio-2) var(--espacio-3);
   border: 1px solid var(--acento-suave);
 }
 
-.actividad .suite-chrome-activity .practice-tokens::before {
+.activity .suite-chrome-activity .practice-tokens::before {
   content: "🪙";
   font-family: inherit;
   font-size: 1em;
 }
 
-.actividad-objetivo {
+.activity-objective {
   margin: 0 0 var(--espacio-7);
   padding: var(--espacio-4) var(--espacio-5);
   border-left: 4px solid var(--acento);
@@ -88,7 +88,7 @@
   line-height: var(--linea-base);
 }
 
-.actividad .instruction {
+.activity .instruction {
   max-width: var(--contenedor-lectura);
   margin: var(--espacio-7) auto var(--espacio-4);
   color: var(--texto-primario);
@@ -98,7 +98,7 @@
   text-align: center;
 }
 
-.actividad > .scene {
+.activity > .scene {
   min-height: calc(var(--tocable-xl) + var(--espacio-8));
   margin: 0;
   padding: var(--espacio-7) var(--espacio-6);
@@ -107,33 +107,33 @@
   box-shadow: var(--sombra-2);
 }
 
-.actividad > .scene > p {
+.activity > .scene > p {
   margin: var(--espacio-2) 0;
   color: var(--texto-primario);
   font-size: var(--texto-400);
   line-height: var(--linea-base);
 }
 
-.actividad > .options {
+.activity > .options {
   display: grid;
   gap: var(--espacio-4);
   margin: var(--espacio-6) auto 0;
 }
 
-.actividad > .options .btn,
-.actividad > .options .opcion-btn {
+.activity > .options .btn,
+.activity > .options .option-btn {
   width: 100%;
 }
 
-.actividad .actividad-cta .btn {
+.activity .activity-cta .btn {
   max-width: var(--contenedor-lectura);
 }
 
-/* Activity option button — only the .correct / .animo state colours
+/* Activity option button — only the .correct / .encouraged state colours
    remain, which encode Socratic feedback per activity (Apptonomia-style
    state colours, not a generic component). The shared .btn component
    already provides size, padding, focus ring, transitions. */
-.opcion-btn {
+.option-btn {
   min-height: var(--tocable-lg);
   padding: var(--espacio-4);
   background: var(--superficie-1);
@@ -147,39 +147,39 @@
               background var(--motion-rapida) var(--ease-suave),
               transform var(--motion-rapida) var(--ease-suave);
 }
-.opcion-btn:hover { border-color: var(--acento); }
-.opcion-btn:active { transform: scale(0.98); }
-.opcion-btn.correct {
+.option-btn:hover { border-color: var(--acento); }
+.option-btn:active { transform: scale(0.98); }
+.option-btn.correct {
   border-color: var(--exito);
   background: var(--acento-suave);
 }
-.opcion-btn.animo {
+.option-btn.encouraged {
   border-color: var(--aliento);
   background: rgba(192, 86, 33, 0.18);      /* aliento suave (light) */
 }
-.opcion-btn:disabled { cursor: default; }
+.option-btn:disabled { cursor: default; }
 
 /* The activity opens with a short explanation and example before the
    understanding check. Keep this block visually separate from the choices. */
-.actividad-didactica {
+.activity-didactic {
   width: 100%;
   max-width: var(--contenedor-lectura);
   margin: 0 auto;
   text-align: left;
 }
-.actividad-didactica h2 {
+.activity-didactic h2 {
   margin: 0 0 var(--espacio-3);
   color: var(--acento);
   font-size: var(--texto-500);
   line-height: var(--linea-apretada);
 }
-.actividad-didactica > p:not(.actividad-didactica__example) {
+.activity-didactic > p:not(.activity-didactic__example) {
   margin: 0;
   color: var(--texto-secundario);
   font-size: var(--texto-400);
   line-height: var(--linea-base);
 }
-.actividad-didactica__example {
+.activity-didactic__example {
   margin: var(--espacio-5) 0 0;
   padding: var(--espacio-4) var(--espacio-5);
   border-left: 4px solid var(--acento);
@@ -189,27 +189,27 @@
   font-size: var(--texto-400);
   line-height: var(--linea-base);
 }
-.actividad-didactica__example strong {
+.activity-didactic__example strong {
   color: var(--acento);
 }
-.actividad-presentacion {
+.activity-presentation {
   margin-top: var(--espacio-6);
   padding-top: var(--espacio-5);
   border-top: 1px solid var(--borde);
 }
-.actividad-presentacion__title {
+.activity-presentation__title {
   margin: 0 0 var(--espacio-4);
   color: var(--texto-primario);
   font-size: var(--texto-300);
   font-weight: var(--peso-fuerte);
 }
-.actividad-presentacion__list {
+.activity-presentation__list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
   gap: var(--espacio-4);
   align-items: start;
 }
-.actividad-presentacion__item {
+.activity-presentation__item {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -218,7 +218,7 @@
   font-size: var(--texto-200);
   text-align: center;
 }
-.actividad-dinero {
+.activity-money {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -226,30 +226,30 @@
   gap: var(--espacio-4);
   max-width: var(--contenedor-lectura);
 }
-.actividad-equivalente,
-.actividad-cambio__amount {
+.activity-equivalent,
+.activity-change__amount {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--espacio-3);
 }
-.actividad-equivalente__label,
-.actividad-cambio__label {
+.activity-equivalent__label,
+.activity-change__label {
   color: var(--texto-secundario);
   font-size: var(--texto-300);
   font-weight: var(--peso-fuerte);
 }
-.actividad-cambio {
+.activity-change {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: var(--espacio-7);
 }
-.actividad-cambio__amount + .actividad-cambio__amount {
+.activity-change__amount + .activity-change__amount {
   position: relative;
 }
-.actividad-cambio__amount + .actividad-cambio__amount::before {
+.activity-change__amount + .activity-change__amount::before {
   content: "−";
   position: absolute;
   left: calc(var(--espacio-7) * -0.75);
@@ -258,7 +258,7 @@
   font-size: var(--texto-500);
   font-weight: var(--peso-medio);
 }
-.actividad-didactica__start {
+.activity-didactic__start {
   display: block;
   width: min(100%, var(--contenedor-lectura));
   min-height: var(--tocable-lg);
@@ -275,53 +275,53 @@
   text-align: center;
 }
 
-.actividad-cta {
+.activity-cta {
   display: flex;
   justify-content: center;
   margin-top: var(--espacio-7);
 }
 
 @media (max-width: 640px) {
-  .actividad {
+  .activity {
     padding-top: var(--espacio-3);
   }
 
-  .actividad .suite-chrome-activity {
+  .activity .suite-chrome-activity {
     row-gap: var(--espacio-2);
     margin-bottom: var(--espacio-3);
   }
 
-  .actividad .suite-chrome-activity h1 {
+  .activity .suite-chrome-activity h1 {
     font-size: clamp(1.3rem, 6vw, 1.6rem);
   }
 
-  .actividad-objetivo {
+  .activity-objective {
     margin-bottom: var(--espacio-3);
     padding: var(--espacio-3);
     font-size: var(--texto-300);
   }
 
-  .actividad .instruction {
+  .activity .instruction {
     margin: var(--espacio-3) auto var(--espacio-2);
     font-size: var(--texto-400);
   }
 
-  .actividad > .scene {
+  .activity > .scene {
     min-height: 120px;
     padding: var(--espacio-3) var(--espacio-2);
   }
 
-  .actividad > .scene > p {
+  .activity > .scene > p {
     margin: var(--espacio-1) 0;
     font-size: var(--texto-300);
   }
 
-  .actividad > .options {
+  .activity > .options {
     gap: var(--espacio-2);
     margin-top: var(--espacio-3);
   }
 
-  .actividad > .options .opcion-btn {
+  .activity > .options .option-btn {
     min-height: 76px;
     padding: var(--espacio-3) var(--espacio-2);
     font-size: var(--texto-400);
@@ -329,18 +329,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .opcion-btn:active { transform: none; }
+  .option-btn:active { transform: none; }
 }
 
 /* Quiet orientation, using the existing suite typography and spacing. */
-.actividad-progress {
+.activity-progress {
   display: flex;
   align-items: center;
   gap: var(--espacio-2);
   margin-block: var(--espacio-3);
 }
 
-.actividad-progress progress {
+.activity-progress progress {
   flex: 1;
   width: 100%;
   height: 14px;
@@ -351,9 +351,9 @@
   background: var(--color-border, #D8D2C8);
   accent-color: var(--acento);
 }
-.actividad-progress progress::-webkit-progress-bar { background: var(--color-border, #D8D2C8); }
-.actividad-progress progress::-webkit-progress-value,
-.actividad-progress progress::-moz-progress-bar {
+.activity-progress progress::-webkit-progress-bar { background: var(--color-border, #D8D2C8); }
+.activity-progress progress::-webkit-progress-value,
+.activity-progress progress::-moz-progress-bar {
   background-color: var(--acento, var(--accent, #2E7D32));
   background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px);
 }

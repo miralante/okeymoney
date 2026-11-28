@@ -17,5 +17,5 @@
   color: var(--texto-secundario);
 }
 
-.token-grande { width: 96px; height: 96px; font-size: 22px; }
-.token-grande.note { min-width: 144px; height: 80px; font-size: 22px; }
+.token-large { width: 96px; height: 96px; font-size: 22px; }
+.token-large.note { min-width: 144px; height: 80px; font-size: 22px; }

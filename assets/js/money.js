@@ -12,8 +12,8 @@
    currency; each currency exposes only the subset that makes sense for
    it (e.g. € does not include 25¢, $ does not include 2€ or 20€).
 
-   CSS classes (.money-token, .coin, .note, .money-c5 … .money-n50,
-   .money-c1us … .money-n100us) live in assets/css/components.css.
+   CSS classes (.money-token, .coin, .note, .money-coin-5 … .money-note-50,
+   .money-coin-1-us … .money-note-100-us) live in assets/css/components.css.
    Load after feedback.js, before strings.<locale>.js.
    ========================================================================== */
 (function () {
@@ -80,7 +80,7 @@
   }
 
   function kindFromCss(css) {
-    return /^money-n/.test(css) ? 'note' : 'coin';
+    return /^money-note-/.test(css) ? 'note' : 'coin';
   }
 
   function label(cents) {

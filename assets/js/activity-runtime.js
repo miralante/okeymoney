@@ -109,25 +109,25 @@
       }
 
       explain.innerHTML =
-        '<div class="actividad-didactica">' +
+        '<div class="activity-didactic">' +
           '<h2>' + App.utils.escapeHtml(App.i18n.t('didacticTitle')) + '</h2>' +
           '<p>' + App.utils.escapeHtml(App.i18n.t('didacticBody')) + '</p>' +
-          '<p class="actividad-didactica__example"><strong>' +
+          '<p class="activity-didactic__example"><strong>' +
             App.utils.escapeHtml(App.i18n.t('didacticExampleLabel')) +
             ':</strong> ' + App.utils.escapeHtml(App.i18n.t('didacticExample')) + '</p>' +
         '</div>';
       if (opts.moneyPresentation && opts.moneyPresentation.length) {
         var presentation = document.createElement('div');
-        presentation.className = 'actividad-presentacion';
+        presentation.className = 'activity-presentation';
         var presentationTitle = document.createElement('p');
-        presentationTitle.className = 'actividad-presentacion__title';
+        presentationTitle.className = 'activity-presentation__title';
         presentationTitle.textContent = App.i18n.t(opts.presentationLabelKey || 'didacticTitle');
         presentation.appendChild(presentationTitle);
         var presentationList = document.createElement('div');
-        presentationList.className = 'actividad-presentacion__list';
+        presentationList.className = 'activity-presentation__list';
         opts.moneyPresentation.forEach(function (cents) {
           var item = document.createElement('div');
-          item.className = 'actividad-presentacion__item';
+          item.className = 'activity-presentation__item';
           var token = App.money.createToken(cents);
           item.appendChild(token);
           var label = document.createElement('span');
@@ -141,11 +141,11 @@
           presentationList.appendChild(item);
         });
         presentation.appendChild(presentationList);
-        explain.querySelector('.actividad-didactica').appendChild(presentation);
+        explain.querySelector('.activity-didactic').appendChild(presentation);
       }
       if (explain !== escena) escena.innerHTML = '';
       opciones.innerHTML =
-        '<button type="button" class="btn actividad-didactica__start" id="btnStartActivity">' +
+        '<button type="button" class="btn activity-didactic__start" id="btnStartActivity">' +
           App.utils.escapeHtml(App.i18n.t('didacticContinue')) +
         '</button>';
       $('#btnStartActivity').addEventListener('click', function () {
@@ -262,10 +262,10 @@
 
     function renderMoneyGroup(container, pieces, className) {
       var group = document.createElement('div');
-      group.className = className || 'actividad-dinero';
+      group.className = className || 'activity-money';
       (pieces || []).forEach(function (cents) {
         var token = App.money.createToken(cents);
-        token.classList.add('token-grande');
+        token.classList.add('token-large');
         group.appendChild(token);
       });
       container.appendChild(group);
@@ -273,18 +273,18 @@
 
     function renderMoneyAmount(container, labelKey, cents) {
       var block = document.createElement('div');
-      block.className = 'actividad-cambio__amount';
+      block.className = 'activity-change__amount';
       var label = document.createElement('span');
-      label.className = 'actividad-cambio__label';
+      label.className = 'activity-change__label';
       label.textContent = App.i18n.t(labelKey);
       block.appendChild(label);
       var token;
       if (App.money.info(cents)) {
         token = App.money.createToken(cents);
-        token.classList.add('token-grande');
+        token.classList.add('token-large');
       } else {
         token = document.createElement('span');
-        token.className = 'money-amount token-grande';
+        token.className = 'money-amount token-large';
         token.textContent = App.money.format(cents);
         token.setAttribute('role', 'img');
         token.setAttribute('aria-label', App.money.spoken(cents));
@@ -335,24 +335,24 @@
 
       if (sceneMode === 'money-token' && typeof current.cents === 'number') {
         var token = App.money.createToken(current.cents);
-        token.classList.add('token-grande');
+        token.classList.add('token-large');
         escena.appendChild(token);
       } else if (sceneMode === 'money-bundle') {
         renderMoneyGroup(escena, current.pieces);
       } else if (sceneMode === 'money-equivalent') {
         var equivalentTarget = document.createElement('div');
-        equivalentTarget.className = 'actividad-equivalente';
+        equivalentTarget.className = 'activity-equivalent';
         var targetLabel = document.createElement('span');
-        targetLabel.className = 'actividad-equivalente__label';
+        targetLabel.className = 'activity-equivalent__label';
       targetLabel.textContent = App.i18n.t(current.targetLabelKey || 'didacticTitle');
         equivalentTarget.appendChild(targetLabel);
         var targetToken = App.money.createToken(current.targetCents);
-        targetToken.classList.add('token-grande');
+        targetToken.classList.add('token-large');
         equivalentTarget.appendChild(targetToken);
         escena.appendChild(equivalentTarget);
       } else if (sceneMode === 'money-change') {
         var changeScene = document.createElement('div');
-        changeScene.className = 'actividad-cambio';
+        changeScene.className = 'activity-change';
         renderMoneyAmount(changeScene, current.paidLabelKey || 'didacticTitle', current.paidCents);
         renderMoneyAmount(changeScene, current.priceLabelKey || 'didacticTitle', current.costCents);
         escena.appendChild(changeScene);
@@ -373,14 +373,14 @@
           var lbl1 = document.createElement('span');
           lbl1.textContent = App.i18n.t('core.challenge.paid') + ' ';
           var pay = document.createElement('span');
-          pay.className = 'money-token note token-grande';
+          pay.className = 'money-token note token-large';
           pay.textContent = App.money.format(current.paidCents);
           pay.setAttribute('role', 'img');
           pay.setAttribute('aria-label', App.money.spoken(current.paidCents));
           var lbl2 = document.createElement('span');
           lbl2.textContent = ' · ' + App.i18n.t('core.challenge.purchase') + ' ';
           var compra = document.createElement('span');
-          compra.className = 'money-token note token-grande';
+          compra.className = 'money-token note token-large';
           compra.textContent = App.money.format(current.costCents);
           compra.setAttribute('role', 'img');
           compra.setAttribute('aria-label', App.money.spoken(current.costCents));
@@ -398,7 +398,7 @@
         escena.appendChild(sceneText);
       } else if (current.promptKey) {
         var prompt = document.createElement('p');
-        prompt.className = 'instruction-interna';
+        prompt.className = 'instruction-internal';
         prompt.textContent = App.i18n.t(current.promptKey);
         escena.appendChild(prompt);
       }
@@ -519,7 +519,7 @@
 
       attemptsOnCurrent += 1;
       totalAttempts += 1;
-      btn.classList.add('animo');
+      btn.classList.add('encouraged');
       App.feedback.encourage();
       feedback.textContent = App.i18n.t('fallo');
       feedback.className = 'feedback encourage';
@@ -711,7 +711,7 @@
       }
       var progress = document.createElement('div');
       progress.id = 'activityProgress';
-      progress.className = 'actividad-progress';
+      progress.className = 'activity-progress';
       progress.hidden = true;
       progress.setAttribute('role', 'status');
       progress.innerHTML = '<progress max="1" value="0"></progress>';

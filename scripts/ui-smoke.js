@@ -223,7 +223,7 @@ async function languageLocator(page, language) {
     'button[data-locale="' + language + '"]:visible',
     'button[data-lang="' + language + '"]:visible',
     'button[data-locale-switch="' + language + '"]:visible',
-    'button.idioma-btn[data-lang="' + language + '"]:visible',
+    'button.language-btn[data-lang="' + language + '"]:visible',
     'button.lang-btn[data-lang="' + language + '"]:visible',
   ].join(', ')).first();
 }
@@ -669,7 +669,7 @@ async function exerciseForms(page) {
 }
 
 const ANSWER_SELECTOR = [
-  'button.game-option:visible', 'button.btn-opcion:visible',
+  'button.game-option:visible', 'button.btn-option:visible',
   'button.option-btn:visible', '.course-answers button:visible',
   '#options button:visible', '#quizOptions button:visible',
   '#chatOpciones button:visible', '#opcionesSaber button:visible',
@@ -904,7 +904,7 @@ async function exerciseOkeymoney(page) {
   const startSelectors = [
     '#nextStepAction', '#activityCatalog button', '#didacticLessons button',
     '#simulationCatalog button', '#financialCycle button',
-    '.tarjeta button', '.btn-option', '#btnStartActivity',
+    '.card-tile button', '.btn-option', '#btnStartActivity',
   ].join(', ');
   if (await clickFirstVisible(page, startSelectors)) actions += 1;
   actions += await answerVisibleQuestions(page, 32);
@@ -918,7 +918,7 @@ async function exerciseActivityApp(page) {
   const route = new URL(page.url()).pathname;
   if (APP === 'routime' && route.includes('/tools/categories/')) {
     await page.locator('#categoriaPrompt').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-    assert.ok(await page.locator('#options .caja:visible').count(),
+    assert.ok(await page.locator('#options .box:visible').count(),
       'Categorías no muestra sus opciones');
     return 1;
   }
@@ -928,7 +928,7 @@ async function exerciseActivityApp(page) {
     assert.ok(await clickFirstVisible(page, '#niveles .btn-nivel:visible'),
       'Reloj no muestra los niveles');
     await page.locator('#questionText:visible').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-    assert.ok(await page.locator('#options .btn-opcion:visible').count(),
+    assert.ok(await page.locator('#options .btn-option:visible').count(),
       'Reloj no muestra las respuestas de la pregunta');
     return 1;
   }
@@ -937,7 +937,7 @@ async function exerciseActivityApp(page) {
     return 1;
   }
   if (APP === 'routime' && route.includes('/tools/whats-missing/')) {
-    await page.locator('#objetos .objeto:visible').first().waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+    await page.locator('#objetos .object:visible').first().waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     await page.locator('#btnListo:visible').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     return 1;
   }
@@ -945,7 +945,7 @@ async function exerciseActivityApp(page) {
   const starter = [
     '.btn-nivel', '[data-activity]', '.activity-card button',
     '.tarjeta-actividad button', '#startButton', '#btnStart',
-    '#btnStartActivity', '.btn-play', '.btn-actividad', '.btn-mode',
+    '#btnStartActivity', '.btn-play', '.btn-activity', '.btn-mode',
     '.btn-jugar', '.menu-grid button', '#optionsGrid .option-btn',
     '#btnConfirmSet',
   ].join(', ');
@@ -1010,7 +1010,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
       /* Historias coloca una viñeta cada vez y sigue con la siguiente,
          así que acertar una no termina la pregunta. */
       if (classes.includes(SIMPLE_STARTS[path].accepted)) { accepted += 1; continue; }
-      const ack = page.locator('#explanationWrap .btn-entendido');
+      const ack = page.locator('#explanationWrap .btn-got-it');
       if (await ack.count() && await ack.first().isVisible().catch(() => false)) {
         await ack.first().click({ force: true });
       }
@@ -1029,8 +1029,8 @@ async function exerciseSimpleStart(page, baseUrl, route) {
    fresh load shows the menu before the introduction. This picks the first
    sheet when the menu is on screen and waits for the introduction. */
 async function enterShapesIntro(page) {
-  await page.waitForSelector('#screenIntro:not(.hidden), #activitiesMenu .btn-actividad', { timeout: NAV_TIMEOUT });
-  const firstSheet = page.locator('#activitiesMenu .btn-actividad').first();
+  await page.waitForSelector('#screenIntro:not(.hidden), #activitiesMenu .btn-activity', { timeout: NAV_TIMEOUT });
+  const firstSheet = page.locator('#activitiesMenu .btn-activity').first();
   if (await firstSheet.isVisible().catch(() => false)) {
     await firstSheet.click();
   }
@@ -1642,17 +1642,17 @@ async function exerciseNumbers(page, baseUrl) {
   await page.waitForURL('**/tools/numbers-group/', { timeout: NAV_TIMEOUT });
 
   /* El grupo ya no ofrece Positivos y negativos ni Cuentas rápidas (ahora dentro de Cuentas rápidas): quedan cuatro actividades. */
-  await page.waitForSelector('#activitiesMenu a.btn-actividad', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-actividad').count(), 4,
+  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
     'El grupo Números no muestra las cuatro actividades esperadas');
-  assert.equal(await page.locator('#activitiesMenu a.btn-actividad[href*="positivos"]').count(), 0,
+  assert.equal(await page.locator('#activitiesMenu a.btn-activity[href*="positivos"]').count(), 0,
     'El grupo Números sigue enlazando Positivos y negativos');
   actions += 1;
 
   /* Una actividad que sigue existente se abre desde el grupo (con su
      explicación de la sección de expo). La migración de estrellas se
      comprueba después, porque se ejecuta al abrir tools/numbers/. */
-  await page.locator('#activitiesMenu a.btn-actividad[href="../numbers/?sub=unidades"]').click();
+  await page.locator('#activitiesMenu a.btn-activity[href="../numbers/?sub=unidades"]').click();
   await page.waitForURL('**/tools/numbers/?sub=unidades', { timeout: NAV_TIMEOUT });
   await page.waitForSelector('#expoScreen:not(.hidden)', { timeout: NAV_TIMEOUT });
   actions += 1;
@@ -1671,8 +1671,8 @@ async function exerciseNumbers(page, baseUrl) {
 
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.goto(baseUrl + '/tools/numbers-group/');
-  await page.waitForSelector('#activitiesMenu a.btn-actividad', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-actividad').count(), 4,
+  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
     'The numbers group does not show the four expected activities');
   actions += 1;
 
@@ -1680,7 +1680,7 @@ async function exerciseNumbers(page, baseUrl) {
 }
 
 async function exerciseRoutimeSafeChat(page) {
-  const cards = page.locator('#listaChats .tarjeta-chat:visible');
+  const cards = page.locator('#listaChats .chat-card:visible');
   const cardCount = await cards.count();
   const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).escenarios.length);
   assert.equal(cardCount, expectedCards, 'Chat Seguro no muestra todos sus escenarios');
@@ -1699,7 +1699,7 @@ async function exerciseRoutimeSafeChat(page) {
       return 1;
     }
 
-    const choices = page.locator('#chatOpciones .btn-opcion:visible');
+    const choices = page.locator('#chatOpciones .btn-option:visible');
     if (await choices.count()) {
       const answers = await page.evaluate(() => {
         const locale = App.i18n.locale();
@@ -1707,7 +1707,7 @@ async function exerciseRoutimeSafeChat(page) {
         const alias = document.querySelector('#chatAlias').textContent;
         const group = data.escenarios.find(item => item.variantes.some(v => v.contacto === alias));
         const variant = group && group.variantes.find(v => v.contacto === alias);
-        const incoming = document.querySelectorAll('#chatMensajes .burbuja.ellos');
+        const incoming = document.querySelectorAll('#chatMensajes .bubble.them');
         const lastMessage = incoming.length ? incoming[incoming.length - 1].textContent : '';
         if (!variant) return '';
         let messageIndex = -1;
@@ -1721,16 +1721,16 @@ async function exerciseRoutimeSafeChat(page) {
       });
       assert.ok(answers.safe, 'No se encontró la respuesta segura del paso actual');
       if (!validatedSocraticPause && answers.wrong) {
-        const wrongButton = page.locator('#chatOpciones .btn-opcion:visible').filter({ hasText: answers.wrong });
-        const safeButton = page.locator('#chatOpciones .btn-opcion:visible').filter({ hasText: answers.safe });
+        const wrongButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.wrong });
+        const safeButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe });
         await wrongButton.click({ timeout: 3000 });
         const hintZone = page.locator('#consejo');
         await hintZone.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
         assert.ok((await page.locator('#consejoTexto').innerText()).trim(),
           'Un fallo debe mostrar una pista socrática');
-        assert.equal(await page.locator('#chatOpciones .btn-opcion:visible').count(), 0,
+        assert.equal(await page.locator('#chatOpciones .btn-option:visible').count(), 0,
           'Mientras se ve la pista, las respuestas deben quedar ocultas');
-        await hintZone.locator('.btn-entendido').click({ timeout: 3000 });
+        await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
         assert.equal(await safeButton.isEnabled(), true,
           '«Entendido» debe volver a mostrar y reactivar la respuesta segura');
@@ -1738,7 +1738,7 @@ async function exerciseRoutimeSafeChat(page) {
           'La respuesta ya probada debe seguir bloqueada');
         validatedSocraticPause = true;
       }
-      await page.locator('#chatOpciones .btn-opcion:visible').filter({ hasText: answers.safe })
+      await page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
       await page.waitForTimeout(3600);
       continue;
@@ -1783,8 +1783,8 @@ const ROUTIME_ROUNDS = [
   ['turns-mirrors', [[]]], ['whats-missing', [[]]],
   ['clock', [['#modos .btn-modo', '#niveles .btn-nivel']]],
   ['spelling', [[]]], ['dictionary', [[]]],
-  ['bullying-chat', [['#listaChats .tarjeta-chat:not(:first-child)']]],
-  ['phishing-alert', [['#listaChats .tarjeta-chat:not(:first-child)']]],
+  ['bullying-chat', [['#listaChats .chat-card:not(:first-child)']]],
+  ['phishing-alert', [['#listaChats .chat-card:not(:first-child)']]],
   ['good-manners', [['#app .btn-nivel']]],
   ['education-norms', [['#app .btn-level']]],
 ];
@@ -1909,19 +1909,19 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   let cursor = 0;
   const ANSWERS = [
     '.sign-tile', '.pareja-palabra', '.letter-opcion', '.opcion-picto',
-    '#options .btn-opcion', '#options .caja', '#options .opcion-figura', '#options .pad',
-    '#opciones .btn-opcion', '#opciones .caja', '#cajas .caja', '#listasDia .caja',
-    '#cajasSecciones .caja', '#cajasReconocer .btn-opcion', '#opcionesQueHago .btn-opcion', '#opcionesSaber .btn-opcion',
-    '#opcionesReconocer .btn-opcion', '#quizOptions .btn-opcion', '#escena .objeto',
-    '#optionsQuiz .btn-opcion', '#accionesTienda .btn-opcion', '#chatOpciones .btn-opcion',
-    '#app .btn-option', '#app .btn-opcion', '#chatOpciones button',
+    '#options .btn-option', '#options .box', '#options .opcion-figura', '#options .pad',
+    '#opciones .btn-option', '#opciones .box', '#cajas .box', '#listasDia .box',
+    '#cajasSecciones .box', '#cajasReconocer .btn-option', '#opcionesQueHago .btn-option', '#opcionesSaber .btn-option',
+    '#opcionesReconocer .btn-option', '#quizOptions .btn-option', '#escena .object',
+    '#optionsQuiz .btn-option', '#accionesTienda .btn-option', '#chatOpciones .btn-option',
+    '#app .btn-option', '#app .btn-option', '#chatOpciones button',
   ].join(', ');
   const NEXTS = [
     '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinuarTienda',
     '#btnSiguienteSecciones', '#btnSiguienteSaber', '#btnSiguienteReconocer', '#btnSiguienteQueHago',
     '#quizNextBtn', '#startQuizBtn', '#btnListo',
   ].join(', ');
-  const PAY = '#accionesTienda .btn:not(.btn-opcion)';
+  const PAY = '#accionesTienda .btn:not(.btn-option)';
   let answered = 0;
   let stalled = 0;
   const starsBefore = await starsCount(page);
@@ -1935,7 +1935,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       return 1;
     }
     let label = '';
-    if (await safeClick('.btn-entendido')) label = 'ack';
+    if (await safeClick('.btn-got-it')) label = 'ack';
     else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
@@ -1996,7 +1996,7 @@ const ECOS_RECORDER = `(() => {
     if (now && !playing) current = [];
     if (!now && playing) { window.__ecosLastSeq = current.slice(); window.__ecosPlaybacks += 1; }
     playing = now;
-    const lit = pads.findIndex(p => p.classList.contains('activo'));
+    const lit = pads.findIndex(p => p.classList.contains('active'));
     if (now && lit >= 0 && lit !== lastLit) current.push(lit);
     lastLit = now ? lit : -1;
   };

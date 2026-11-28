@@ -303,7 +303,7 @@
     if (afterCommitments < 0) {
       html += '<p class="money-warning" role="status">' + App.i18n.t('home.controlWarning') + '</p>';
     }
-    html += '<button type="button" class="btn btn--secundario" id="controlPlanButton">' + App.i18n.t('home.controlAction') + '</button>';
+    html += '<button type="button" class="btn btn--secondary-surface" id="controlPlanButton">' + App.i18n.t('home.controlAction') + '</button>';
     wrap.innerHTML = html;
     $('#controlPlanButton').addEventListener('click', function () {
       openWizard({ type: 'planBudget', step: 1, budgetCents: 0, selectedItem: null });
@@ -335,7 +335,7 @@
     DATA.blocks.forEach(function (block) {
       var a = document.createElement('a');
       a.href = '#' + block.anchor;
-      a.className = 'ancla-modulo';
+      a.className = 'anchor-module';
       a.style.setProperty('--acento', getComputedStyle(document.documentElement).getPropertyValue('--' + block.accent).trim());
       var label = App.i18n.t('blocks.' + block.id + '.title');
       a.textContent = label;
@@ -425,15 +425,15 @@
         var detail = App.i18n.t(simulation.detailKey);
         var extra = '';
         if (simulation.variant === 'money') {
-          extra = '<span class="tarjeta__nombre" id="simulationBalanceValue">' + App.money.format(balanceCents()) + '</span>' +
-            '<span class="tarjeta__estado" aria-hidden="true" id="recentesResumen"></span>';
+          extra = '<span class="card-tile__name" id="simulationBalanceValue">' + App.money.format(balanceCents()) + '</span>' +
+            '<span class="card-tile__status" aria-hidden="true" id="recentesResumen"></span>';
         } else if (simulation.variant === 'goals') {
-          extra = '<span class="tarjeta__estado" id="simulationGoalsCta"></span>';
+          extra = '<span class="card-tile__status" id="simulationGoalsCta"></span>';
         }
-        card.innerHTML = '<span class="picto" aria-hidden="true">' + simulation.icon + '</span>' +
-          '<span class="tarjeta__etiqueta">' + App.utils.escapeHtml(App.i18n.t(simulation.titleKey)) + '</span>' +
+        card.innerHTML = '<span class="pictogram" aria-hidden="true">' + simulation.icon + '</span>' +
+          '<span class="card-tile__tag">' + App.utils.escapeHtml(App.i18n.t(simulation.titleKey)) + '</span>' +
           extra +
-          '<span class="tarjeta__detalle"' + (simulation.variant === 'goals' ? ' id="simulationGoalsSummary"' : '') + '>' + App.utils.escapeHtml(detail) + '</span>';
+          '<span class="card-tile__detail"' + (simulation.variant === 'goals' ? ' id="simulationGoalsSummary"' : '') + '>' + App.utils.escapeHtml(detail) + '</span>';
         wrap.appendChild(card);
       });
     });
@@ -466,7 +466,7 @@
     }
     var actions = lesson.simulations.map(function (id) {
       var simulation = simulationById(id);
-      return '<button type="button" class="btn btn--secundario" data-topic-simulation="' + id + '">' +
+      return '<button type="button" class="btn btn--secondary-surface" data-topic-simulation="' + id + '">' +
         App.utils.escapeHtml(App.i18n.t(simulation.titleKey)) + '</button>';
     }).join('');
     detail.classList.remove('hidden');
@@ -474,7 +474,7 @@
       '<button type="button" class="back-link lesson-detail__back" id="lessonDetailBack">' +
         App.i18n.t('blocks.didactic.detailBack') + '</button>' +
       '<div class="lesson-detail__header">' +
-        '<span class="picto" aria-hidden="true">' + lesson.icon + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + lesson.icon + '</span>' +
         '<h3 id="lessonDetailTitle">' + App.utils.escapeHtml(title) + '</h3>' +
         '<p class="lesson-detail__body">' + App.utils.escapeHtml(body) + '</p>' +
       '</div>' +
@@ -533,7 +533,7 @@
         var title = App.i18n.t('learn.activityTitle.' + activity.slug);
         card.setAttribute('aria-label', title);
         var status = App.wallet.activityStatus(activity.slug);
-        card.innerHTML = '<span class="picto" aria-hidden="true">' + activity.icon + '</span>' +
+        card.innerHTML = '<span class="pictogram" aria-hidden="true">' + activity.icon + '</span>' +
           '<span class="topic-card__title">' + App.utils.escapeHtml(title) + '</span>' +
           '<span class="topic-card__detail">' + App.utils.escapeHtml(App.i18n.t('learn.activityDesc.' + activity.slug)) + '</span>' +
           '<span class="topic-card__action">' + App.i18n.t(status && status.done ? 'catalog.repeat' : 'catalog.try') + '</span>';
@@ -591,7 +591,7 @@
       card.id = 'unidad-' + lesson.id;
       card.setAttribute('aria-labelledby', 'unidad-' + lesson.id + '-title');
       card.innerHTML =
-        '<span class="picto" aria-hidden="true">' + lesson.icon + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + lesson.icon + '</span>' +
         '<span class="topic-card__title" id="unidad-' + lesson.id + '-title">' + App.utils.escapeHtml(title) + '</span>' +
         '<span class="topic-card__detail">' + App.utils.escapeHtml(App.i18n.t('blocks.didactic.lessons.' + lesson.id + 'Detail')) + '</span>' +
         (activities.length ? '<span class="topic-card__progress">' + App.utils.escapeHtml(App.i18n.t('blocks.didactic.activityProgress').replace('{done}', String(completed)).replace('{total}', String(activities.length))) + '</span>' : '') +
@@ -1229,7 +1229,7 @@
         '<h2>' + App.i18n.t('journey.purchaseChoice') + '</h2>' +
         '<p>' + App.i18n.t('journey.purchaseChoiceDetail') + '</p>' +
         '<div class="option-grid"><button class="btn" id="purchaseRehearse">' + App.i18n.t('journey.rehearse') + '</button>' +
-        '<button class="btn btn--secundario" id="purchaseRecord">' + App.i18n.t('journey.record') + '</button></div>';
+        '<button class="btn btn--secondary-surface" id="purchaseRecord">' + App.i18n.t('journey.record') + '</button></div>';
       wireChrome(null);
       ['Rehearse', 'Record'].forEach(function (mode) {
         $('#purchase' + mode).addEventListener('click', function () {
@@ -1338,7 +1338,7 @@
       '<div class="feedback" id="settingsFeedback" aria-live="polite"></div></div>' +
       '<div class="settings-group settings-group--danger"><h3>' + App.i18n.t('settings.resetTitle') + '</h3>' +
       '<p>' + App.i18n.t('settings.resetInstruction') + '</p>' +
-      '<button type="button" class="btn btn--secundario" id="btnResetData">' + App.i18n.t('settings.resetButton') + '</button></div>';
+      '<button type="button" class="btn btn--secondary-surface" id="btnResetData">' + App.i18n.t('settings.resetButton') + '</button></div>';
     wireChrome(null);
 
     var sizeButtons = $('#textSizeOptions').querySelectorAll('[data-size]');
@@ -1652,7 +1652,7 @@
     App.i18n.SUPPORTED.forEach(function (loc) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-idioma';
+      btn.className = 'btn-language';
       btn.id = 'btnLang' + loc.toUpperCase();
       btn.setAttribute('data-locale', loc);
       btn.setAttribute('aria-pressed', String(active === loc));

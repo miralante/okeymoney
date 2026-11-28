@@ -663,23 +663,23 @@ the **template**; deviations are called out where they apply.
       <img src="../assets/img/icono.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
-      <p class="lema" data-i18n="tagline">…</p>
-      <p class="entradilla" data-i18n="lead">…</p>
-      <nav class="indice">…optional, only on long pages…</nav>
+      <p class="tagline" data-i18n="tagline">…</p>
+      <p class="lead" data-i18n="lead">…</p>
+      <nav class="index">…optional, only on long pages…</nav>
     </header>
 
-    <main class="pila">
+    <main class="stack">
       <section class="card">…</section>
     </main>
 
     <footer class="pie-{legal|about}">
-      <a class="btn btn-secundario" href="../"
+      <a class="btn btn--secondary-surface" href="../"
          data-i18n="footerActivities">Ir a la aplicación</a>
-      <a class="btn btn-secundario" href="../legal/"
+      <a class="btn btn--secondary-surface" href="../legal/"
          data-i18n="footerDataProtection">Protección de datos</a>
-      <a class="btn btn-secundario" href="../about/"
+      <a class="btn btn--secondary-surface" href="../about/"
          data-i18n="footerAbout">Sobre este proyecto</a>
-      <a class="btn btn-secundario" href="../config/"
+      <a class="btn btn--secondary-surface" href="../config/"
          data-i18n="footerSettings">Ajustes</a>
     </footer>
   </div>
@@ -768,16 +768,16 @@ is what the CSS scopes under:
 
 ```css
 .legal-page { max-width: 880px; }
-.legal-page .cabecera-legal { … }
-.legal-page .indice a { … }
+.legal-page .legal-header { … }
+.legal-page .index a { … }
 .legal-page section { … }
 ```
 
 Do **not** introduce per-page classnames that collide with the
-shared components (`base.css` already defines `.cabecera`,
-`.lema`, `.indice`, `.btn`, `.card`, `.pila`, …). When the
+shared components (`base.css` already defines `.header`,
+`.tagline`, `.index`, `.btn`, `.card`, `.stack`, …). When the
 standalone page needs a different look, scope the rule under
-the page class — never under a generic `.cabecera` or `.indice`.
+the page class — never under a generic `.header` or `.index`.
 
 ### 12.2 The shared core
 

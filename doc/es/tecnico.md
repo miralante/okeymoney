@@ -707,23 +707,23 @@ la **plantilla**; las desviaciones se indican donde apliquen.
       <img src="../assets/img/icono.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
-      <p class="lema" data-i18n="tagline">…</p>
-      <p class="entradilla" data-i18n="lead">…</p>
-      <nav class="indice">…opcional, solo en páginas largas…</nav>
+      <p class="tagline" data-i18n="tagline">…</p>
+      <p class="lead" data-i18n="lead">…</p>
+      <nav class="index">…opcional, solo en páginas largas…</nav>
     </header>
 
-    <main class="pila">
+    <main class="stack">
       <section class="card">…</section>
     </main>
 
     <footer class="pie-{legal|about}">
-      <a class="btn btn-secundario" href="../"
+      <a class="btn btn--secondary-surface" href="../"
          data-i18n="footerActivities">Ir a la aplicación</a>
-      <a class="btn btn-secundario" href="../legal/"
+      <a class="btn btn--secondary-surface" href="../legal/"
          data-i18n="footerDataProtection">Protección de datos</a>
-      <a class="btn btn-secundario" href="../about/"
+      <a class="btn btn--secondary-surface" href="../about/"
          data-i18n="footerAbout">Sobre este proyecto</a>
-      <a class="btn btn-secundario" href="../config/"
+      <a class="btn btn--secondary-surface" href="../config/"
          data-i18n="footerSettings">Ajustes</a>
     </footer>
   </div>
@@ -814,17 +814,17 @@ etc.) es la que usa el CSS para scope:
 
 ```css
 .legal-page { max-width: 880px; }
-.legal-page .cabecera-legal { … }
-.legal-page .indice a { … }
+.legal-page .legal-header { … }
+.legal-page .index a { … }
 .legal-page section { … }
 ```
 
 **No** introduzcas nombres de clase por página que colisionen
 con los componentes compartidos (`base.css` ya define
-`.cabecera`, `.lema`, `.indice`, `.btn`, `.card`, `.pila`, …).
+`.header`, `.tagline`, `.index`, `.btn`, `.card`, `.stack`, …).
 Cuando la página standalone necesite un aspecto distinto,
 scopea la regla bajo la clase de la página — nunca bajo un
-`.cabecera` o `.indice` genérico.
+`.header` o `.index` genérico.
 
 ### 12.2 El núcleo compartido
 
