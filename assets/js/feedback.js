@@ -74,7 +74,10 @@
   function success(zone) {
     var msg = random('feedback.success');
     if (zone) {
-      zone.textContent = '✅ ' + msg;
+      zone.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👏';
+      zone.appendChild(span);
       zone.classList.remove('encourage');
       zone.classList.add('success');
     }
@@ -90,7 +93,10 @@
   function encourage(zone) {
     var msg = random('feedback.encourage');
     if (zone) {
-      zone.textContent = msg;
+      zone.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👀';
+      zone.appendChild(span);
       zone.classList.remove('success');
       zone.classList.add('encourage');
     }
