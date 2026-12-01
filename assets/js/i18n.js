@@ -74,7 +74,7 @@
         }
       },
       feedback: {
-        success: ['¡Muy bien!', '¡Genial!', '¡Lo has conseguido!', '¡Estupendo!'],
+        success: '¡Muy bien!',
         encourage: 'Casi. ¡Inténtalo otra vez!'
       }
     },
@@ -121,7 +121,7 @@
         }
       },
       feedback: {
-        success: ['Well done!', 'Great!', 'You got it!', 'Fantastic!'],
+        success: 'Well done!',
         encourage: 'Almost. Try again!'
       }
     }

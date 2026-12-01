@@ -10,11 +10,6 @@
 
   window.App = window.App || {};
 
-  function random(key) {
-    if (window.App.i18n) return window.App.i18n.pick(key);
-    return '';
-  }
-
   /* Soft sound with Web Audio (no audio files). Fails silently. Honors
      a 'sounds' preference (on by default: only muted if explicitly
      turned off in config). */
@@ -73,7 +68,7 @@
    * @returns {string} the message used
    */
   function success(zone, detail) {
-    var msg = random('feedback.success');
+    var msg = window.App.i18n ? App.i18n.t('feedback.success') : '';
     if (zone) {
       zone.textContent = '';
       var span = document.createElement('span');
