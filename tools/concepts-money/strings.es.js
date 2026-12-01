@@ -30,7 +30,7 @@
     explicaEquivalente: 'Las piezas correctas suman exactamente el valor mostrado.',
     pistaCambio: '¿Qué tienes que quitar al dinero que entregas?',
     explicaCambio: 'Resta el precio al dinero que entregas. El resultado es la vuelta.',
-    completado: '¡Bien! Ya cuentas tu dinero.',
+    completado: '¡Muy bien! Ya cuentas tu dinero.',
     reiniciar: '↻ Volver a hacerlo',
     fallo: 'Mira otra vez y prueba de nuevo.',
     yaCompletada: 'Ya has hecho esta actividad. Puedes volver a hacerla.'

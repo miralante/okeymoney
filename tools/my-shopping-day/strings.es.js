@@ -54,7 +54,7 @@ App.i18n.register({
   "d5expl": "Puedes ahorrar 2 €. Quedan 8 € para comida.",
   "pistaSigue": "Piénsalo con calma.",
   "presupuesto": "Presupuesto:",
-  "completado": "¡Enhorabuena! Has hecho una compra completa.",
+  "completado": "¡Muy bien! Has hecho una compra completa.",
   "reiniciar": "↻ Volver a hacerlo",
   "fallo": "Casi. Vuelve a pensarlo.",
   "yaCompletada": "Ya has hecho esta situación. Puedes volver a hacerla.",

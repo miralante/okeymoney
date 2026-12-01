@@ -30,7 +30,7 @@
     explicaEquivalente: 'The correct pieces add up exactly to the value shown.',
     pistaCambio: 'What do you need to take away from the money you pay?',
     explicaCambio: 'Take the price away from the money you pay. The result is the change.',
-    completado: 'Great! You can count your money.',
+    completado: 'Well done! You can count your money.',
     reiniciar: '↻ Try it again',
     fallo: 'Look again and try once more.',
     yaCompletada: 'You have already tried this activity. You can try it again.'
