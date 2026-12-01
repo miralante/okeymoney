@@ -2441,3 +2441,72 @@ button.blocked {
   color: var(--color-texto, #1A1A2E);
 }
 /* suite:answer-round:end */
+
+/* suite:reward-screen:begin
+   Apptonomia closing screen of an activity, styles. ONE definition for every suite app.
+   Canonical source: apptonomia/scripts/suite/reward-screen.css. Copied byte for byte
+   into each app's shared stylesheet by apptonomia/scripts/sync-answer-round.js.
+   Never edit a copy by hand. */
+.reward-stars {
+  display: inline-block;
+  font-weight: 700;
+  margin-inline-end: 0.5em;
+}
+
+.reward-summary {
+  display: inline;
+}
+/* suite:reward-screen:end */
+
+/* suite:celebrate:begin
+   Apptonomia achievement screen, styles. ONE definition for every suite app.
+   Canonical source: apptonomia/scripts/suite/celebrate.css. Copied byte for byte
+   into each app's shared stylesheet by apptonomia/scripts/sync-answer-round.js.
+   Never edit a copy by hand. The achievement is a state of the page: while it is
+   shown, <main> carries .is-celebrating and the activity's own content is hidden. */
+.celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.celebration.hidden {
+  display: none;
+}
+
+main.is-celebrating > :not(.celebration) {
+  display: none;
+}
+
+.celebration .emoji {
+  font-size: 80px;
+  line-height: 1;
+}
+
+.celebration .message {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-acierto, var(--color-success, var(--exito, #1f6f43)));
+}
+
+.celebration .goal {
+  max-width: 32rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.celebration .goal.hidden {
+  display: none;
+}
+
+.celebration .celebration-more {
+  min-height: 56px;
+  min-width: min(100%, 14rem);
+  font-size: 1.25rem;
+}
+/* suite:celebrate:end */
