@@ -18,7 +18,7 @@
      nativeName, prev)`. Se llama SIEMPRE, tenga o no `App.i18n`:
      hay páginas cuyo contenido no son tablas sino pares de bloques
      `[data-lang-block]` que se muestran u ocultan moviendo un
-     atributo en <html> (las about/ legal/ config/ de sinonimia).
+     atributo en <html> (about/, legal/ y about-app/ de Sinonimia).
 
    Accesibilidad:
    - Botón con `aria-haspopup="listbox"`, `aria-expanded`, `aria-label`
@@ -41,12 +41,12 @@
    Cabecera: el ⚙️ es el único control fijo. Abre el cajón de ajustes:
    idioma, tema, tamaño de letra, alto contraste y, si la app tiene sonido,
    sus interruptores. El idioma vive dentro del cajón, como primera fila, en
-   las siete apps que usan este componente, así que hay un solo sitio donde
+   las ocho apps que usan este componente, así que hay un solo sitio donde
    cambiar preferencias. Es el modelo de la suite y lo activa
    `languageInDrawer: true`.
 
-   Teclatlon trae su propio cajón (`settings: false`): el componente no lo
-   construye, solo monta el desplegable dentro del cajón de la app.
+   Teclatlon conserva sus propios controles de accesibilidad (`standardRows:
+   false`) y el componente mueve esos controles al cajón compartido.
 
    El cajón NO lleva enlace "Más ajustes": cada proyecto tiene su propia
    ruta de ajustes en su navegación, y un segundo acceso al mismo sitio
@@ -190,7 +190,7 @@
       li.setAttribute('role', 'option');
       li.setAttribute('data-locale', loc);
       if (loc === active) li.setAttribute('aria-selected', 'true');
-      li.innerHTML = '<span class="locale-picker-abbr">' + loc.toUpperCase() + '</span>' +
+      li.innerHTML = '<span class="locale-picker-code">' + loc.toUpperCase() + '</span>' +
                      '<span class="locale-picker-name">' + label + '</span>';
       panel.appendChild(li);
     });
@@ -225,9 +225,9 @@
      The language is not repeated in here, and there is no "more
      settings" link: each project already exposes its own settings
      route from its own navigation, so a second way in was a
-     duplicated control. Teclatlon opts out of the gear entirely
-     because its richer drawer is already part of its main screen.
-     With `languageInDrawer` the drawer DOES take the language as its
+     duplicated control. Teclatlon keeps its own accessibility rows in the
+     shared drawer (`standardRows: false`). With `languageInDrawer` the drawer
+     DOES take the language as its
      first row, and the header keeps the gear alone.
      ============================================================ */
   var SETTINGS_COPY = {
@@ -353,7 +353,7 @@
     applyTheme();
   }
 
-  /* Borra solo las claves de esta app (por prefijo), nunca localStorage.clear(),
+  /* Borra solo las claves de esta app (por prefijo), nunca todo el almacenamiento,
      porque el navegador puede compartir origen con otras apps de la suite. */
   function clearAppStorage(prefix) {
     var keys = [];
