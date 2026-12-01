@@ -1163,9 +1163,7 @@
       btn.textContent = App.i18n.t(key);
       btn.addEventListener('click', function () {
         if (index !== scenario.safeIndex) {
-          feedback.textContent = App.i18n.t('blocks.simulation.safetyHint');
-          feedback.className = 'feedback encourage';
-          App.feedback.encourage();
+          App.feedback.encourage(feedback, App.i18n.t('blocks.simulation.safetyHint'));
           return;
         }
         Array.prototype.forEach.call(grid.querySelectorAll('button'), function (item) { item.disabled = true; });
@@ -1207,9 +1205,7 @@
       btn.textContent = App.i18n.t(key);
       btn.addEventListener('click', function () {
         if (index !== scenario.safeIndex) {
-          feedback.textContent = App.i18n.t(baseKey + 'Hint');
-          feedback.className = 'feedback encourage';
-          App.feedback.encourage();
+          App.feedback.encourage(feedback, App.i18n.t(baseKey + 'Hint'));
           return;
         }
         Array.prototype.forEach.call(grid.querySelectorAll('button'), function (item) { item.disabled = true; });

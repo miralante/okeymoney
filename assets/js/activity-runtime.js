@@ -520,9 +520,7 @@
       attemptsOnCurrent += 1;
       totalAttempts += 1;
       btn.classList.add('encouraged');
-      App.feedback.encourage();
-      feedback.textContent = App.i18n.t('fallo');
-      feedback.className = 'feedback encourage';
+      App.feedback.encourage(feedback, App.i18n.t('fallo'));
 
       if (attemptsOnCurrent >= 2) {
         allBtns.forEach(function (b) {
@@ -568,9 +566,7 @@
 
       attemptsOnCurrent += 1;
       totalAttempts += 1;
-      App.feedback.encourage();
-      feedback.textContent = App.i18n.t('fallo');
-      feedback.className = 'feedback encourage';
+      App.feedback.encourage(feedback, App.i18n.t('fallo'));
 
       if (attemptsOnCurrent >= 2) {
         pista.hidden = false;
