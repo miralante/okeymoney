@@ -325,7 +325,7 @@ Internal key prefix: `okeymoney:<key>`. Every function is failure-tolerant
 
 | Function | Signature | Description |
 |---|---|---|
-| `success([zone])` | | Random positive message + soft sound; writes to an `aria-live` zone if given |
+| `success([zone])` | | Fixed positive message ("¡Muy bien!") + soft sound; writes to an `aria-live` zone if given |
 | `encourage([zone])` | | Encouragement after a mistake (never punitive) |
 | `celebrate(message, [after])` | | Fullscreen celebration ≤ 1.8 s (shorter with reduced motion); used after saving an expense, creating a goal, or reaching one |
 | `lockUntilAck(buttons, zone, [onConfirm])` | | Reading-pause pattern, kept for the future Aprender quizzes; unused in v1's numeric flows |

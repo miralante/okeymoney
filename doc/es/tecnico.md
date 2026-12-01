@@ -347,7 +347,7 @@ excepciones.
 
 | Función | Firma | Descripción |
 |---|---|---|
-| `success([zone])` | | Mensaje positivo al azar + sonido suave; escribe en una zona `aria-live` si se le pasa |
+| `success([zone])` | | Mensaje positivo fijo («¡Muy bien!») + sonido suave; escribe en una zona `aria-live` si se le pasa |
 | `encourage([zone])` | | Mensaje de ánimo tras un error (nunca punitivo) |
 | `celebrate(message, [after])` | | Celebración a pantalla completa ≤ 1,8 s (más corta con reduced motion); se usa al guardar un gasto, crear una meta o conseguirla |
 | `lockUntilAck(buttons, zone, [onConfirm])` | | Patrón de pausa de lectura, guardado para los futuros cuestionarios de Aprender; sin usar en los flujos numéricos de la v1 |
