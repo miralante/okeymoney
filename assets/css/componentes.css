@@ -27,6 +27,8 @@
 @media (min-width: 768px) {
   .flow-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+/* The instruction line, right under the header: always left-aligned, and spans its row. */
+.instruction { width: 100%; max-width: none; margin: 0 0 var(--espacio-4); font-size: var(--texto-400); text-align: left; }
 .row { display: flex; align-items: center; gap: var(--espacio-4); flex-wrap: wrap; }
 
 /* ---- Page container ----

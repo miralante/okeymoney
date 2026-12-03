@@ -685,9 +685,10 @@
       }
 
       /* pairedDidactic: the explanation (left) and the case frame (right) share one row (.flow-pair).
-         The frame takes the instruction, the scene, the options and the feedback as they are. */
+         The frame takes the scene, the options and the feedback as they are; the instruction stays under
+         the header, outside the frame. */
       if (opts.pairedDidactic && $('#scene') && !$('#explainPanel')) {
-        var first = $('#instruction') || $('#scene');
+        var first = $('#scene');
         var wrap = document.createElement('div');
         wrap.className = 'flow-pair';
         var explainPanel = document.createElement('div');
@@ -698,7 +699,7 @@
         first.parentNode.insertBefore(wrap, first);
         wrap.appendChild(explainPanel);
         wrap.appendChild(frame);
-        ['#instruction', '#scene', '#options', '#hint', '#feedback'].forEach(function (sel) {
+        ['#scene', '#options', '#hint', '#feedback'].forEach(function (sel) {
           var node = $(sel);
           if (node) frame.appendChild(node);
         });

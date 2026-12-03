@@ -55,16 +55,6 @@
   line-height: var(--linea-base);
 }
 
-.activity .instruction {
-  max-width: var(--contenedor-lectura);
-  margin: var(--espacio-7) auto var(--espacio-4);
-  color: var(--texto-primario);
-  font-size: var(--texto-500);
-  font-weight: var(--peso-fuerte);
-  line-height: var(--linea-apretada);
-  text-align: center;
-}
-
 .activity > .scene {
   min-height: calc(var(--tocable-xl) + var(--espacio-8));
   margin: 0;
@@ -261,11 +251,6 @@
     margin-bottom: var(--espacio-3);
     padding: var(--espacio-3);
     font-size: var(--texto-300);
-  }
-
-  .activity .instruction {
-    margin: var(--espacio-3) auto var(--espacio-2);
-    font-size: var(--texto-400);
   }
 
   .activity > .scene {
