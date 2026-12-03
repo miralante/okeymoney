@@ -43,39 +43,6 @@
   margin-bottom: var(--espacio-7);
 }
 
-.activity .suite-chrome-activity .back-link {
-  width: auto;
-  min-height: var(--tocable);
-  padding: 0;
-  background: transparent;
-  border-color: transparent;
-  color: var(--acento);
-  font-size: var(--texto-400);
-  font-weight: var(--peso-fuerte);
-}
-
-.activity .suite-chrome-activity .back-link:hover {
-  border-color: transparent;
-  color: var(--texto-primario);
-}
-
-.activity .suite-chrome-activity h1 {
-  font-size: clamp(1.4rem, 2.8vw, 2rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.activity .suite-chrome-activity .practice-tokens {
-  min-height: var(--tocable);
-  padding: var(--espacio-2) var(--espacio-3);
-  border: 1px solid var(--acento-suave);
-}
-
-.activity .suite-chrome-activity .practice-tokens::before {
-  content: "🪙";
-  font-family: inherit;
-  font-size: 1em;
-}
 
 .activity-objective {
   margin: 0 0 var(--espacio-7);
@@ -287,12 +254,7 @@
   }
 
   .activity .suite-chrome-activity {
-    row-gap: var(--espacio-2);
     margin-bottom: var(--espacio-3);
-  }
-
-  .activity .suite-chrome-activity h1 {
-    font-size: clamp(1.3rem, 6vw, 1.6rem);
   }
 
   .activity-objective {

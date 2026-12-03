@@ -1860,23 +1860,21 @@
 /* ==========================================================================
    §3.Y Cabecera de herramientas (.suite-chrome-activity)
 
-   Patrón Routime: cada tools/<slug>/index.html lleva un
-   <header class="tool-header"> con tres hijos en una fila flex:
-     1. <a class="back-link">          ← Volver al catálogo
-     2. <h1> (flex: 1)                 título, ocupa el espacio central
-     3. <span class="practice-tokens"> contador de práctica, esquina sup. derecha
+   La cabecera de cada tool es la del bloque compartido suite-chrome: marca, menú
+   y título en la fila del título; los controles (estrellas, contador y engranaje)
+   en la fila de controles. El contador de práctica (🪙 N) lleva data-suite-stars,
+   así que el bloque compartido lo mueve a la fila de controles, junto al engranaje,
+   igual que el contador de estrellas.
 
-   El contador de práctica (🪙 N) lo actualiza activity-runtime.js con
-   el saldo de App.wallet (en céntimos, redondeado a enteros de
-   1 token = 1 €). El emoji 🪙 lo añade CSS via ::before.
+   El contador lo actualiza activity-runtime.js con el saldo de App.wallet (en
+   céntimos, redondeado a enteros de 1 token = 1 €). El emoji 🪙 lo añade CSS via ::before.
    ========================================================================== */
 /* La cabecera de cada tool (.suite-chrome-activity, su título y sus controles) es la del
    bloque compartido suite-chrome al final de este fichero: aquí no hay una segunda copia. */
 
-/* Tokens de práctica en tools: pill con fondo verde claro, emoji 🪙
-   aplicado por CSS, número entero escrito por activity-runtime.js.
-   El <h1> con flex:1 empuja este <span> a la esquina superior derecha. */
-.suite-chrome-activity .practice-tokens {
+/* Tokens de práctica: pill con fondo verde claro, emoji 🪙 aplicado por CSS,
+   número entero escrito por activity-runtime.js. Vive en la fila de controles. */
+.suite-chrome-controls .practice-tokens {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1891,7 +1889,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.suite-chrome-activity .practice-tokens::before {
+.suite-chrome-controls .practice-tokens::before {
   content: "🪙";
   font-size: 1.2em;
   line-height: 1;
