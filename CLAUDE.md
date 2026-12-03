@@ -71,6 +71,31 @@ guards it with a check. Calculia is the reference: the explanation carousel
 and the test sheet live in `assets/css/components.css` (`doc/en/design.md`
 §3.3–3.4), and `scripts/checks/design.js` (check 18) fails on a second copy.
 
+## Scripts layout (suite-wide)
+
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+the folder only says what kind of script it is. `scripts/ingest/` (the content
+pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
+kit in apptonomia) are app-specific.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
+`scripts/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
+
 ## Commands
 
 There is no app build step or runtime dependency. The root `package.json`
@@ -83,7 +108,7 @@ HTML/CSS/JS.
 - **Validate everything** (this repo's only "test" step, and what CI
   runs on every PR via `.github/workflows/validate.yml`):
   ```
-  node scripts/check.js
+  node scripts/checks/check.js
   ```
   It checks JS syntax, es/en key parity between `strings.es.js` and
   `strings.en.js` (root app and `legal/`), that every `sw.js` `FILES`
@@ -118,7 +143,7 @@ that every flow asking for a price is built from.
   locale is added, the same change applies there too. Never ship a
   product change that exists only in one language.
 - **Self-test**: change the `es` file, then mirror in the `en` file
-  before opening the PR. `scripts/check.js` enforces key parity but
+  before opening the PR. `scripts/checks/check.js` enforces key parity but
   not translation quality — proofread both.
 - Full reference (App.i18n core, number/time formatting, landing
   selector, recipe to add a third language):
@@ -144,9 +169,9 @@ on-target; note deliberate v1 simplifications (SPEC.md §7) before
 "fixing" something that was cut on purpose.
 
 Before finishing:
-1. Run `node scripts/check.js`.
-2. Before pushing, run `npm run test:ui`, `node scripts/smoke-sw.js`,
-   and `node scripts/check-version-bump.js`; do not push if any required
+1. Run `node scripts/checks/check.js`.
+2. Before pushing, run `npm run test:ui`, `node scripts/checks/smoke-sw.js`,
+   and `node scripts/checks/check-version-bump.js`; do not push if any required
    check fails.
 3. If you touched `index.html`, `styles.css`, `sw.js`, or added assets,
    bump `VERSION` in `sw.js` and add new files to `FILES`.

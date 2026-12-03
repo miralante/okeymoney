@@ -281,7 +281,7 @@ Neutros de idioma: un id y un emoji por entrada, con un máximo de 6
 viven en `strings.<locale>.js` bajo `categories.<id>`, resueltos con
 `App.i18n.t('categories.' + id)`. Añadir una categoría es una línea en
 `data.js` más una clave en cada `strings.<locale>.js` — comprobado por
-`scripts/check.js` para que haya paridad es/en.
+`scripts/checks/check.js` para que haya paridad es/en.
 
 ---
 
@@ -304,7 +304,7 @@ Sistema ES/EN, con la misma forma que las apps hermanas. Idioma activo:
 español y después a la propia clave literal. `apply([root])` pinta cada
 nodo `[data-i18n]`/`[data-i18n-aria]` bajo `root` (por defecto,
 `document`). Cada `strings.<locale>.js` llama a
-`App.i18n.register(dict, 'es'|'en')`; `scripts/check.js` hace fallar la
+`App.i18n.register(dict, 'es'|'en')`; `scripts/checks/check.js` hace fallar la
 compilación si las claves de los dos archivos no coinciden.
 
 ### 4.3 `window.App.money` (`money.js`)
@@ -325,7 +325,7 @@ siempre céntimos enteros.
 
 Las claves `practice.*` (`name`, `plural`, `sub`, `symbol`) se
 registran en `App.i18n` dentro de `money.js` para los dos locales y
-son comprobadas por `scripts/check.js`. Ver §10 para el monedero de
+son comprobadas por `scripts/checks/check.js`. Ver §10 para el monedero de
 práctica que usa estos formateadores.
 
 ### 4.4 `window.App.storage` (`storage.js`)
@@ -369,7 +369,7 @@ Referencia completa: [`doc/es/i18n.md`](I18N.md) (y su espejo
 idioma (`strings.es.js` / `strings.en.js`), ambos cargados de forma
 síncrona (sin `document.write`, así `App.i18n.register` siempre corre antes
 de que `data.js`/`app.js` lean texto). `es` es el idioma por defecto y la
-fuente de verdad. `scripts/check.js` falla si dos `strings.<locale>.js`
+fuente de verdad. `scripts/checks/check.js` falla si dos `strings.<locale>.js`
 del mismo scope (raíz, `legal/`) tienen conjuntos de claves distintos.
 Añadir un texto UI: añadir la clave en **todos** los `strings.<locale>.js`
 con la misma forma; añadir un idioma soportado: seguir la receta de 9
@@ -430,10 +430,10 @@ python -m http.server 8080     # → http://localhost:8080/index.html
 npx serve .
 
 # Comprobación estructural y de i18n (no hace falta npm install — solo stdlib)
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
-`scripts/check.js` comprueba: que cada archivo `.js` sea válido, que
+`scripts/checks/check.js` comprueba: que cada archivo `.js` sea válido, que
 `strings.es.js` / `strings.en.js` tengan las mismas claves (app raíz y
 `legal/`), que cada ruta de `FILES` en `sw.js` exista en disco, y que
 cada icono de `manifest.json` exista. La CI
@@ -472,7 +472,7 @@ con céntimos enteros en okeys (1 eurocéntimo = 1 subokey).
 `App.money.formatPractice()` y `App.money.spokenPractice()` (ver §4.3)
 formatean el saldo. Ambas usan las claves `practice.*` registradas en
 `App.i18n` (`name`, `plural`, `sub`, `symbol`) — la paridad es/en la
-comprueba `scripts/check.js`.
+comprueba `scripts/checks/check.js`.
 
 ### 10.2 Persistencia por actividad
 
@@ -549,7 +549,7 @@ reutilizan las mismas tres entradas del mapa `AGENTES` en
 2. Añadir `agente` y `agenteName` a cada caso de `app.js` para que el
    runtime pinte la tarjeta del agente.
 3. Añadir las claves en los dos `strings.<locale>.js` y comprobar con
-   `scripts/check.js`.
+   `scripts/checks/check.js`.
 4. Añadir el slug a `DATA.activities` en `data.js` (raíz) con
    `available: true` y un `theme` que coincida con uno de
    `DATA.learnThemes` (`concepts` / `daily` / `safety` — añadir una
@@ -772,7 +772,7 @@ la **plantilla**; las desviaciones se indican donde apliquen.
 
 Cada carpeta standalone trae su propio par `strings.es.js` /
 `strings.en.js`. Siguen el patrón **clave plana,
-IIFE-register**; `scripts/check.js` extrae el diccionario vía
+IIFE-register**; `scripts/checks/check.js` extrae el diccionario vía
 `vm.createContext` con un stub `App.i18n.register` y verifica
 la paridad de claves entre locales.
 
@@ -904,7 +904,7 @@ Dos reglas gobiernan cambios en `FILES`:
    vieja para siempre, porque el handler `activate` solo
    purga caches con un nombre distinto.
 
-`scripts/check-version-bump.js` aplica (2): hace
+`scripts/checks/check-version-bump.js` aplica (2): hace
 `git show HEAD:sw.js` para ver qué `VERSION` había en el
 último commit, lo compara contra el `VERSION` actual, y
 verifica que `FILES` y el diff contra HEAD coincidan. Si no
@@ -936,7 +936,7 @@ esta lista estén actualizados:
    `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
 6. `sw.js`: añadir los nuevos `strings.<locale>.js` a
    `FILES` y bumpear `VERSION`.
-7. `scripts/check.js`: la verificación de paridad funciona
+7. `scripts/checks/check.js`: la verificación de paridad funciona
    en N locales sin cambios de código (los coge todos vía
    `fs.readdirSync`); confirmar que el script sigue pasando
    tras añadir el locale.
@@ -996,8 +996,8 @@ ficheros de superficie (`*.html`, `*.js`, `*.css`, `sw.js`,
 `manifest.json`, `data.js`):
 
 ```bash
-node scripts/check.js           # debe reportar OK (N checks, sin fallos)
-node scripts/check-version-bump.js   # debe pasar
+node scripts/checks/check.js           # debe reportar OK (N checks, sin fallos)
+node scripts/checks/check-version-bump.js   # debe pasar
 ```
 
 Después abrir las páginas afectadas en un navegador en

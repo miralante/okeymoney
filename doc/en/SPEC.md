@@ -447,7 +447,7 @@ Where it applies and where it doesn't:
   internal context, not visible to whoever uses the app, and is the
   very reason this rule exists.
 
-This rule is checked automatically: `node scripts/check.js` fails if
+This rule is checked automatically: `node scripts/checks/check.js` fails if
 any of those terms show up in the files the end user sees.
 
 ### 5.1 Public-facing wording: "persona tipo" euphemism
@@ -576,7 +576,7 @@ from the `rewardCents` field in its `data.js` and is formatted with
 > registered in `App.money.practice` (see `assets/js/money.js`) and
 > localised through the `practice.*` keys of each
 > `strings.<locale>.js`. Keeping es/en parity on those keys is
-> mandatory (`scripts/check.js`).
+> mandatory (`scripts/checks/check.js`).
 
 #### 7.4.1 Content expansion contract
 

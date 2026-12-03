@@ -41,14 +41,14 @@
  * service worker, and scripts/check-sw-browser.js at the suite root just
  * invokes each copy.
  *
- * Run: node scripts/check-sw-redirects.js
+ * Run: node scripts/browser/check-sw-redirects.js
  */
 
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const PORT = 8841;
 const NAME = path.basename(ROOT);
 

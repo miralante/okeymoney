@@ -122,7 +122,7 @@ esa sección antes de escribir ningún código.**
 - [ ] Recompensa (okeys) fijada según la tabla de
       [`equipo.md`](equipo.md).
 - [ ] Caché del service worker: `VERSION` subida en `sw.js`.
-- [ ] `node scripts/check.js` pasa.
+- [ ] `node scripts/checks/check.js` pasa.
 
 ## 5. Ver también
 

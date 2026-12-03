@@ -31,7 +31,7 @@ module.exports = defineConfig({
     headless: true,
   },
   webServer: {
-    command: `node scripts/serve.js ${PORT}`,
+    command: `node scripts/dev/serve.js ${PORT}`,
     url: `http://127.0.0.1:${PORT}/`,
     timeout: 30000,
     reuseExistingServer: !process.env.CI,

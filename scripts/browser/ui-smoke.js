@@ -6,7 +6,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 
 /* La app se identifica por el nombre que ella misma declara (data-suite-name),
    no por el nombre de la carpeta en la que está desplegada: el repo
@@ -1618,7 +1618,7 @@ async function exerciseNumbers(page, baseUrl) {
   await page.reload();
 
   /* Números es tarjeta de la portada pública: enlaza al grupo, que lista
-     Tipos de números y Los números (ver PUBLIC_SLUGS de scripts/check.js). */
+     Tipos de números y Los números (ver PUBLIC_SLUGS de scripts/checks/check.js). */
   assert.equal(await page.locator('a[href="tools/numbers-group/"]').count(), 1,
     'La portada pública no muestra Números');
   /* Positivos y negativos ya no es una herramienta propia: la clave

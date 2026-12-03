@@ -233,7 +233,7 @@ stay coherent across the three consumers.
 ## ✅ Validating changes
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No 
@@ -304,9 +304,9 @@ unregister the service worker from DevTools (`Application → Service
 workers → Unregister`) and clear site data.
 
 The `scripts/` directory holds two helpers worth knowing:
-[`scripts/check-version-bump.js`](scripts/check-version-bump.js) (runs
+[`scripts/checks/check-version-bump.js`](scripts/checks/check-version-bump.js) (runs
 in CI, catches missed `VERSION` bumps on cached files) and
-[`scripts/serve.js`](scripts/serve.js) (a tiny local static server
+[`scripts/dev/serve.js`](scripts/dev/serve.js) (a tiny local static server
 that mimics Cloudflare's behaviour for previews).
 
 ---

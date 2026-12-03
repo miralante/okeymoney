@@ -51,7 +51,7 @@ To expand the content:
 3. Register each simulation in `DATA.simulations` with its `unitId`, group,
    language keys and action.
 4. Add the strings in English and Spanish, then run
-   `node scripts/check.js`.
+   `node scripts/checks/check.js`.
 
 The checker detects duplicate ids, units without activities, references to
 missing units, broken routes and simulation actions the app does not know.

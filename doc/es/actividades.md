@@ -53,7 +53,7 @@ mano. Para ampliar el contenido:
 3. Registra cada simulación en `DATA.simulations` con su `unitId`, grupo,
    claves de idioma y acción.
 4. Añade las cadenas en español e inglés y ejecuta
-   `node scripts/check.js`.
+   `node scripts/checks/check.js`.
 
 El verificador detecta ids duplicados, unidades sin actividad, referencias
 a unidades inexistentes, rutas rotas y acciones de simulación que la app no

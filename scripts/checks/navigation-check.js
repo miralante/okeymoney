@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /* Okeymoney — navigation smoke test
  * Usage:
- *   node scripts/navigation-check.js
- *   node scripts/navigation-check.js https://example.com/
+ *   node scripts/checks/navigation-check.js
+ *   node scripts/checks/navigation-check.js https://example.com/
  */
 'use strict';
 
 var fs = require('fs');
 var path = require('path');
 
-var ROOT = path.join(__dirname, '..');
+var ROOT = path.join(__dirname, '..', '..');
 var BASE = (process.argv[2] || 'https://okeymoney.apptonomia.uk/').replace(/\/+$/, '') + '/';
 var failures = [];
 

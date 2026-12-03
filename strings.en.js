@@ -1,4 +1,4 @@
-/* Okeymoney — English texts (parity with strings.es.js, checked by scripts/check.js). */
+/* Okeymoney — English texts (parity with strings.es.js, checked by scripts/checks/check.js). */
 (function () {
   'use strict';
   App.i18n.register({

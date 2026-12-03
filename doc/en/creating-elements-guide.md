@@ -115,7 +115,7 @@ that section before writing any code.**
       `unitId`; keep its theme (`concepts`, `daily` or `safety`).
 - [ ] Reward (okeys) set per [`team.md`](team.md) table.
 - [ ] Service worker cache `VERSION` bumped in `sw.js`.
-- [ ] `node scripts/check.js` passes.
+- [ ] `node scripts/checks/check.js` passes.
 
 ## 5. See also
 

@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '..', '..');
 const load = (file, context) => vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, {filename:file});
 let checks = 0;
 function check(fn) { fn(); checks++; }

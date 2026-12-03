@@ -91,7 +91,7 @@ set of recipes that keep every sibling consistent.
 
 1. Edit the source-of-truth `strings.es.js` (`es` by default).
 2. Mirror the change in every other locale file (`en` minimum).
-3. Run `node scripts/check.js` to verify key parity.
+3. Run `node scripts/checks/check.js` to verify key parity.
 4. Open a PR with a one-line description.
 
 ### New language
@@ -117,8 +117,8 @@ never is — open an issue first.
 
 ## ✅ Checklist before opening a PR
 
-- [ ] `node scripts/check.js` passes locally.
-- [ ] `node scripts/check-version-bump.js` passes if `sw.js` was
+- [ ] `node scripts/checks/check.js` passes locally.
+- [ ] `node scripts/checks/check-version-bump.js` passes if `sw.js` was
       touched, and `VERSION` was bumped for any cached file change.
 - [ ] If you added UI strings, every supported locale is in sync.
 - [ ] You tested in a real desktop browser and on mobile if the app

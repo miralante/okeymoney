@@ -261,7 +261,7 @@ rule: 4–6 options per screen). Display names live in
 `strings.<locale>.js` under `categories.<id>`, resolved with
 `App.i18n.t('categories.' + id)`. Adding a category is one line in
 `data.js` plus one key in each `strings.<locale>.js` — checked for es/en
-parity by `scripts/check.js`.
+parity by `scripts/checks/check.js`.
 
 ---
 
@@ -284,7 +284,7 @@ ES/EN system, same shape as the sibling apps. Active language:
 Spanish, then to the literal key. `apply([root])` paints every
 `[data-i18n]`/`[data-i18n-aria]` node under `root` (default `document`).
 Each `strings.<locale>.js` calls `App.i18n.register(dict, 'es'|'en')`;
-`scripts/check.js` fails the build if the two files' keys don't match.
+`scripts/checks/check.js` fails the build if the two files' keys don't match.
 
 ### 4.3 `window.App.money` (`money.js`)
 
@@ -304,7 +304,7 @@ cents.
 
 The `practice.*` keys (`name`, `plural`, `sub`, `symbol`) are registered
 in `App.i18n` inside `money.js` for both locales and are checked for
-parity by `scripts/check.js`. See §10 for the practice wallet that
+parity by `scripts/checks/check.js`. See §10 for the practice wallet that
 uses these formatters.
 
 ### 4.4 `window.App.storage` (`storage.js`)
@@ -346,7 +346,7 @@ mirror). The short version: one file per language
 (`strings.es.js` / `strings.en.js`), both loaded synchronously (no
 `document.write`, so `App.i18n.register` always runs before `data.js` /
 `app.js` read any text). `es` is the default and the source of truth.
-`scripts/check.js` fails if any two `strings.<locale>.js` files in the same
+`scripts/checks/check.js` fails if any two `strings.<locale>.js` files in the same
 scope (root, `legal/`) have different key sets. Adding a UI string: add
 the key to **every** `strings.<locale>.js` in the same shape; adding a
 new supported language: follow the 9-step recipe in `I18N.md` §5
@@ -403,10 +403,10 @@ python -m http.server 8080     # → http://localhost:8080/index.html
 npx serve .
 
 # Structural + i18n check (no npm install needed — stdlib only)
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
-`scripts/check.js` checks: every `.js` file parses, `strings.es.js` /
+`scripts/checks/check.js` checks: every `.js` file parses, `strings.es.js` /
 `strings.en.js` have matching keys (root app and `legal/`), every path in
 `sw.js`'s `FILES` exists on disk, and every `manifest.json` icon
 exists. CI (`.github/workflows/validate.yml`) runs the same command on
@@ -509,7 +509,7 @@ with the agent's emoji avatar (`👤` / `🏪` / `🏦`), a role label from
    `assets/css/activities.css` and the shared `activity-runtime.js`.
 2. Add `agente` and `agenteName` to each case in `app.js` so the runtime
    paints the agent card.
-3. Add the keys to both `strings.<locale>.js` and check `scripts/check.js`.
+3. Add the keys to both `strings.<locale>.js` and check `scripts/checks/check.js`.
 4. Add the slug to `DATA.activities` in `data.js` (root) with
    `available: true` and a `theme` matching one of `DATA.learnThemes`
    (`concepts` / `daily` / `safety` — add a new theme entry there, with
@@ -727,7 +727,7 @@ the **template**; deviations are called out where they apply.
 
 Each standalone folder ships its own `strings.es.js` /
 `strings.en.js`. They follow the **flat-key, IIFE-register**
-pattern; `scripts/check.js` extracts the dictionary via
+pattern; `scripts/checks/check.js` extracts the dictionary via
 `vm.createContext` with a stub `App.i18n.register` and enforces
 key parity between locales.
 
@@ -855,7 +855,7 @@ Two rules govern changes to `FILES`:
    because the `activate` handler only purges caches with a
    different name.
 
-`scripts/check-version-bump.js` enforces (2): it
+`scripts/checks/check-version-bump.js` enforces (2): it
 `git show HEAD:sw.js` to see what `VERSION` was at the last
 commit, compares against the current `VERSION`, and checks
 that `FILES` and the diff against HEAD agree. If they don't,
@@ -885,7 +885,7 @@ incomplete until **every** file in this list is updated:
    `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
 6. `sw.js`: add the new `strings.<locale>.js` files to
    `FILES` and bump `VERSION`.
-7. `scripts/check.js`: the parity check works in N locales
+7. `scripts/checks/check.js`: the parity check works in N locales
    with no code change (it picks up every
    `strings.<locale>.js` pair via `fs.readdirSync`); confirm
    the script still passes after the locale is added.
@@ -941,8 +941,8 @@ Run this on every PR that touches any of the surface files
 (`*.html`, `*.js`, `*.css`, `sw.js`, `manifest.json`, `data.js`):
 
 ```bash
-node scripts/check.js           # must report OK (N checks, no failures)
-node scripts/check-version-bump.js   # must pass
+node scripts/checks/check.js           # must report OK (N checks, no failures)
+node scripts/checks/check-version-bump.js   # must pass
 ```
 
 Then open the affected pages in a browser at

@@ -458,7 +458,7 @@ Dónde se aplica y dónde no:
   contexto interno, no contenido visible para quien usa la app, y es
   justamente la razón por la que esta regla existe.
 
-Esta regla se comprueba automáticamente: `node scripts/check.js`
+Esta regla se comprueba automáticamente: `node scripts/checks/check.js`
 falla si cualquiera de esos términos aparece en los archivos que ve
 quien usa la app.
 
@@ -596,7 +596,7 @@ con `App.money.formatPractice`.
 > vienen registrados en `App.money.practice` (ver `assets/js/money.js`)
 > y se localizan a través de las claves `practice.*` de cada
 > `strings.<locale>.js`. Mantener la paridad es/en en esas claves es
-> obligatorio (`scripts/check.js`).
+> obligatorio (`scripts/checks/check.js`).
 
 #### 7.4.1 Contrato de ampliación de contenidos
 

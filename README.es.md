@@ -252,7 +252,7 @@ consumidores.
 ## ✅ Validar los cambios
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No hace falta 
@@ -326,9 +326,9 @@ desregistra el SW desde DevTools (`Application → Service workers →
 Unregister`) y borra los datos del sitio.
 
 La carpeta `scripts/` tiene dos helpers útiles:
-[`scripts/check-version-bump.js`](scripts/check-version-bump.js)
+[`scripts/checks/check-version-bump.js`](scripts/checks/check-version-bump.js)
 (corre en CI, detecta subidas de `VERSION` olvidadas en ficheros
-cacheados) y [`scripts/serve.js`](scripts/serve.js) (un servidor
+cacheados) y [`scripts/dev/serve.js`](scripts/dev/serve.js) (un servidor
 estático local mínimo que imita el comportamiento de Cloudflare para
 previsualizaciones).
 
