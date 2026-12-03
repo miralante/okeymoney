@@ -8,18 +8,17 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright')
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
-/* La app se identifica por el nombre que ella misma declara (data-suite-name),
-   no por el nombre de la carpeta en la que está desplegada: el repo
-   miralante/enroca es la app Ludia, y el CI la despliega como `enroca` mientras
-   que el espacio de trabajo la llama `ludia`. Con el nombre de la carpeta, el
-   crawler se tomaba por otra app y recorría sus ramas equivocadas. */
+/* The app identifies itself by the name it declares (data-suite-name), not by the
+   folder it is deployed from: the miralante/enroca repo is the Ludia app, and CI
+   deploys it as `enroca` while the workspace calls it `ludia`. With the folder name,
+   the crawler took it for another app and walked the wrong routes. */
 const APP = (function () {
   try {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     const declared = html.match(/data-suite-name="([^"]+)"/);
     if (declared && declared[1].trim()) return declared[1].trim().toLowerCase();
   } catch (error) {
-    /* La app no tiene index.html: se cae al nombre de la carpeta. */
+    /* No index.html: fall back to the folder name. */
   }
   return path.basename(ROOT);
 })();
@@ -36,8 +35,8 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.wav': 'audio/wav',
 };
 const EXTRA_HASH_ROUTES = {
-  /* Ludia se renombró desde Enroca y conserva el mismo juego de tablas,
-     así que las dos claves listan exactamente las mismas rutas. */
+  /* Ludia was renamed from Enroca and keeps the same route table,
+     so both keys list exactly the same routes. */
   enroca: [
     '#home', '#settings', '#learn', '#exercise/all', '#minigames',
     '#play', '#privacy',
@@ -128,7 +127,7 @@ function publicRoutes() {
           '&titulo=' + encodeURIComponent(deck.tema || deck.topic || 'Memofun'));
       }
     } catch (error) {
-      throw new Error('No se pudo preparar la baraja funcional de Memofun: ' + error.message);
+      throw new Error('Could not prepare the working deck for Memofun: ' + error.message);
     }
   }
   return Array.from(new Set([BASE_PATH].concat(routes, hashes, dynamic))).sort();
@@ -142,9 +141,8 @@ function startServer() {
 
     let filePath = path.resolve(ROOT, pathname.replace(/^\/+/, '') || 'index.html');
     if (pathname === '/') filePath = path.join(ROOT, 'index.html');
-    // Cloudflare Pages sirve las páginas .html también sin extensión. Se
-    // replica esa ruta aquí para que la comprobación de enlaces internos
-    // valide las mismas URLs que en producción.
+    // Cloudflare Pages also serves .html pages without the extension. That route
+    // is replicated here so the internal-link check validates the same URLs as production.
     if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) {
       filePath += '.html';
     }
@@ -191,25 +189,23 @@ async function waitForApp(page) {
   await page.waitForTimeout(SETTLE_MS);
   await page.locator('body').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
   const main = page.locator('main, #app, #contenido, #main, .container, body').first();
-  assert.ok(await main.count() > 0, 'La página no contiene un contenedor principal');
-  assert.ok(await main.isVisible().catch(() => false), 'El contenedor principal no es visible');
-  assert.ok((await main.innerText().catch(() => '')).trim(), 'El contenedor principal está vacío');
+  assert.ok(await main.count() > 0, 'The page has no main container');
+  assert.ok(await main.isVisible().catch(() => false), 'The main container is not visible');
+  assert.ok((await main.innerText().catch(() => '')).trim(), 'The main container is empty');
 }
 
-/* El desplegable compartido es un panel que se abre y se cierra, asi que
-   el helper tiene que abrirlo y devolver la opcion ya resuelta: un locator
-   perezoso mas un guard de isVisible se habria saltado el ejercicio
-   entero en silencio. Los cinco dialectos de dos botones se quedan como
-   respaldo para una pagina que aun los lleve. */
+/* The shared language picker is a panel that opens and closes, so the helper has to
+   open it and return the option already resolved: a lazy locator plus an isVisible
+   guard would skip the whole exercise silently. The five two-button dialects stay
+   as a fallback for a page that still uses them. */
 async function languageLocator(page, language) {
   const btn = page.locator('#locale-picker .locale-picker-btn');
   if (await btn.count()) {
-    /* Con `languageInDrawer` el desplegable vive DENTRO del cajon, asi
-       que no siempre esta a la vista. No basta con abrirlo una vez al
-       principio: `App.i18n.setLocale()` hace `location.reload()`, y al
-       recargar el cajon vuelve a cerrarse. Se abre aqui, justo antes de
-       pulsar, que es cuando puede hacer falta. El cierre lo hace
-       `exerciseLanguages()` en su `finally`. */
+    /* With `languageInDrawer` the picker lives INSIDE the drawer, so it is not always
+       in view. Opening it once at the start is not enough: `App.i18n.setLocale()` does
+       `location.reload()`, and a reload closes the drawer again. It is opened here, right
+       before the click, which is when it may be needed. `exerciseLanguages()` closes it
+       in its `finally`. */
     const drawer = page.locator('#accessibility-settings');
     if (await drawer.count() && !await drawer.isVisible().catch(() => false)) {
       await page.locator('.locale-settings-trigger').click();
@@ -223,15 +219,14 @@ async function languageLocator(page, language) {
     'button[data-locale="' + language + '"]:visible',
     'button[data-lang="' + language + '"]:visible',
     'button[data-locale-switch="' + language + '"]:visible',
-    'button.language-btn[data-lang="' + language + '"]:visible',
+    'button.idioma-btn[data-lang="' + language + '"]:visible',
     'button.lang-btn[data-lang="' + language + '"]:visible',
   ].join(', ')).first();
 }
 
-/* El desplegable es la primera fila del cajón de ajustes, asi que abrir el
-   ⚙️ es parte del ejercicio de idioma —y cerrarlo tambien: el backdrop se
-   queda encima y las tres funciones que van despues en runRoute() chocan
-   contra el, con un fallo que aparece lejos de su causa. */
+/* The picker is the first row of the settings drawer, so opening the ⚙️ is part of the
+   language exercise — and so is closing it: the backdrop would stay on top and the three
+   functions that follow in runRoute() would run into it, failing far from the cause. */
 async function closeSettingsDrawer(page) {
   const drawer = page.locator('#accessibility-settings');
   if (!await drawer.count() || !await drawer.isVisible().catch(() => false)) return;
@@ -243,24 +238,24 @@ async function languageIsActive(page, button, language) {
   const lang = (await page.locator('html').getAttribute('lang')) || '';
   if (lang.toLowerCase().startsWith(language)) return true;
   if (await button.getAttribute('aria-pressed') === 'true') return true;
-  /* El desplegable marca la opcion activa con aria-selected, no aria-pressed. */
+  /* The picker marks the active option with aria-selected, not aria-pressed. */
   if (await button.getAttribute('aria-selected') === 'true') return true;
-  return /\b(active|activo|selected|seleccionado)\b/.test(
+  return /\b(active|selected)\b/.test(
     (await button.getAttribute('class')) || '');
 }
 
-/* Pulsa una opcion de idioma y espera a que la app se asiente. Devuelve
-   false cuando el clic no se pudo completar: hay apps que rehacen el
-   desplegable mientras se pulsa (Sinonimia repinta en caliente al cambiar de
-   idioma: cambia el hash y la ruta se vuelve a pintar), y entonces el
-   elemento puede no llegar a estar quieto nunca. */
+/* Clicks a language option and waits for the app to settle. Returns
+   false when the click could not be completed: some apps rebuild the
+   picker while it is clicked (Sinonimia repaints live when the language changes:
+   the hash changes and the route is painted again), and then the
+   element may never become stable. */
 async function clickLanguageOption(page, language) {
   const option = await languageLocator(page, language);
   if (!await option.count() || !await option.isVisible().catch(() => false)) return false;
   try {
     await option.click({ timeout: 5000 });
   } catch (error) {
-    /* Con `force` se pulsa igual, sin esperar a que el elemento este quieto. */
+    /* With `force` it is clicked anyway, without waiting for the element to be stable. */
     try {
       await option.click({ timeout: 5000, force: true });
     } catch (retryError) {
@@ -273,10 +268,10 @@ async function clickLanguageOption(page, language) {
 }
 
 async function exerciseLanguages(page) {
-  /* Abrir el ⚙️ es cosa de `languageLocator()`, que es quien lo necesita y
-     quien sabe si hace falta: entre una llamada y otra la app puede
-     recargar y cerrarlo. Aquí solo se cuenta si existe, para poder
-     devolverlo a su sitio al terminar con el `finally` de abajo. */
+  /* Opening the ⚙️ is the job of `languageLocator()`, which is the one that needs it and
+     knows whether it is required: between one call and the next the app may reload and
+     close it. Here we only record whether it exists, so it can be put back where it was
+     in the `finally` below. */
   const hasDrawer = await page.locator('#accessibility-settings').count();
   try {
     const en = await languageLocator(page, 'en');
@@ -284,32 +279,32 @@ async function exerciseLanguages(page) {
     const before = await page.locator('main, #app, #contenido, #main, .container, body').first()
       .innerText().catch(() => '');
     if (!await clickLanguageOption(page, 'en')) {
-      /* Sinonimia repinta en caliente al cambiar de idioma y su desplegable
-         puede rehacerse mientras se pulsa. Alli se avisa y se sigue; el
-         resto de la suite exige que el cambio se vea. */
-      if (APP !== 'sinonimia') assert.fail('El selector no activa English');
-      process.stdout.write('\n[sinonimia] AVISO: el desplegable no se pudo pulsar');
+      /* Sinonimia repaints live when the language changes and its picker may be rebuilt
+         while it is clicked. There it is reported and the run goes on; the rest of the
+         suite requires the change to show. */
+      if (APP !== 'sinonimia') assert.fail('The picker does not activate English');
+      process.stdout.write('\n[sinonimia] NOTICE: the picker could not be clicked');
       return;
     }
     const after = await page.locator('main, #app, #contenido, #main, .container, body').first()
       .innerText().catch(() => '');
-    /* Se vuelve a pedir la opcion: el panel se cierra al elegir, asi que la
-       de antes ya no es visible. */
+    /* The option is requested again: the panel closes on choice, so the earlier one
+       is no longer visible. */
     const enAgain = await languageLocator(page, 'en');
     assert.ok(await languageIsActive(page, enAgain, 'en') || before !== after,
-      'El selector no activa English');
+      'The picker does not activate English');
     const es = await languageLocator(page, 'es');
     if (await es.count() && await es.isVisible().catch(() => false)) {
       if (!await clickLanguageOption(page, 'es')) {
-        if (APP !== 'sinonimia') assert.fail('El selector no vuelve a Español');
-        process.stdout.write('\n[sinonimia] AVISO: el desplegable no volvió a Español');
+        if (APP !== 'sinonimia') assert.fail('The picker does not switch back to Español');
+        process.stdout.write('\n[sinonimia] NOTICE: the picker could not be clicked back to Español');
         return;
       }
       const esAgain = await languageLocator(page, 'es');
       const backToEs = await languageIsActive(page, esAgain, 'es');
       if (!backToEs) {
-        if (APP !== 'sinonimia') assert.ok(backToEs, 'El selector no vuelve a Español');
-        process.stdout.write('\n[sinonimia] AVISO: el selector no volvió a Español');
+        if (APP !== 'sinonimia') assert.ok(backToEs, 'The picker does not switch back to Español');
+        process.stdout.write('\n[sinonimia] NOTICE: the picker did not switch back to Español');
       }
     }
   } finally {
@@ -331,9 +326,9 @@ async function exerciseUnsupportedBrowserLanguage(browser, baseUrl) {
       pickerLocale: (document.querySelector('.locale-picker-current')?.textContent || '').trim(),
     }));
     assert.strictEqual(result.htmlLocale, 'en',
-      'Un navegador fr-FR debe cargar inglés cuando francés no está implementado');
+      'An fr-FR browser must load English when French is not implemented');
     assert.strictEqual(result.pickerLocale, 'EN',
-      'El selector debe mostrar EN cuando fr-FR no está implementado');
+      'The picker must show EN when fr-FR is not implemented');
   } finally {
     await page.close().catch(() => {});
     await context.close().catch(() => {});
@@ -365,16 +360,15 @@ async function exerciseSoundSettings(browser, baseUrl) {
     const success = page.locator('[data-settings-success]');
     const error = page.locator('[data-settings-error]');
     await success.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-    assert.strictEqual(await success.isChecked(), true, 'El sonido de acierto debe estar activo por defecto');
-    assert.strictEqual(await error.isChecked(), false, 'El sonido de error debe estar desactivado por defecto');
+    assert.strictEqual(await success.isChecked(), true, 'The success sound must be on by default');
+    assert.strictEqual(await error.isChecked(), false, 'The error sound must be off by default');
     await success.uncheck();
     await error.check();
-    /* La clave de los sonidos no es la misma en todas las apps: el chrome
-       compartido usa `cfg.soundStorageKey || 'apptonomia:sounds'` y Ludia
-       guarda las suyas en `miralante:sounds` (assets/js/core.js). En vez de
-       adivinarla se busca la clave que el cajón acaba de escribir: primero
-       la que declara la app y, si no está, la única del localStorage que
-       guarda el estado {success, error}. */
+    /* The sounds key is not the same in every app: the shared chrome uses
+       `cfg.soundStorageKey || 'apptonomia:sounds'` and Ludia keeps its own in
+       `miralante:sounds` (assets/js/core.js). Instead of guessing it, we look for the key
+       the drawer has just written: first the one the app declares and, failing that, the
+       only localStorage entry that holds the {success, error} state. */
     const soundsKey = await page.evaluate(() => {
       const cfg = window.LocalePickerConfig || {};
       const preferred = cfg.soundStorageKey || 'apptonomia:sounds';
@@ -389,7 +383,7 @@ async function exerciseSoundSettings(browser, baseUrl) {
       return preferred;
     });
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), soundsKey),
-      { success: false, error: true }, 'Los sonidos deben guardarse en la configuración común');
+      { success: false, error: true }, 'The sounds must be saved in the shared settings');
     const audio = await page.evaluate(async () => {
       let playSuccess, playError;
       if (window.App && window.App.feedback) {
@@ -410,9 +404,9 @@ async function exerciseSoundSettings(browser, baseUrl) {
     });
     if (audio) {
       assert.strictEqual(audio.tonesWithSuccessMuted, 0,
-        'El interruptor debe silenciar el sonido de acierto real de la app');
+        'The switch must mute the app\'s real success sound');
       assert.ok(audio.tonesWithErrorEnabled > 0,
-        'El interruptor debe habilitar el sonido de error real de la app');
+        'The switch must enable the app\'s real error sound');
     }
   } finally {
     await page.close().catch(() => {});
@@ -444,33 +438,33 @@ async function exerciseFontSizeSettings(browser, baseUrl) {
       parseFloat(getComputedStyle(document.documentElement).getPropertyValue(variable)), scaleVariable);
     if (nativePrefs) {
       assert.strictEqual(await readScale(), 1.3,
-        'La preferencia de tamaño guardada en la app debe aplicarse al cargar');
+        'The text size saved in the app must apply on load');
     }
     const fontSizeBefore = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
 
     await page.locator('.locale-settings-trigger').click();
     await page.locator('[data-settings-size="large"]').click();
     assert.strictEqual(await readScale(), 1.15,
-      'El tamaño elegido debe cambiar la escala tipográfica visible de la app');
+      'The chosen size must change the visible type scale of the app');
     const fontSizeAfter = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
     assert.notStrictEqual(fontSizeAfter, fontSizeBefore,
-      'El tamaño elegido debe modificar el tamaño calculado del texto de la app');
+      'The chosen size must change the computed text size of the app');
     assert.strictEqual(await page.locator('[data-settings-size="large"]').getAttribute('aria-pressed'), 'true');
-    /* La clave de los ajustes la elige cada app (LocalePickerConfig), así que
-       se lee en runtime en vez de suponerla: `sinonimia-idioma:accessibility`,
+    /* The settings key is chosen by each app (LocalePickerConfig), so it is read at
+       runtime instead of assumed: `sinonimia-idioma:accessibility`,
        `ludia:locale:accessibility`, `calculia:locale:accessibility`, ... */
     const settingsKey = await page.evaluate(() => {
       const cfg = window.LocalePickerConfig || {};
       return cfg.settingsStorageKey || ((cfg.storageKey || 'apptonomia:locale') + ':accessibility');
     });
     const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), settingsKey);
-    assert.strictEqual(saved.textSize, 'large', 'El tamaño elegido debe guardarse');
+    assert.strictEqual(saved.textSize, 'large', 'The chosen size must be saved');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
     assert.strictEqual(await readScale(), 1.15,
-      'El tamaño elegido debe seguir aplicado tras recargar la app');
+      'The chosen size must stay applied after reloading the app');
     assert.strictEqual(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize)), fontSizeAfter,
-      'El tamaño calculado del texto debe persistir tras recargar la app');
+      'The computed text size must persist after reloading the app');
   } finally {
     await page.close().catch(() => {});
     await context.close().catch(() => {});
@@ -506,19 +500,19 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
     }));
     await drawer.locator('[data-settings-theme="light"]').click();
     assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'light',
-      'El tema claro debe aplicarse al documento');
+      'The light theme must apply to the document');
     const light = await bodyColors();
     await drawer.locator('[data-settings-theme="dark"]').click();
     assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'dark',
-      'El tema oscuro debe aplicarse al documento');
+      'The dark theme must apply to the document');
     const dark = await bodyColors();
-    assert.notDeepEqual(dark.palette, light.palette, 'El tema debe cambiar la paleta visible de la app: ' + JSON.stringify({ dark: dark.palette, light: light.palette }));
+    assert.notDeepEqual(dark.palette, light.palette, 'The theme must change the visible palette of the app: ' + JSON.stringify({ dark: dark.palette, light: light.palette }));
     await drawer.locator('[data-settings-contrast]').check();
     assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'contrast',
-      'Alto contraste debe activar la paleta de contraste');
+      'High contrast must activate the contrast palette');
     const contrast = await bodyColors();
     assert.notDeepEqual(contrast.palette, dark.palette,
-      'Alto contraste debe cambiar la paleta visible respecto al tema oscuro');
+      'High contrast must change the visible palette compared with the dark theme');
     const settingsKey = await page.evaluate(() => {
       const cfg = window.LocalePickerConfig || {};
       return cfg.settingsStorageKey || ((cfg.storageKey || 'apptonomia:locale') + ':accessibility');
@@ -530,11 +524,10 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('.locale-settings-trigger').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'contrast',
-      'El alto contraste debe continuar activo después de recargar');
-    /* El idioma vive DENTRO del cajón de ajustes (`languageInDrawer` en el
-       config de esta app), no como control suelto en la cabecera: hay que
-       abrir el ⚙️ para cambiarlo. La recarga anterior deja el cajón
-       cerrado, así que se abre aquí. */
+      'High contrast must stay active after reloading');
+    /* The language lives INSIDE the settings drawer (`languageInDrawer` in this app's
+       config), not as a loose control in the header: the ⚙️ has to be opened to change it.
+       The reload above leaves the drawer closed, so it is opened here. */
     await page.locator('.locale-settings-trigger').click();
     const languageDrawer = page.locator('#accessibility-settings');
     await languageDrawer.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
@@ -548,18 +541,18 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
        no documentElement at all. The predicate has to answer "not yet"
        instead of throwing, otherwise the TypeError ends the wait instead
        of polling through the navigation. */
-    /* El documento tiene que pasar a inglés al elegirlo en el cajón.
-       Las 6 apps van por el mismo camino: sin excepciones por app. */
+    /* The document must switch to English when chosen in the drawer.
+       All 6 apps take the same path: no per-app exceptions. */
     await page.waitForFunction(() =>
       !!(document.documentElement && document.documentElement.lang.slice(0, 2) === 'en'),
     null, { timeout: NAV_TIMEOUT });
     assert.strictEqual((await page.locator('html').getAttribute('lang') || '').slice(0, 2), 'en',
-      'El desplegable del cajón debe cambiar el idioma activo de la app');
+      'The drawer picker must change the active language of the app');
     assert.strictEqual((await languagePicker.locator('.locale-picker-current').textContent()).trim(), 'EN');
 
-    /* El ⚙️ se queda solo en la fila de la cabecera y el idioma, dentro.
-       Se comprueba que el engranaje es el último de su fila en vez de que
-       esté solo, porque esa fila puede llevar otros controles. */
+    /* The ⚙️ stays only in the header row, with the language inside it.
+       The check is that the gear is the last of its row rather than alone in it,
+       because that row may hold other controls. */
     const gearRow = await page.evaluate(() => {
       const gear = document.querySelector('.locale-settings-trigger');
       const drawer = document.getElementById('accessibility-settings');
@@ -569,15 +562,15 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
       return {
         pickerInDrawer: !!(drawer && picker && drawer.contains(picker)),
         gearIsLast: !!gear && row.lastElementChild === gear,
-        /* `justify-content: flex-end` no siempre vuelve del CSSOM como
-           "flex-end": CSS Box Alignment 3 renombró la alineación de flujo a
-           "flow-end" y Chrome ya devuelve ese nombre. Las dos grafías
-           significan lo mismo, así que se aceptan las dos. */
+        /* `justify-content: flex-end` does not always come back from the CSSOM as
+           "flex-end": CSS Box Alignment 3 renamed the flow alignment to
+           "flow-end" and Chrome already returns that name. Both spellings
+           mean the same, so both are accepted. */
         alignsEnd: !!style && (style.justifyContent === 'flex-end' ||
           style.justifyContent === 'flow-end' || style.justifyContent === 'end'),
-        /* Diagnóstico: si la comprobación falla, el mensaje dice cuál es la
-           fila del engranaje y cómo está alineada, para no tener que adivinar. */
-        fila: row ? row.tagName + '.' + (row.className || '') : '(sin engranaje)',
+        /* Diagnostics: if the check fails, the message says which row the gear is in and
+           how it is aligned, so nobody has to guess. */
+        row: row ? row.tagName + '.' + (row.className || '') : '(no gear)',
         justify: style ? style.justifyContent : null,
         display: style ? style.display : null,
         url: location.href,
@@ -585,19 +578,295 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
       };
     });
     assert.strictEqual(await page.locator('#accessibility-settings .locale-picker-btn').count(), 1,
-      'El cajón debe traer el desplegable de idioma');
-    assert.ok(gearRow.pickerInDrawer, 'El selector de idioma debe vivir dentro del cajón de ajustes');
-    assert.ok(gearRow.gearIsLast, 'El engranaje debe quedar arriba a la derecha, el último de su fila: ' + JSON.stringify(gearRow));
-    assert.ok(gearRow.alignsEnd, 'La fila de controles debe alinearse al final para quedar arriba a la derecha: ' + JSON.stringify(gearRow));
+      'The drawer must contain the language picker');
+    assert.ok(gearRow.pickerInDrawer, 'The language picker must live inside the settings drawer');
+    assert.ok(gearRow.gearIsLast, 'The gear must sit top right, last in its row: ' + JSON.stringify(gearRow));
+    assert.ok(gearRow.alignsEnd, 'The controls row must align to the end so the gear sits top right: ' + JSON.stringify(gearRow));
     assert.strictEqual(await page.locator('#accessibility-settings [data-settings-more]').count(), 0,
-      'El cajón no debe enlazar a la página de ajustes propia del proyecto');
+      'The drawer must not link to the project own settings page');
   } finally {
     await page.close().catch(() => {});
     await context.close().catch(() => {});
   }
 }
 
+async function exerciseConfigLanguage(browser, baseUrl) {
+  const context = await browser.newContext({
+    serviceWorkers: 'block', locale: 'es-ES', viewport: { width: 1280, height: 900 },
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+    assert.strictEqual(await page.locator('html').getAttribute('lang'), 'es');
+    assert.strictEqual(await page.locator('#lang-es').getAttribute('aria-pressed'), 'true');
+    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'false');
 
+    await page.locator('#lang-en').click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en', null, { timeout: NAV_TIMEOUT });
+    assert.strictEqual(await page.title(), 'Settings | Memofun');
+    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'true');
+    assert.strictEqual(await page.locator('#lang-es').getAttribute('aria-pressed'), 'false');
+    assert.strictEqual(await page.evaluate(() => localStorage.getItem('memofun:locale')), 'en');
+
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'true');
+    assert.strictEqual(await page.locator('html').getAttribute('lang'), 'en');
+  } finally {
+    await page.close().catch(() => {});
+    await context.close().catch(() => {});
+  }
+}
+
+async function exerciseNativeSettings(browser, baseUrl) {
+  const context = await browser.newContext({
+    serviceWorkers: 'block', viewport: { width: 1280, height: 900 },
+  });
+  const page = await context.newPage();
+  try {
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('__native_settings_initialized')) {
+        localStorage.clear();
+        sessionStorage.setItem('__native_settings_initialized', 'true');
+      }
+      window.__nativeSettingsTones = 0;
+      window.AudioContext = class {
+        constructor() { this.currentTime = 0; this.destination = {}; }
+        createOscillator() {
+          window.__nativeSettingsTones++;
+          return { frequency: { value: 0 }, connect() {}, start() {}, stop() {} };
+        }
+        createGain() {
+          return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} };
+        }
+      };
+    });
+
+    if (APP === 'calculia') {
+      await page.addInitScript(() => localStorage.setItem('calculia:pairs',
+        JSON.stringify({ stars: 2, completed: 1 })));
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('#btnResetPersona').click();
+      await page.locator('#btnResetPersona').click();
+      assert.ok(await page.evaluate(() => localStorage.getItem('calculia:pairs')),
+        '"Restablecer datos personales" must keep the Calculia progress');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:locale')), null,
+        '"Restablecer datos personales" must erase the saved language');
+      await page.locator('#btnResetApp').click();
+      await page.locator('#btnResetApp').click();
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:pairs')), null,
+        '"Restablecer la app" must erase the Calculia progress');
+    } else if (APP === 'memofun') {
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('#text-size-group [data-value="extraLarge"]').click();
+      assert.strictEqual(await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--text-scale').trim()), '1.3',
+        '"Muy grande" must change the visible text scale');
+      assert.strictEqual(await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('memofun:prefs')).textSize), 'extraLarge');
+      await page.locator('#sounds-group [data-value="off"]').click();
+      assert.strictEqual(await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('memofun:prefs')).sounds), false);
+      await page.evaluate(() => window.App.feedback.success());
+      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), 0,
+        'Turning sounds off in Settings must mute the real Memofun sound');
+      await page.locator('#sounds-group [data-value="on"]').click();
+      await page.evaluate(() => window.App.feedback.success());
+      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
+        'Turning sounds on in Settings must enable the real Memofun sound');
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
+        page.locator('#lang-en').click(),
+      ]);
+      await page.waitForFunction(() =>
+        !!(document.documentElement && document.documentElement.lang.slice(0, 2) === 'en'),
+        null, { timeout: NAV_TIMEOUT });
+      const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks', 'manifest.json'), 'utf8'));
+      const sampleDeck = manifest[0];
+      assert.ok(sampleDeck && sampleDeck.file, 'There must be an installed deck to test the import');
+      await page.locator('#file-input').setInputFiles({
+        name: path.basename(sampleDeck.file), mimeType: 'application/json',
+        buffer: fs.readFileSync(path.join(ROOT, 'decks', sampleDeck.file)),
+      });
+      await page.locator('#import-viewer:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      assert.ok((await page.locator('#flashcard').innerText()).trim(),
+        'A valid JSON deck must open for review');
+      await page.evaluate(() => localStorage.setItem('memofun:progress', JSON.stringify({ stars: 3 })));
+      await page.locator('#btn-reset').click();
+      await page.locator('#btn-reset').click();
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('memofun:progress')), null,
+        'Clearing progress must remove the saved stars');
+    } else if (APP === 'okeymoney') {
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('#btnSettings').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      await page.locator('#btnSettings').click();
+      await page.locator('#textSizeOptions [data-size="extraLarge"]').click();
+      assert.strictEqual(await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--text-scale').trim()), '1.3',
+        'Extra large must change the type scale in Okeymoney');
+      assert.strictEqual(await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('okeymoney:prefs')).textSize), 'extraLarge');
+      const downloadPromise = page.waitForEvent('download');
+      await page.locator('#btnExportData').click();
+      const download = await downloadPromise;
+      assert.match(download.suggestedFilename(), /^okeymoney-backup-.*\.json$/,
+        'Exporting must download a JSON backup');
+      await page.locator('#dataImport').setInputFiles({
+        name: 'backup-invalido.json', mimeType: 'application/json', buffer: Buffer.from('{}'),
+      });
+      await page.waitForFunction(() => document.querySelector('#settingsFeedback').textContent.trim(),
+        null, { timeout: NAV_TIMEOUT });
+      assert.ok(await page.locator('#settingsFeedback').innerText(),
+        'Importing an invalid backup must explain that it could not be loaded');
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.evaluate(() => {
+        localStorage.setItem('okeymoney:data', JSON.stringify({ initialBalanceCents: 5000, movements: [] }));
+        localStorage.setItem('okeymoney:prefs', JSON.stringify({ textSize: 'extraLarge', sounds: true }));
+        localStorage.setItem('okeymoney:locale', 'en');
+      });
+      await page.locator('#btnBorrarPersona').click();
+      const resetPersonalNavigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('#btnBorrarPersona').click();
+      await resetPersonalNavigation;
+      assert.ok(await page.evaluate(() => localStorage.getItem('okeymoney:data')),
+        'Clearing personal data must keep the balance and progress');
+      assert.strictEqual(await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('okeymoney:prefs')).textSize), 'normal');
+      await page.locator('#btnBorrarTodo').click();
+      await page.locator('#btnBorrarTodo').click();
+      assert.strictEqual(await page.evaluate(() =>
+        Object.keys(localStorage).some(key => key.startsWith('okeymoney:'))), false,
+        'Clearing everything must remove only the keys owned by Okeymoney');
+    } else if (APP === 'routime') {
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('#selectorTamano [data-valor="muygrande"]').click();
+      assert.strictEqual(await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--escala-texto').trim()), '1.3',
+        'Extra large must change the type scale of Routime');
+      assert.strictEqual(await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('routime:prefs')).tamanoLetra), 'muygrande');
+      await page.locator('#selectorSonidos [data-valor="off"]').click();
+      assert.strictEqual(await page.evaluate(() =>
+        JSON.parse(localStorage.getItem('routime:prefs')).sonidos), false);
+      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.evaluate(() => window.App.feedback.success());
+      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), 0,
+        'Turning sounds off must mute the real Routime sound');
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('#selectorSonidos [data-valor="on"]').click();
+      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.evaluate(() => window.App.feedback.success());
+      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
+        'Turning sounds on must enable the real Routime sound');
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('#inputOwnAddress').fill('Calle de prueba 12');
+      await page.locator('#btnSaveMyDetails').click();
+      assert.ok(await page.evaluate(() => Object.keys(localStorage)
+        .some(key => (localStorage.getItem(key) || '').includes('Calle de prueba 12'))),
+        'Saving my details must persist the address in this app');
+      const downloadPromise = page.waitForEvent('download');
+      await page.locator('#btnExportar').click();
+      const backup = await downloadPromise;
+      assert.strictEqual(backup.suggestedFilename(), 'Routime-progress.json');
+      const importedProgress = JSON.stringify({ stars: 4, completed: 1 });
+      await page.locator('#inputImportar').setInputFiles({
+        name: 'progreso.json', mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify({ 'routime:pairs': importedProgress })),
+      });
+      await page.locator('#btnImportar').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      await page.waitForFunction(() => !document.querySelector('#btnImportar').disabled,
+        null, { timeout: NAV_TIMEOUT });
+      await page.locator('#btnImportar').click();
+      await page.locator('#btnImportar').click();
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
+        'Restoring a backup must restore the JSON progress');
+      await page.locator('#btnResetPersona').click();
+      await page.locator('#btnResetPersona').click();
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
+        'Resetting personal data must keep the progress');
+      await page.locator('#btnResetApp').click();
+      await page.locator('#btnResetApp').click();
+      assert.strictEqual(await page.evaluate(() =>
+        Object.keys(localStorage).some(key => key.startsWith('routime:'))), false,
+        'Resetting the whole app must clear its local keys');
+    } else if (APP === 'ludia') {
+      await page.goto(baseUrl + '/#settings', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('.locale-settings-trigger').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      await page.locator('.locale-settings-trigger').click();
+      const gearDrawer = page.locator('#accessibility-settings');
+      await gearDrawer.locator('[data-settings-size="large"]').click();
+      assert.strictEqual(await page.locator('html').getAttribute('data-a11y-text'), 'large',
+        'The large size set in the gear must apply to Ludia');
+      await gearDrawer.locator('[data-settings-contrast]').check();
+      assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'contrast',
+        'The contrast set in the gear must activate the Ludia palette');
+      await gearDrawer.locator('[data-settings-close]').click();
+      await page.locator('[data-setting="names"]').check();
+      assert.ok(await page.locator('html').evaluate(node => node.classList.contains('piece-names')),
+        'Showing names must activate the piece labels');
+      await page.locator('[data-setting="sounds"]').check();
+      await page.evaluate(async () => window.App.sound.play('success'));
+      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
+        'Turning sounds on must allow the real Ludia sound');
+      await page.locator('[data-setting="sounds"]').uncheck();
+      const mutedAt = await page.evaluate(() => window.__nativeSettingsTones);
+      await page.evaluate(async () => window.App.sound.play('success'));
+      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), mutedAt,
+        'Turning sounds off must mute the real Ludia sound');
+      await page.evaluate(() => window.App.storage.write('progress', { lessons: ['test'], exercises: {}, minigames: {} }));
+      await page.locator('[data-action="delete-data"]').click();
+      await page.locator('#confirm-action').click();
+      assert.strictEqual(await page.evaluate(() =>
+        Object.keys(localStorage).some(key => key.startsWith('ludia:'))), false,
+        'Deleting data must remove all Ludia progress and preferences');
+    } else if (APP === 'sinonimia') {
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      // A single settings control in the header, as in the other apps.
+      assert.strictEqual(await page.locator('.locale-settings-trigger').count(), 1,
+        'The Sinonimia header must have a single settings control');
+      for (const legacy of ['#letra-mas', '#letra-menos', '#letra-normal', '#contraste-toggle']) {
+        assert.strictEqual(await page.locator(legacy).count(), 0,
+          `The duplicate control ${legacy} must not exist: it fights the drawer over the same setting`);
+      }
+      const before = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+      await page.locator('.locale-settings-trigger').click();
+      await page.locator('[data-settings-size="large"]').click();
+      const after = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+      assert.ok(after > before, 'The large size in the drawer must increase the visible text of Sinonimia');
+      assert.strictEqual(await page.locator('html').getAttribute('data-a11y-text'), 'large');
+      assert.strictEqual(await page.locator('[data-settings-contrast]').isChecked(), false);
+      await page.locator('[data-settings-contrast]').check();
+      assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'contrast',
+        'High contrast must apply the contrast theme of the suite');
+      assert.strictEqual(await page.locator('html').getAttribute('data-a11y-contrast'), 'high');
+      assert.strictEqual(await page.locator('body').evaluate(node => node.classList.contains('high-contrast')), false,
+        'Sinonimia must no longer carry its own high-contrast class');
+      assert.deepEqual(
+        await page.evaluate(() => JSON.parse(localStorage.getItem('sinonimia-idioma:accessibility'))),
+        { textSize: 'large', textSizeSet: true, theme: 'light', contrast: true },
+        'The reading settings must be saved under the shared drawer key');
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.evaluate(() => {
+        localStorage.setItem('sinonimia-progreso', 'guardado');
+        localStorage.setItem('calculia:progreso-prueba', 'conservar');
+      });
+      await page.locator('#erase-iniciar:visible').first().click();
+      await page.locator('#erase-confirm').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      await page.locator('#erase-cancel:visible').first().click();
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), 'guardado',
+        'Cancelling the erase must keep the data');
+      await page.locator('#erase-iniciar:visible').first().click();
+      await page.locator('#erase-confirm-btn:visible').first().click();
+      await page.locator('#erase-resultado').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), null,
+        'Confirming must erase the Sinonimia data');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:progreso-prueba')), 'conservar',
+        'Erasing the Sinonimia data must leave the other projects alone');
+    }
+  } finally {
+    await page.close().catch(() => {});
+    await context.close().catch(() => {});
+  }
+}
 
 /* Routime: the menu footer links "Sobre la app" (about/) right before
    the legal notice. About pages describe the app and show no achievements
@@ -626,14 +895,19 @@ async function exerciseRoutimeAboutPage(browser, baseUrl) {
     await footerLinks.first().waitFor({ state: 'attached', timeout: NAV_TIMEOUT });
     const hrefs = await footerLinks.evaluateAll(links => links.map(a => a.getAttribute('href')));
     const aboutAt = hrefs.findIndex(h => h && h.endsWith('about/'));
+    const configAt = hrefs.findIndex(h => h && h.endsWith('config/'));
     // The shared footer no longer links to the portal (commit 87bf9d9): it starts with "Sobre la app".
-    /* El pie compartido empieza por "Sobre la app" (about/). El enlace a
-       "Configuración" ya no lo pinta el chrome compartido (solo el pie
-       con about/ y legal/), así que solo se comprueba si está: cuando
-       aparece, tiene que ir después de "Sobre la app". */
+    /* The shared footer starts with "Sobre la app" (about/). The link to
+       "Configuración" is no longer painted by the shared chrome (only the footer
+       with about/ and legal/), so it is only checked if present: when
+       it appears, it must come after "Sobre la app". */
     assert.ok(aboutAt === 0,
-      'El pie compartido debe enlazar primero a "Sobre la app"');
-    assert.deepEqual(errors, [], 'el menú no debe lanzar errores: ' + errors.join(' | '));
+      'The shared footer must link to "Sobre la app" first');
+    if (configAt >= 0) {
+      assert.ok(configAt > aboutAt,
+        'The shared footer must link "Configuración" after "Sobre la app"');
+    }
+    assert.deepEqual(errors, [], 'the menu must not throw errors: ' + errors.join(' | '));
   } finally {
     await page.close().catch(() => {});
     await context.close().catch(() => {});
@@ -746,9 +1020,9 @@ async function exerciseApptonomiaProject(page) {
     if (Number.parseInt(await page.locator('#slideNumFoot').innerText(), 10) >= total) break;
   }
   assert.ok(moved >= Math.max(1, total - 1),
-    'La presentación no recorre todas sus diapositivas');
+    'The presentation does not step through all its slides');
   assert.equal(Number.parseInt(await page.locator('#slideNumFoot').innerText(), 10), total,
-    'La presentación no termina en la última diapositiva');
+    'The presentation does not end on its last slide');
   await clickFirstVisible(page, '#btnPrev');
   await page.keyboard.press('ArrowRight');
   await clickFirstVisible(page, '#btnPrint');
@@ -772,22 +1046,22 @@ async function exerciseMemofunStudy(page) {
     await page.waitForTimeout(220);
   }
   assert.ok(await page.locator('#end-screen:not(.hidden)').count(),
-    'Memofun no muestra la pantalla de finalización de la baraja');
+    'Memofun does not show the end-of-deck screen');
   await clickFirstVisible(page, '#btn-study-again');
   return cards ? 1 : 0;
 }
 async function exerciseSinonimia(page, route) {
   let actions = 0;
-  // Los ajustes de lectura viven en el cajón compartido (el ⚙️ de la
-  // cabecera), igual que en el resto de la suite: se abren, se tocan y
-  // se cierran para no tapar el resto del recorrido.
+  // The reading settings live in the shared drawer (the ⚙️ in the
+  // header), as in the rest of the suite: they are opened, touched and
+  // closed so as not to cover the rest of the walk-through.
   const drawer = page.locator('#accessibility-settings');
-  /* El panel entra deslizado (transition: transform 0.16s) y recibe la
-     clase is-open en el frame siguiente. El helper clickFirstVisible
-     clica con force:true, es decir sin esperar a que el elemento esté
-     estable: a mitad de transición el clic se calcula fuera del panel y
-     falla con "Element is outside of the viewport". Aquí el clic es
-     normal, así que Playwright espera a que el control se detenga. */
+  /* The panel slides in (transition: transform 0.16s) and receives the
+     is-open class on the next frame. The clickFirstVisible helper
+     clicks with force:true, that is, without waiting for the element to be
+     stable: mid-transition the click is computed outside the panel and
+     fails with "Element is outside of the viewport". Here the click is
+     normal, so Playwright waits for the control to stop moving. */
   const tapSetting = async (selector) => {
     const control = drawer.locator(selector).first();
     if (!await control.isVisible().catch(() => false)) return false;
@@ -808,7 +1082,7 @@ async function exerciseSinonimia(page, route) {
     // The dictionary loads lazily, so the game renders after DOMContentLoaded.
     await page.waitForSelector(ANSWER_SELECTOR, { state: 'visible', timeout: NAV_TIMEOUT }).catch(() => {});
     actions += await answerVisibleQuestions(page, 10);
-    assert.ok(actions > 0, 'El juego de Sinonimia no permite responder ninguna pregunta');
+    assert.ok(actions > 0, 'The Sinonimia game does not let you answer any question');
     return actions ? 1 : 0;
   }
   const search = page.locator('#search').first();
@@ -818,7 +1092,7 @@ async function exerciseSinonimia(page, route) {
     // sleeping a fixed time.
     await page.waitForSelector('#word-list .card, #no-results:not([hidden])',
       { state: 'attached', timeout: NAV_TIMEOUT })
-      .catch(() => assert.fail('La búsqueda de Sinonimia no produce estado visible'));
+      .catch(() => assert.fail('The Sinonimia search does not produce a visible state'));
     // A search with no match offers to look the text up elsewhere: two links
     // (dictionary, encyclopedia, each in a new tab) and two plain tips (search
     // the Internet, ask your chatbot) that name no product.
@@ -830,18 +1104,18 @@ async function exerciseSinonimia(page, route) {
       const tips = document.getElementById('no-results-tips');
       return box && !box.hidden && tips && /zzqqxxnoword/.test(tips.textContent);
     }, null, { timeout: NAV_TIMEOUT })
-      .catch(() => assert.fail('Una búsqueda sin resultados debe sugerir buscar en otros sitios'));
+      .catch(() => assert.fail('A search with no results must suggest searching elsewhere'));
     const external = await page.locator('#no-results-links a').evaluateAll(links =>
       links.map(a => ({ href: a.href, target: a.target, rel: a.rel })));
-    assert.strictEqual(external.length, 2, 'Se esperaban 2 enlaces de búsqueda externa (diccionario y Wikipedia)');
+    assert.strictEqual(external.length, 2, 'Expected 2 external search links (dictionary and Wikipedia)');
     assert.strictEqual(await page.locator('#no-results-tips li').count(), 2,
-      'Se esperaban 2 consejos (buscar en Internet y preguntar al chatbot)');
+      'Expected 2 tips (search the Internet and ask the chatbot)');
     const chatbotTip = await page.locator('#no-results-tips li').nth(1).textContent();
     assert.ok(/zzqqxxnoword/.test(chatbotTip),
-      'El consejo del chatbot debe incluir la palabra buscada: ' + JSON.stringify(chatbotTip));
+      'The chatbot tip must include the searched word: ' + JSON.stringify(chatbotTip));
     external.forEach(link => {
       assert.ok(/^https:\/\//.test(link.href) && link.target === '_blank' && /noopener/.test(link.rel),
-        'Los enlaces externos deben ser https, abrirse en otra pestaña y llevar noopener: ' + link.href);
+        'External links must be https, open in a new tab and carry noopener: ' + link.href);
     });
     await search.fill('a');
     await page.waitForSelector('#word-list .card', { state: 'attached', timeout: NAV_TIMEOUT });
@@ -855,7 +1129,7 @@ async function exerciseSinonimia(page, route) {
       await word.click();
       // The detail fields arrive in a small chunk fetched on demand.
       await page.waitForSelector('#detail-view:not([hidden]) h2', { state: 'attached', timeout: NAV_TIMEOUT })
-        .catch(() => assert.fail('La tarjeta de palabra no abre el detalle'));
+        .catch(() => assert.fail('The word card does not open the detail'));
       actions += 1;
       await page.goBack({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }).catch(() => {});
       await page.waitForTimeout(SETTLE_MS);
@@ -904,7 +1178,7 @@ async function exerciseOkeymoney(page) {
   const startSelectors = [
     '#nextStepAction', '#activityCatalog button', '#didacticLessons button',
     '#simulationCatalog button', '#financialCycle button',
-    '.card-tile button', '.btn-option', '#btnStartActivity',
+    '.tarjeta button', '.btn-option', '#btnStartActivity',
   ].join(', ');
   if (await clickFirstVisible(page, startSelectors)) actions += 1;
   actions += await answerVisibleQuestions(page, 32);
@@ -918,18 +1192,18 @@ async function exerciseActivityApp(page) {
   const route = new URL(page.url()).pathname;
   if (APP === 'routime' && route.includes('/tools/categories/')) {
     await page.locator('#categoriaPrompt').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-    assert.ok(await page.locator('#options .box:visible').count(),
-      'Categorías no muestra sus opciones');
+    assert.ok(await page.locator('#options .caja:visible').count(),
+      'Categories does not show its options');
     return 1;
   }
   if (APP === 'routime' && route.includes('/tools/clock/')) {
     assert.ok(await clickFirstVisible(page, '#modos .btn-modo:visible'),
-      'Reloj no muestra los modos de práctica');
-    assert.ok(await clickFirstVisible(page, '#niveles .btn-nivel:visible'),
-      'Reloj no muestra los niveles');
+      'Clock does not show the practice modes');
+    assert.ok(await clickFirstVisible(page, '#niveles .btn-level:visible'),
+      'Clock does not show the levels');
     await page.locator('#questionText:visible').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     assert.ok(await page.locator('#options .btn-option:visible').count(),
-      'Reloj no muestra las respuestas de la pregunta');
+      'Clock does not show the answers to the question');
     return 1;
   }
   if (APP === 'routime' && route.includes('/tools/ecos/')) {
@@ -937,14 +1211,14 @@ async function exerciseActivityApp(page) {
     return 1;
   }
   if (APP === 'routime' && route.includes('/tools/whats-missing/')) {
-    await page.locator('#objetos .object:visible').first().waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+    await page.locator('#objetos .objeto:visible').first().waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     await page.locator('#btnListo:visible').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     return 1;
   }
   let actions = 0;
   const starter = [
-    '.btn-nivel', '[data-activity]', '.activity-card button',
-    '.tarjeta-actividad button', '#startButton', '#btnStart',
+    '.btn-level', '[data-activity]', '.activity-card button',
+    '.card-activity button', '#startButton', '#btnStart',
     '#btnStartActivity', '.btn-play', '.btn-activity', '.btn-mode',
     '.btn-jugar', '.menu-grid button', '#optionsGrid .option-btn',
     '#btnConfirmSet',
@@ -983,19 +1257,19 @@ async function exerciseSimpleStart(page, baseUrl, route) {
   /* A start screen with no button at all looks exactly like a working one
      to anything that only counts clicks. */
   assert.ok(await page.locator('button:visible').count() > 0,
-    name + ': la pantalla de inicio se queda sin un solo botón: no hay forma de empezar');
+    name + ': the start screen has no button left: there is no way to start');
   assert.equal(await page.locator('#levels').count(), 0,
-    name + ': vuelve el <div id="levels"> vacío que dejaba la actividad inalcanzable');
+    name + ': the empty <div id="levels"> that left the activity unreachable is back');
   await page.locator('#btnStart').click();
   await page.waitForSelector('#screenGame:not(.hidden)', { timeout: NAV_TIMEOUT });
   actions += 1;
 
   let accepted = 0;
   for (let question = 0; question < 3; question += 1) {
-    /* El locator NO lleva :not([disabled]): en cuanto una opción falla
-       queda deshabilitada, la lista se acorta y los índices se corren,
-       con lo que alguna opción buena no llega a pulsarse nunca. El índice
-       tiene que ser estable y lo habilitado se mira en el elemento. */
+    /* The locator does NOT carry :not([disabled]): as soon as an option is wrong
+       it is disabled, the list shortens and the indexes shift,
+       so a good option may never get clicked. The index has to be stable,
+       and whether it is enabled is checked on the element. */
     const items = page.locator(options);
     const total = await items.count();
     if (!total) break;
@@ -1007,8 +1281,8 @@ async function exerciseSimpleStart(page, baseUrl, route) {
       await page.waitForTimeout(40);
       actions += 1;
       const classes = (await item.getAttribute('class').catch(() => '')) || '';
-      /* Historias coloca una viñeta cada vez y sigue con la siguiente,
-         así que acertar una no termina la pregunta. */
+      /* Historias places one bullet each time and moves on to the next,
+         so getting one right does not end the question. */
       if (classes.includes(SIMPLE_STARTS[path].accepted)) { accepted += 1; continue; }
       const ack = page.locator('#explanationWrap .btn-got-it');
       if (await ack.count() && await ack.first().isVisible().catch(() => false)) {
@@ -1021,7 +1295,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
     actions += 1;
   }
   assert.ok(accepted > 0,
-    name + ': entra al test pero no llega a completar ninguna pregunta');
+    name + ': enters the test but never completes a question');
   return actions ? 1 : 0;
 }
 
@@ -1052,7 +1326,7 @@ async function exerciseShapes(page, baseUrl) {
       return await exerciseShapesOnce(page, baseUrl);
     } catch (error) {
       if (!(error instanceof NoHintSeen) || attempt >= 3) throw error;
-      process.stdout.write('\n[' + APP + '] Formas: ronda sin pistas, se repite (intento ' + (attempt + 1) + ')');
+      process.stdout.write('\n[' + APP + '] Formas: round without hints, retrying (attempt ' + (attempt + 1) + ')');
     }
   }
 }
@@ -1065,15 +1339,15 @@ async function exerciseShapesOnce(page, baseUrl) {
   await page.reload();
   const publicCard = page.locator('a[href="tools/shapes/"]');
   assert.ok(await publicCard.isVisible().catch(() => false),
-    'Formas no aparece en la portada pública');
+    'Formas does not appear on the public home page');
   assert.ok((await publicCard.innerText()).includes('Formas'),
-    'La tarjeta pública no muestra el nombre en español');
+    'The public card does not show the Spanish name');
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.reload();
   assert.ok(await publicCard.isVisible().catch(() => false),
-    'Shapes no aparece en la portada pública en inglés');
+    'Shapes does not appear on the public home page in English');
   assert.ok((await publicCard.innerText()).includes('Shapes'),
-    'La tarjeta pública no muestra el nombre en inglés');
+    'The public card does not show the English name');
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'es'));
   await page.reload();
   await publicCard.click();
@@ -1083,117 +1357,117 @@ async function exerciseShapesOnce(page, baseUrl) {
 
   const introCards = page.locator('#introVisual .shape-compare-item');
   assert.equal(await introCards.count(), 2,
-    'La primera diapositiva no compara visualmente una forma plana y un cuerpo');
+    'The first slide does not visually compare a flat shape and a solid');
   assert.deepEqual(await introCards.locator('h2').allInnerTexts(),
     ['Forma plana', 'Cuerpo'],
-    'La primera diapositiva no presenta los dos conceptos con claridad');
+    'The first slide does not present the two concepts clearly');
   assert.ok((await introCards.nth(0).innerText()).includes('dibujo') &&
     (await introCards.nth(1).innerText()).includes('pelota'),
-  'La explicación inicial no usa ejemplos visuales y palabras cotidianas');
+  'The opening explanation does not use visual examples and everyday words');
   assert.equal(await introCards.locator('.intro-side-mark, .intro-corner-mark').count(), 0,
-    'La primera diapositiva adelanta las marcas de lado y esquina');
+    'The first slide shows the side and corner marks too early');
   assert.ok(await page.locator('#introTitle').isHidden(),
-    'La primera diapositiva muestra una explicación duplicada');
+    'The first slide shows a duplicated explanation');
   await page.locator('#introNext').click();
   const partCards = page.locator('#introVisual .shape-part-item');
-  /* Los tres conceptos, en el orden en que se construyen: el lado, el
-     vértice donde se juntan dos lados, y el perímetro, que es la vuelta
-     por todos ellos. "Esquina" es la palabra de cada día y "vértice" la de
-     geometría: se presentan las dos, porque el niño oye una en la calle y
-     la necesita en el test. */
+  /* The three concepts, in the order they are built: the side, the
+     vertex where two sides meet, and the perimeter, which is the way round
+     all of them. "Esquina" is the everyday word and "vértice" the geometry one:
+     both are presented, because the child hears one in the street and
+     needs the other in the test. */
   assert.deepEqual(await partCards.locator('h2').allInnerTexts(),
     ['Lado', 'Vértice', 'Perímetro'],
-  'La segunda diapositiva no presenta lado, vértice y perímetro');
+  'The second slide does not present side, vertex and perimeter');
   assert.ok((await partCards.nth(0).innerText()).includes('línea recta') &&
     (await partCards.nth(1).innerText()).includes('juntan dos lados') &&
     (await partCards.nth(1).innerText()).includes('esquina'),
-  'La segunda diapositiva no explica lado, vértice y perímetro');
+  'The second slide does not explain side, vertex and perimeter');
   assert.match((await partCards.nth(2).innerText()).toLowerCase(),
     /dar la vuelta/,
-  'La definición de perímetro no explica que es recorrer el borde');
+  'The perimeter definition does not explain that it is going round the edge');
   assert.ok(await partCards.nth(0).locator('.intro-side-mark').count() &&
     await partCards.nth(1).locator('.intro-corner-mark').count() &&
     await partCards.nth(2).locator('.intro-perimeter-mark').count(),
-  'La explicación de lado, vértice y perímetro no tiene marcas visuales');
-  /* El perímetro se apoya en los otros dos, así que no va en paralelo:
-     ocupa la fila entera debajo. Sin esto la tercera tarjeta cae en la
-     segunda columna y deja un hueco al lado. */
+  'The explanation of side, vertex and perimeter has no visual marks');
+  /* The perimeter rests on the other two, so it does not run in parallel:
+     it takes the whole row below. Without this the third card falls into the
+     second column and leaves a gap beside it. */
   const perimeterBox = await partCards.nth(2).boundingBox();
   const sideBox = await partCards.nth(0).boundingBox();
   assert.ok(perimeterBox.width > sideBox.width + 10,
-    'La tarjeta de perímetro no ocupa la fila entera de la diapositiva de conceptos');
+    'The perimeter card does not take the whole row of the concepts slide');
   assert.ok(perimeterBox.y > sideBox.y,
-    'La tarjeta de perímetro no va debajo de lado y vértice');
-  /* El trazo del perímetro marca el camino entero, no un lado suelto:
-     los tres lados del triángulo tienen que aparecer en el dibujo. */
+    'The perimeter card is not below side and vertex');
+  /* The perimeter stroke marks the whole path, not a single side:
+     the three sides of the triangle must appear in the drawing. */
   const perimeterDash = await partCards.nth(2).locator('.intro-perimeter-mark')
     .getAttribute('points');
   assert.equal(perimeterDash.trim().split(/\s+/).length, 3,
-    'La marca de perímetro no recorre el triángulo entero');
+    'The perimeter mark does not trace the whole triangle');
 
-  /* El resto de conceptos van en dos diapositivas más, y cada una tiene su
-     propia forma de enseñar el concepto en el dibujo. Sin esto, añadir un
-     concepto al carrusel podría dejarse sin comprobar ometerlo en la
-     diapositiva que le toca. */
+  /* The remaining concepts go on two more slides, and each has its own
+     way of teaching the concept in the drawing. Without this, adding a
+     concept to the carousel could go unchecked or be left out of the
+     slide it belongs to. */
   await page.locator('#introNext').click();
   const insideCards = page.locator('#introVisual .shape-part-item');
   assert.deepEqual(await insideCards.locator('h2').allInnerTexts(),
     ['Área', 'Volumen'],
-  'La tercera diapositiva no presenta área y volumen');
+  'The third slide does not present area and volume');
   assert.match((await insideCards.nth(0).innerText()).toLowerCase(), /todo lo de dentro/,
-    'La definición de área no dice que es la parte de dentro');
+    'The area definition does not say it is the inside part');
   assert.match((await insideCards.nth(1).innerText()).toLowerCase(), /llenar/,
-    'La definición de volumen no dice que es el hueco de dentro');
-  /* El área se enseña rayando el interior recortado por el contorno, y el
-     volumen con la caja entera en trazos y el cuerpo dentro. */
+    'The volume definition does not say it is the space inside');
+  /* Area is taught by hatching the interior clipped by the outline, and the
+     volume with the whole box in dashes and the solid inside it. */
   assert.equal(await insideCards.nth(0).locator('clipPath polygon').count(), 1,
-    'El rayado del área deja de estar recortado por la forma');
+    'The area hatching is no longer clipped by the shape');
   assert.equal(await insideCards.nth(0).locator('.area-hatch line').count() > 3, true,
-    'El área no se enseña rayada por dentro');
+    'Area is no longer taught with hatching inside');
   assert.equal(await insideCards.nth(1).locator('.intro-space-mark').count(), 1,
-    'El volumen deja de enseñar el hueco que hay dentro del cuerpo');
+    'Volume no longer shows the space inside the solid');
 
   await page.locator('#introNext').click();
   const sameCards = page.locator('#introVisual .shape-part-item');
   assert.deepEqual(await sameCards.locator('h2').allInnerTexts(),
     ['Simetría', 'Semejanza'],
-  'La cuarta diapositiva no presenta simetría y semejanza');
+  'The fourth slide does not present symmetry and similarity');
   assert.match((await sameCards.nth(0).innerText()).toLowerCase(), /dos mitades/,
-    'La definición de simetría no dice que son dos mitades iguales');
+    'The symmetry definition does not say they are two equal halves');
   assert.match((await sameCards.nth(1).innerText()).toLowerCase(), /misma forma a otro tamaño/,
-    'La definición de semejanza no dice que es la misma forma a otro tamaño');
+    'The similarity definition does not say it is the same shape at another size');
   assert.equal(await sameCards.nth(0).locator('.intro-axis-mark').count(), 1,
-    'La simetría no se enseña con una raya de doblar');
+    'Symmetry is not taught with a fold line');
   assert.equal(await sameCards.nth(1).locator('svg polygon').count(), 2,
-    'La semejanza no enseña la misma forma en dos tamaños distintos');
+    'Similarity does not show the same shape at two different sizes');
   await page.locator('#introNext').click();
-  /* Primero el área como cuadraditos que se cuentan dentro de la figura. */
+  /* First, area as little squares counted inside the figure. */
   const countCards = page.locator('#introVisual .shape-part-item');
   assert.deepEqual(await countCards.locator('h2').allInnerTexts(),
     ['Cuadrado', 'Rectángulo', 'Triángulo'],
-  'La diapositiva de contar cuadraditos no presenta cuadrado, rectángulo y triángulo');
+  'The counting-squares slide does not present square, rectangle and triangle');
   assert.match(await countCards.nth(2).innerText(), /mitad del cuadrado/,
-    'El triángulo no dice que cubre la mitad del cuadrado');
+    'The triangle does not say it covers half the square');
   await page.locator('#introNext').click();
-  /* Las áreas por fórmula: cada figura lleva las palabras de su fórmula y el
-     triángulo, que es la mitad de un rectángulo, va debajo de las otras dos. */
+  /* Areas by formula: each figure carries the words of its formula, and the
+     triangle, which is half a rectangle, goes below the other two. */
   const formulaCards = page.locator('#introVisual .shape-part-item');
   assert.deepEqual(await formulaCards.locator('h2').allInnerTexts(),
     ['Cuadrado', 'Rectángulo', 'Triángulo'],
-  'La diapositiva de áreas por fórmula no presenta cuadrado, rectángulo y triángulo');
+  'The area-by-formula slide does not present square, rectangle and triangle');
   assert.match(await formulaCards.nth(2).innerText(), /÷ 2/,
-    'El área del triángulo no dice que se divide entre 2');
+    'The triangle area does not say it is divided by 2');
   await page.locator('#introNext').click();
-  /* Los triángulos, primero por sus lados y luego por sus ángulos. */
+  /* Triangles, first by their sides and then by their angles. */
   const sideCards = page.locator('#introVisual .shape-part-item');
   assert.deepEqual(await sideCards.locator('h2').allInnerTexts(),
     ['Equilátero', 'Isósceles', 'Escaleno'],
-  'La diapositiva de triángulos por lados no está completa');
+  'The triangles-by-sides slide is incomplete');
   await page.locator('#introNext').click();
   const angleCards = page.locator('#introVisual .shape-part-item');
   assert.deepEqual(await angleCards.locator('h2').allInnerTexts(),
     ['Rectángulo', 'Acutángulo', 'Obtusángulo'],
-  'La diapositiva de triángulos por ángulos no está completa');
+  'The triangles-by-angles slide is incomplete');
   await page.locator('#introNext').click();
 
   const galleryNames = [];
@@ -1201,26 +1475,26 @@ async function exerciseShapesOnce(page, baseUrl) {
   for (let i = 0; i < galleryCount; i += 1) {
     galleryNames.push(await page.locator('#introVisual').getAttribute('aria-label'));
     assert.ok((await page.locator('#introTitle').innerText()).trim(),
-      'Falta la explicación de una forma en la galería');
+      'A shape explanation is missing from the gallery');
     assert.equal(await page.locator('#introTitle').evaluate(node =>
       getComputedStyle(node).textTransform), 'capitalize',
-    'El nombre de la forma no destaca con mayúscula inicial');
+    'The shape name does not stand out with an initial capital');
     assert.equal(await page.locator('#introTitle').evaluate(node => node.textContent.trim()),
       galleryNames[galleryNames.length - 1],
-      'La galería añade detalles sobre lados, esquinas o caras en vez de presentar la forma');
+      'The gallery adds details about sides, corners or faces instead of presenting the shape');
     const galleryItem = await page.evaluate(index => window.DATA.gallery[index], i);
     const galleryShapeId = galleryItem.id;
-    /* La galería solo dice el nombre: lados, vértices y caras se enseñan en
-       los concept slides y se preguntan en el test, así que listarlos aquí
-       partiría la atención entre la figura y un número que todavía no toca. */
+    /* The gallery only says the name: sides, vertices and faces are taught in
+       the concept slides and asked in the test, so listing them here
+       would split attention between the figure and a number not yet due. */
     if (galleryShapeId === 'rectangularPrism') {
       assert.equal(await page.locator('#introVisual .solid-left').getAttribute('points'),
         '10,42 88,42 88,102 10,102',
-      'La cara más larga del prisma rectangular no queda de frente');
+      'The longest face of the rectangular prism is not facing front');
     }
     if (galleryShapeId === 'pyramid') {
       assert.equal(await page.locator('#introVisual .solid-left').count(), 2,
-        'La pirámide no muestra sus caras triangulares');
+        'The pyramid does not show its triangular faces');
     }
     if (galleryShapeId === 'cylinder') {
       const cylinder = await page.locator('#introVisual svg').evaluate(svg => ({
@@ -1236,7 +1510,7 @@ async function exerciseShapesOnce(page, baseUrl) {
         baseOpacity: '0.8',
         backEdge: 'M20 92a40 13 0 0 1 80 0',
         frontEdge: 'M20 92a40 13 0 0 0 80 0'
-      }, 'La base del cilindro no parece una tapa diferenciada');
+      }, 'The cylinder base does not look like a distinct lid');
     }
     if (i < galleryCount - 1) {
       await page.locator('#introNext').click();
@@ -1244,39 +1518,39 @@ async function exerciseShapesOnce(page, baseUrl) {
     }
   }
   assert.equal(new Set(galleryNames).size, galleryCount,
-    'La galería no presenta todas las formas y cuerpos sin omisiones');
+    'The gallery does not present all shapes and solids without omissions');
   assert.ok(galleryNames.includes('círculo') && galleryNames.includes('hexágono') &&
     galleryNames.includes('octágono') && galleryNames.includes('cubo') &&
     galleryNames.includes('cono'),
-  'La galería no incluye formas planas y cuerpos geométricos');
+  'The gallery does not include flat shapes and geometric solids');
   /* On the last slide the arrows leave: «Empezar otra vez» (#introRestart) takes their place. */
   await page.locator('#introRestart').click();
   assert.equal(await introCards.count(), 2,
-    'La galería no vuelve a la primera diapositiva al terminar');
+    'The gallery does not return to the first slide when finished');
 
   await page.locator('#introContinue').click();
   assert.ok(await page.locator('#screenReal').isVisible(),
-    'La introducción no avanza a los ejemplos reales');
+    'The introduction does not move on to the real examples');
   assert.equal(await page.locator('#screenReal [data-i18n="instructionReal"], #realShape').count(), 0,
-    'La pantalla de ejemplos repite la introducción o la explicación de la forma');
+    'The examples screen repeats the introduction or the shape explanation');
   actions += 1;
-  /* Los tres conceptos no se quedan en la diapositiva de conceptos: se
-     cuentan también sobre el objeto de verdad que se está mirando. La nota
-     no vuelve a definirlos —eso ya está hecho arriba— sino que los aplica
-     a ese objeto concreto. */
+  /* The three concepts do not stay on the concepts slide: they are also
+     counted on the real object being looked at. The note
+     does not define them again (that is done above) but applies them
+     to that specific object. */
   assert.equal(await page.locator('#realSide').count(), 0,
-    'La pantalla de ejemplos vuelve a explicar qué es un lado');
+    'The examples screen explains again what a side is');
   const realExamples = [];
   const realCount = await page.evaluate(() => window.DATA.gallery.length);
   for (let i = 0; i < realCount; i += 1) {
     const realShapeId = await page.evaluate(index => window.DATA.gallery[index].id, i);
     assert.equal(await page.locator('#realVisual .real-object .intro-side-mark').count(), 0,
-      'El ejemplo cotidiano marca un lado sin que haya nada que señalar');
+      'The everyday example marks a side with nothing to point at');
     realExamples.push((await page.locator('#realText').innerText()).trim());
 
-    /* Los ejemplos de la vida real solo muestran el nombre del objeto:
-       contar lados, vértices o caras sobre la foto distrae de la forma
-       que estamos asociando. */
+    /* The real-life examples only show the name of the object:
+       counting sides, vertices or faces on the photo distracts from the shape
+       we are associating. */
     /* Everyday objects that must be drawn, not left to the object's emoji:
        the shield emoji is not a pentagon, the stop sign emoji loses the
        word inside it, a parcel is not a cereal box, a rounded warning sign
@@ -1297,22 +1571,22 @@ async function exerciseShapesOnce(page, baseUrl) {
     };
     if (DRAWN_REAL.indexOf(realShapeId) !== -1) {
       assert.ok(await page.locator('#realVisual .real-object svg').count() > 0,
-        'El ejemplo cotidiano de ' + realShapeId + ' se queda en el emoji sin dibujo');
+        'The everyday example of ' + realShapeId + ' stays as an emoji with no drawing');
     }
     if (realShapeId in EXPECTED_REAL_POLYGONS) {
       const polygonCount = await page.locator('#realVisual .real-object svg polygon').count();
       assert.equal(polygonCount, EXPECTED_REAL_POLYGONS[realShapeId],
-        'La ilustración real no muestra con claridad la forma esperada');
+        'The real illustration does not clearly show the expected shape');
     }
     /* The window is the square: a square frame, and the mullions drawn as
        lines so they cannot be mistaken for sides of the frame. */
     if (realShapeId === 'square') {
       const frame = await page.locator('#realVisual .real-object svg polygon').boundingBox();
       assert.ok(Math.abs(frame.width - frame.height) <= 2,
-        'La ventana no es un cuadrado: el marco mide ' + Math.round(frame.width) +
-        ' por ' + Math.round(frame.height));
+        'The window is not a square: the frame measures' + Math.round(frame.width) +
+        ' by ' + Math.round(frame.height));
       assert.equal(await page.locator('#realVisual .real-object svg line').count(), 2,
-        'La ventana ha perdido el montante o el travesaño');
+        'The window has lost its mullion or transom');
     }
     /* The badge carries a sheriff's star so it reads as "badge" without a
        word. The star must also stay off <polygon>: the count above is what
@@ -1321,21 +1595,21 @@ async function exerciseShapesOnce(page, baseUrl) {
        circle for the seal in its middle. */
     if (realShapeId === 'pentagon') {
       assert.equal(await page.locator('#realVisual .real-object svg circle').count(), 1,
-        'El escudo deja de enseñar el sello del centro de la estrella');
+        'The shield no longer shows the seal in the centre of the star');
       assert.equal(await page.locator('#realVisual .real-object svg path').count(), 1,
-        'El escudo deja de enseñar la estrella del sheriff');
+        'The shield no longer shows the sheriff star');
       assert.ok(await page.locator('#realVisual .real-object svg path').first()
         .getAttribute('d').then(d => /M60\.0 29\.0L/.test(d) || d.split('L').length === 12),
-      'La estrella del escudo no tiene seis puntas');
+      'The shield star does not have six points');
     }
     /* The tent is the tent: gable, long side and open door, and nothing else.
        The guy line and the pennant it used to carry were clutter — they
        sat next to the outline of the prism and read as extra edges. */
     if (realShapeId === 'triangularPrism') {
       assert.equal(await page.locator('#realVisual .real-object svg line').count(), 0,
-        'La tienda ha vuelto a llevar cuerda o mástil');
+        'The tent has gone back to having a rope or a pole');
       assert.equal(await page.locator('#realVisual .real-object svg path').count(), 0,
-        'La tienda ha vuelto a llevar la banderola');
+        'The tent has gone back to having the pennant');
     }
     /* The courses of stone are what make a pyramid something people built
        rather than something somebody pitched. Three courses that bend at
@@ -1343,9 +1617,9 @@ async function exerciseShapesOnce(page, baseUrl) {
        own footprint. */
     if (realShapeId === 'pyramid') {
       assert.equal(await page.locator('#realVisual .real-object svg polyline').count(), 3,
-        'La pirámide ha perdido sus hiladas de piedra');
+        'The pyramid has lost its stone courses');
       assert.equal(await page.locator('#realVisual .real-object svg line').count(), 4,
-        'La pirámide ha perdido las juntas entre sillares o ha vuelto a la raya del suelo');
+        'The pyramid has lost the joints between blocks or gone back to the ground line');
     }
     /* The swirl has to reach down into the cone. A ball resting on top of a
        triangle is the drawing this replaced, and the difference is exactly
@@ -1358,14 +1632,14 @@ async function exerciseShapesOnce(page, baseUrl) {
     if (realShapeId === 'cone') {
       async function boxOf(selector) {
         const first = page.locator(selector).first();
-        assert.ok(await first.count() > 0, 'El cucurucho ha perdido su ' + selector);
+        assert.ok(await first.count() > 0, 'The cone has lost its ' + selector);
         return first.boundingBox();
       }
       const swirl = await boxOf('#realVisual .real-object svg path[stroke-linecap="round"]');
       const cone = await boxOf('#realVisual .real-object svg path[fill]:not([fill="none"])');
       const swirlInCone = swirl.y < cone.y + cone.height && swirl.y + swirl.height > cone.y;
       assert.ok(swirlInCone,
-        'El helado se queda encima del cucurucho en vez de dentro: vuelve a ser una bola sobre un triángulo');
+        'The ice cream sits on top of the cone instead of inside it: it is a ball on a triangle again');
       /* The ice cream is a swirl and not a pile of scoops. Each turn of it
          is a rope of cream — one arc stroked twice, wide in the outline
          colour and thin in the cream — and every turn is thinner than the
@@ -1379,20 +1653,20 @@ async function exerciseShapesOnce(page, baseUrl) {
         .filter(p => p.getAttribute('stroke') === '#FCF0D6')
         .map(p => Number(p.getAttribute('stroke-width'))));
       assert.ok(turns.length >= 3,
-        'El helado ha vuelto a ser un par de bolas: faltan las vueltas de la espiral');
+        'The ice cream is a pair of balls again: the turns of the spiral are missing');
       const tapers = turns.every((w, i) => i === 0 || w < turns[i - 1]);
       assert.ok(tapers,
-        'Las vueltas del helado no se estrechan: el cucurucho vuelve a ser bolas apiladas');
+        'The turns of the ice cream do not taper: the cone is stacked balls again');
       /* The wafer has to be a lattice, not a handful of lines that happen to
          cross: both families of diagonals, enough of them to show the
          diamond, and all of them inside the single clip. */
       assert.equal(await page.locator('#realVisual .real-object svg clipPath').count(), 1,
-        'El gofra del cucurucho se sale del cucurucho al no recortarse');
+        'The cone wafer spills out of the cone because it is not clipped');
       const waffle = await page.locator('#realVisual .real-object svg g[clip-path] path').count();
       assert.ok(waffle >= 12,
-        'El gofra del cucurucho ha vuelto a ser un puñado de rayas: faltan las diagonales de la rejilla');
+        'The cone wafer is a handful of lines again: the grid diagonals are missing');
       assert.ok(await page.locator('#realVisual .real-object svg path').count() >= 8,
-        'El cucurucho ha perdido el enrejado de la gofra');
+        'The cone has lost the wafer lattice');
     }
     /* The bee has to stay off the comb. The caption says the cells are
        hexagons, so a bee drawn inside a cell hides the very cell the
@@ -1411,16 +1685,16 @@ async function exerciseShapesOnce(page, baseUrl) {
         ...await boxesOf('#realVisual .real-object svg ellipse'),
       ];
       const cellBoxes = await boxesOf('#realVisual .real-object svg polygon');
-      assert.equal(cellBoxes.length, 8, 'El panal tiene que enseñar siete celdas y ' +
-        'la suelta; ahora enseña ' + cellBoxes.length);
+      assert.equal(cellBoxes.length, 8, 'The comb must show seven cells and ' +
+        'the loose one; it now shows ' + cellBoxes.length);
       /* Six sides on every cell, the lone one included: the caption says
          hexagon, so the cell drawn on its own has to be the very polygon
          the comb is made of, not a lookalike parked next to it. */
       const vertices = await page.evaluate(() =>
         [...document.querySelectorAll('#realVisual .real-object svg polygon')]
           .map(p => p.getAttribute('points').trim().split(/\s+/).length));
-      assert.ok(vertices.every(n => n === 6), 'Alguna celda ha dejado de tener seis ' +
-        'vértices: ' + vertices.join(', '));
+      assert.ok(vertices.every(n => n === 6), 'Some cell no longer has six ' +
+        'vertices: ' + vertices.join(', '));
       /* How far apart two boxes are, in px; negative when they overlap.
          The max of the four separations is the conservative one, and it is
          the number that decides "these two are one drawing" here. */
@@ -1429,10 +1703,10 @@ async function exerciseShapesOnce(page, baseUrl) {
       const near = (cell, other) => gapTo(cell, other) < 10;
       const comb = cellBoxes.filter(cell => cellBoxes.some(o => o !== cell && near(cell, o)));
       const loose = cellBoxes.filter(cell => !comb.includes(cell));
-      assert.equal(comb.length, 7, 'El panal tiene que seguir siendo de siete celdas: ' +
-        'ahora son ' + comb.length);
-      assert.equal(loose.length, 1, 'La celda suelta tiene que estar sola y separada: ' +
-        'hay ' + loose.length + ' celdas sueltas');
+      assert.equal(comb.length, 7, 'The comb must still be seven cells: ' +
+        'it is now ' + comb.length);
+      assert.equal(loose.length, 1, 'The loose cell must be alone and apart: ' +
+        'there are ' + loose.length + ' loose cells');
       /* And separated by enough to read as apart, not just off by a pixel:
          the confusion this drawing fixes comes straight back if the eighth
          cell drifts close enough to be counted as part of the comb. It is
@@ -1441,9 +1715,9 @@ async function exerciseShapesOnce(page, baseUrl) {
          which cells belong to the comb, so this one can fail on its own
          instead of hiding behind the count above. */
       const clearance = Math.min(...comb.map(cell => gapTo(loose[0], cell)));
-      assert.ok(clearance >= 24, 'La celda suelta se ha pegado al panal (separa ' +
-        Math.round(clearance) + ' px): vuelve a contar como una octava celda');
-      assert.ok(beeBoxes.length > 0, 'La abeja ha desaparecido del panal');
+      assert.ok(clearance >= 24, 'The loose cell has stuck to the comb (it is ' +
+        Math.round(clearance) + ' px away): it counts as an eighth cell again');
+      assert.ok(beeBoxes.length > 0, 'The bee has disappeared from the comb');
       cellBoxes.forEach((cell, index) => {
         beeBoxes.forEach(bee => {
           /* A rotated wing reports a box wider than the wing really is, so
@@ -1454,8 +1728,8 @@ async function exerciseShapesOnce(page, baseUrl) {
             bee.x + bee.width - graze > cell.x &&
             bee.y + graze < cell.y + cell.height &&
             bee.y + bee.height - graze > cell.y;
-          assert.ok(!overlaps, 'La abeja tapa la celda ' + (index + 1) +
-            ' del panal, que es justo la que hay que contar');
+          assert.ok(!overlaps, 'The bee covers cell ' + (index + 1) +
+            ' of the comb, which is exactly the one to count');
         });
       });
     }
@@ -1470,7 +1744,7 @@ async function exerciseShapesOnce(page, baseUrl) {
       const front = await page.locator('#realVisual .real-object svg polygon.solid-left').boundingBox();
       const side = await page.locator('#realVisual .real-object svg polygon.solid-right').boundingBox();
       assert.ok(side.width / front.width <= 0.4,
-        'La caja de cereales se dibuja demasiado profunda: el grosor es casi la mitad del ancho');
+        'The cereal box is drawn too deep: the thickness is almost half the width');
     }
     if (i < realCount - 1) {
       await page.locator('#realNext').click();
@@ -1478,7 +1752,7 @@ async function exerciseShapesOnce(page, baseUrl) {
     }
   }
   assert.equal(new Set(realExamples).size, realCount,
-    'No hay un ejemplo cotidiano distinto para cada forma');
+    'There is no distinct everyday example for each shape');
   /* On the last example the arrows leave: «Empezar otra vez» (#realRestart) takes their place, so the way
      back to the triangle (the second example) is restart plus one step forward. */
   await page.locator('#realRestart').click();
@@ -1488,20 +1762,20 @@ async function exerciseShapesOnce(page, baseUrl) {
   /* Back at the triangle slide: still the plain three-sided sign, now with
      nothing drawn on top of it. */
   assert.ok((await page.locator('#realText').innerText()).includes('señal de peligro'),
-    'Al volver atrás el ejemplo del triángulo no se corresponde con su dibujo');
+    'Going back, the triangle example no longer matches its drawing');
   assert.equal(await page.locator('#realVisual .real-object svg polygon').count(), 1,
-    'El ejemplo del triángulo deja de enseñar un triángulo al volver atrás');
+    'The triangle example stops showing a triangle when going back');
   await page.locator('#realNext').click();
   await page.locator('#realContinue').click();
-  /* Con un solo test no hay nada que elegir, y app.js entra en él
-     directamente: el menú que decía "Elige un test" sobre una cuadrícula
-     de un botón era un paso que solo retrasaba. La puerta sigue
-     aceptando las dos formas —menú cuando hay más de un test— para no
-     atar el smoke a un dato que puede cambiar. */
+  /* With a single test there is nothing to choose, and app.js goes straight into it:
+     the menu that said "Elige un test" over a grid of one button was a step that only
+     delayed things. The gate still
+     accepts both shapes (a menu when there is more than one test) so as not to
+     tie the smoke to a value that may change. */
   /* The sheet is chosen at the start (the menu on load), so after the real
      examples the round goes straight to the test. */
   assert.ok(await page.locator('#screenGame').isVisible(),
-    'Los ejemplos reales no entran en el test de la hoja elegida');
+    'The real examples do not lead into the test of the chosen sheet');
 
   /* One question per slide. A wrong option shows a hint in the feedback that
      names nothing, and the options stay open for another try; the right one is
@@ -1523,31 +1797,31 @@ async function exerciseShapesOnce(page, baseUrl) {
         break;
       }
       const hint = (await page.locator('#feedback').innerText()).trim();
-      assert.ok(hint.length > 0, 'Una respuesta equivocada no muestra pista');
+      assert.ok(hint.length > 0, 'A wrong answer does not show a hint');
       assert.equal(await page.locator('#testOptions .option-btn.correct').count(), 0,
-        'Una respuesta equivocada ya marca la opción correcta: ' + hint);
+        'A wrong answer already marks the correct option: ' + hint);
       hintsSeen += 1;
     }
-    assert.ok(answered, 'Ninguna opción de la pregunta ' + (question + 1) + ' está marcada como correcta');
+    assert.ok(answered, 'No option of question ' + (question + 1) + ' is marked as correct');
     await page.waitForSelector('#btnNext:not(.hidden)', { timeout: NAV_TIMEOUT });
     actions += 1;
     await page.locator('#btnNext').click();
     await page.waitForTimeout(150);
   }
   if (hintsSeen === 0) {
-    throw new NoHintSeen('Ninguna respuesta equivocada mostró pista en cuatro preguntas');
+    throw new NoHintSeen('No wrong answer showed a hint in four questions');
   }
 
-  /* La aclaración de la galería también tiene que estar en inglés: si
-     falta, sale el nombre de la clave en pantalla. Se comprueba una
-     forma plana y un cuerpo, y se vuelve a español. */
+  /* The gallery note must also be in English: if it is missing, the key name
+     shows on screen. One flat shape and one solid are checked, then it switches
+     back to Spanish. */
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.reload();
   await enterShapesIntro(page);
-  /* Se recorren las ocho diapositivas de conceptos y se vuelve a la
-     galería: la aclaración tiene que estar traducida en las dos, y el
-     número de diapositivas sale de la misma constante que app.js usa para
-     el carrusel. */
+  /* The eight concept slides are walked, then the gallery is reached again:
+     the note must be translated in both, and the
+     number of slides comes from the same constant that app.js uses for
+     the carousel. */
   const conceptTitles = [];
   for (let slide = 0; slide < 8; slide += 1) {
     conceptTitles.push(...await page.locator('#introVisual h2').allInnerTexts());
@@ -1560,30 +1834,30 @@ async function exerciseShapesOnce(page, baseUrl) {
       'Square', 'Rectangle', 'Triangle',
       'Equilateral', 'Isosceles', 'Scalene',
       'Right', 'Acute', 'Obtuse'],
-  'Las diapositivas de conceptos no están traducidas al inglés');
-  /* Del círculo al cubo se avanza leyendo la galería, no contando a mano:
-     insertar una forma en medio no puede dejar el recorrido en otra
-     diapositiva sin que se note. La galería solo dice el nombre, así que
-     el caption es la propia etiqueta accesible del dibujo. textContent
-     (no innerText) para no arrastrar el text-transform: capitalize del
-     CSS, que rompería la comparación con el aria-label en minúsculas. */
+  'The concept slides are not translated into English');
+  /* From the circle to the cube the gallery is walked by reading it, not by counting by hand:
+     inserting a shape in the middle cannot leave the walk on another
+     slide without anyone noticing. The gallery only says the name, so
+     the caption is the drawing's own accessible label. textContent
+     (not innerText) so as not to pick up the text-transform: capitalize from
+     the CSS, which would break the comparison with the lowercase aria-label. */
   const captionText = await page.locator('#introTitle').evaluate(node =>
     node.textContent.trim());
   const ariaLabel = await page.locator('#introVisual').getAttribute('aria-label');
   assert.equal(captionText, ariaLabel.trim(),
-    'La galería añade detalles en vez de quedarse en el nombre');
+    'The gallery adds details instead of stopping at the name');
   const cubeIndex = await page.evaluate(() =>
     window.DATA.gallery.findIndex(item => item.id === 'cube'));
   for (let step = 0; step < cubeIndex; step += 1) await page.locator('#introNext').click();
   assert.equal(await page.locator('#introTitle').evaluate(node =>
     node.textContent.trim()),
   (await page.locator('#introVisual').getAttribute('aria-label')).trim(),
-  'La galería de los cuerpos añade detalles en vez de quedarse en el nombre');
+  'The solids gallery adds details instead of stopping at the name');
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'es'));
   await page.reload();
 
-  /* El ejemplo cotidiano de la vida real, en los dos idiomas: muestra solo
-     el nombre del objeto, no una lista de lados y vértices. */
+  /* The real-life everyday example, in both languages: it shows only
+     the name of the object, not a list of sides and vertices. */
   for (const locale of ['en', 'es']) {
     await page.evaluate(code => localStorage.setItem('calculia:locale', code), locale);
     await page.reload();
@@ -1592,10 +1866,10 @@ async function exerciseShapesOnce(page, baseUrl) {
     await page.locator('#realNext').click();
     const captionText = (await page.locator('#realText').innerText()).trim();
     assert.ok(captionText.length > 0,
-      `El ejemplo cotidiano está vacío en ${locale}`);
+      `The everyday example is empty in ${locale}`);
   }
-  /* La pantalla de ejemplos reales no tiene botón de volver: se vuelve a
-     la introducción recargando, igual que en el bucle de idiomas. */
+  /* The real examples screen has no back button: it returns to
+     the introduction by reloading, as in the language loop. */
   await page.reload();
   await enterShapesIntro(page);
 
@@ -1617,41 +1891,41 @@ async function exerciseNumbers(page, baseUrl) {
   });
   await page.reload();
 
-  /* Números es tarjeta de la portada pública: enlaza al grupo, que lista
-     Tipos de números y Los números (ver PUBLIC_SLUGS de scripts/checks/check.js). */
+  /* Números is a card on the public home page: it links to the group, which lists
+     Tipos de números and Los números (see PUBLIC_SLUGS in scripts/checks/check.js). */
   assert.equal(await page.locator('a[href="tools/numbers-group/"]').count(), 1,
-    'La portada pública no muestra Números');
-  /* Positivos y negativos ya no es una herramienta propia: la clave
-     localStorage 'posneg' solo sirve para migrar estrellas antiguas y nunca
-     debe aparecer como tarjeta en la portada. */
+    'The public home page does not show Números');
+  /* Positivos y negativos is no longer a tool of its own: the
+     localStorage key 'posneg' only serves to migrate old stars and must never
+     appear as a card on the home page. */
   assert.equal(await page.locator('a[href$="posneg"]').count(), 0,
-    'El catálogo vuelve a enlazar Positivos y negativos como herramienta separada');
+    'The catalogue links Positivos y negativos as a separate tool again');
 
   const catalogCard = page.locator('a[href="tools/numbers-group/"]');
   assert.ok(await catalogCard.isVisible().catch(() => false),
-    'Números no aparece en la portada');
+    'Números does not appear on the home page');
   assert.ok((await catalogCard.innerText()).includes('Los números'),
-    'La tarjeta de Los números del catálogo no aparece en español');
+    'The Los números card in the catalogue does not appear in Spanish');
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.reload();
   assert.ok((await catalogCard.innerText()).includes('The numbers'),
-    'La tarjeta de The numbers del catálogo no aparece en inglés');
+    'The "The numbers" card in the catalogue does not appear in English');
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'es'));
   await page.reload();
   await catalogCard.click();
   await page.waitForURL('**/tools/numbers-group/', { timeout: NAV_TIMEOUT });
 
-  /* El grupo ya no ofrece Positivos y negativos ni Cuentas rápidas (ahora dentro de Cuentas rápidas): quedan cuatro actividades. */
+  /* The group no longer offers Positivos y negativos or Cuentas rápidas (now inside Cuentas rápidas): four activities remain. */
   await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
   assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
-    'El grupo Números no muestra las cuatro actividades esperadas');
+    'The Números group does not show the four expected activities');
   assert.equal(await page.locator('#activitiesMenu a.btn-activity[href*="positivos"]').count(), 0,
-    'El grupo Números sigue enlazando Positivos y negativos');
+    'The Números group still links Positivos y negativos');
   actions += 1;
 
-  /* Una actividad que sigue existente se abre desde el grupo (con su
-     explicación de la sección de expo). La migración de estrellas se
-     comprueba después, porque se ejecuta al abrir tools/numbers/. */
+  /* An activity that still exists is opened from the group (with its
+     explanation in the expo section). The star migration is
+     checked afterwards, because it runs when tools/numbers/ is opened. */
   await page.locator('#activitiesMenu a.btn-activity[href="../numbers/?sub=unidades"]').click();
   await page.waitForURL('**/tools/numbers/?sub=unidades', { timeout: NAV_TIMEOUT });
   await page.waitForSelector('#expoScreen:not(.hidden)', { timeout: NAV_TIMEOUT });
@@ -1662,11 +1936,11 @@ async function exerciseNumbers(page, baseUrl) {
     legacy: localStorage.getItem('calculia:posneg'),
   }));
   assert.equal(migrated.numbers.stars, 6,
-    'Las estrellas existentes y las del progreso antiguo no se conservaron al migrar');
+    'The existing stars and the old progress were not kept when migrating');
   assert.equal(migrated.numbers.completedRounds, 8,
-    'La migración alteró la progresión de las demás actividades de Números');
+    'The migration altered the progression of the other Números activities');
   assert.equal(migrated.legacy, null,
-    'El progreso anterior quedó duplicado tras migrarlo');
+    'The old progress was left duplicated after migrating');
   actions += 1;
 
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
@@ -1680,10 +1954,10 @@ async function exerciseNumbers(page, baseUrl) {
 }
 
 async function exerciseRoutimeSafeChat(page) {
-  const cards = page.locator('#listaChats .chat-card:visible');
+  const cards = page.locator('#listaChats .card-chat:visible');
   const cardCount = await cards.count();
   const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).escenarios.length);
-  assert.equal(cardCount, expectedCards, 'Chat Seguro no muestra todos sus escenarios');
+  assert.equal(cardCount, expectedCards, 'Chat Seguro does not show all its scenarios');
   await cards.first().click({ timeout: 3000 });
   await page.locator('#pantallaChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
   let validatedSocraticPause = false;
@@ -1691,11 +1965,11 @@ async function exerciseRoutimeSafeChat(page) {
   for (let round = 0; round < 16; round += 1) {
     if (await page.locator('#reglaFinal:not(.hidden)').isVisible().catch(() => false)) {
       assert.match(await page.locator('#reglaTexto').innerText(), /\S/,
-        'Chat Seguro termina sin mostrar la regla de cierre');
+        'Chat Seguro ends without showing the closing rule');
       assert.match(await page.locator('#stars').innerText(), /[1-9]/,
-        'Completar un chat debe sumar una estrella');
+        'Completing a chat must add a star');
       assert.ok(validatedSocraticPause,
-        'El smoke no comprobó la pausa socrática de Chat Seguro');
+        'The smoke did not check the Socratic pause of Chat Seguro');
       return 1;
     }
 
@@ -1719,7 +1993,7 @@ async function exerciseRoutimeSafeChat(page) {
         const wrong = choice && choice.options.find(option => !option.segura);
         return { safe: safe ? safe.text : '', wrong: wrong ? wrong.text : '' };
       });
-      assert.ok(answers.safe, 'No se encontró la respuesta segura del paso actual');
+      assert.ok(answers.safe, 'The safe answer of the current step was not found');
       if (!validatedSocraticPause && answers.wrong) {
         const wrongButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.wrong });
         const safeButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe });
@@ -1727,15 +2001,15 @@ async function exerciseRoutimeSafeChat(page) {
         const hintZone = page.locator('#consejo');
         await hintZone.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
         assert.ok((await page.locator('#consejoTexto').innerText()).trim(),
-          'Un fallo debe mostrar una pista socrática');
+          'A failure must show a Socratic hint');
         assert.equal(await page.locator('#chatOpciones .btn-option:visible').count(), 0,
-          'Mientras se ve la pista, las respuestas deben quedar ocultas');
+          'While the hint is shown, the answers must stay hidden');
         await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
         assert.equal(await safeButton.isEnabled(), true,
-          '«Entendido» debe volver a mostrar y reactivar la respuesta segura');
+          '«Entendido» must show and re-enable the safe answer again');
         assert.equal(await wrongButton.isEnabled(), false,
-          'La respuesta ya probada debe seguir bloqueada');
+          'The answer already tried must stay blocked');
         validatedSocraticPause = true;
       }
       await page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe })
@@ -1750,12 +2024,19 @@ async function exerciseRoutimeSafeChat(page) {
       await page.waitForTimeout(1400);
       continue;
     }
-    await page.locator('#chatOpciones button:visible').first()
-      .waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+    /* The chat's last action can open the closing rule directly:
+       then #chatOpciones stays empty and no button arrives. It waits for
+       whichever happens first: a new button or the closing screen. */
+    await Promise.race([
+      page.locator('#chatOpciones button:visible').first()
+        .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
+      page.locator('#reglaFinal:not(.hidden)')
+        .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
+    ]);
   }
 
-  assert.ok(validatedSocraticPause, 'El smoke no comprobó la pausa socrática de Chat Seguro');
-  assert.fail('Chat Seguro no completa un escenario hasta la regla final');
+  assert.ok(validatedSocraticPause, 'The smoke did not check the Socratic pause of Chat Seguro');
+  assert.fail('Chat Seguro does not complete a scenario up to the final rule');
 }
 
 /* Routime activities played to their closing screen. Each entry lists, per round,
@@ -1772,7 +2053,7 @@ const ROUTIME_ROUNDS = [
   ['post-or-not', [[]]], ['sentence', [[]]], ['signs', [[]]], ['times-of-day', [[]]],
   ['healthy-food', [[]]], ['idioms', [[]]], ['double-meaning', [[]]], ['where-is', [[]]],
   ['be-prepared', [['#tarjetaSaber']]],
-  ['situations', [['#menuNiveles .tarjeta-actividad']]],
+  ['situations', [['#menuNiveles .card-activity']]],
   ['emergencies', [['#tarjetaReconocer']]],
   ['social-safety', [['#listaTemas button']]],
   ['while-help-arrives', [['#tarjetaQueHago']]],
@@ -1781,11 +2062,11 @@ const ROUTIME_ROUNDS = [
     ['[data-actividad="tienda"]', '#niveles button']]],
   ['shopping', [['#tarjetaSecciones']]],
   ['turns-mirrors', [[]]], ['whats-missing', [[]]],
-  ['clock', [['#modos .btn-modo', '#niveles .btn-nivel']]],
+  ['clock', [['#modos .btn-modo', '#niveles .btn-level']]],
   ['spelling', [[]]], ['dictionary', [[]]],
-  ['bullying-chat', [['#listaChats .chat-card:not(:first-child)']]],
-  ['phishing-alert', [['#listaChats .chat-card:not(:first-child)']]],
-  ['good-manners', [['#app .btn-nivel']]],
+  ['bullying-chat', [['#listaChats .card-chat:not(:first-child)']]],
+  ['phishing-alert', [['#listaChats .card-chat:not(:first-child)']]],
+  ['good-manners', [['#app .btn-level']]],
   ['education-norms', [['#app .btn-level']]],
 ];
 
@@ -1865,7 +2146,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   await waitForApp(page);
   for (const selector of menuPicks || []) {
     await page.locator(selector).first().waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-    assert.ok(await clickFirstEnabled(page, selector), 'No se puede abrir ' + selector);
+    assert.ok(await clickFirstEnabled(page, selector), 'Cannot open ' + selector);
     await page.waitForTimeout(SETTLE_MS);
   }
   /* Closing screens: the common end screen, the closing rule of a chat, or the
@@ -1878,10 +2159,10 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
     '#endScreen:not(.hidden)', '#reglaFinal:not(.hidden)', '.titulo-celebracion', '.celebration-title',
     '#app-celebration:not(.hidden)', '.celebration:not(.hidden)',
   ].join(', ');
-  /* EndVisible mira si ALGUNO de las pantallas finales es visible, no solo la
-     primera: la lista incluye la celebracion compartida, y esa capa puede
-     estar vacia (0x0), que Playwright da por no visible, mientras la
-     pantalla final de la app, que si lo esta, se quedaba sin ver. */
+  /* EndVisible checks whether ANY of the final screens is visible, not just the
+     first: the list includes the shared celebration, and that layer can
+     be empty (0x0), which Playwright treats as not visible, while the
+     app's own final screen, which is visible, would go unseen. */
   const endVisible = async () => {
     const screens = page.locator(END);
     const total = await screens.count();
@@ -1908,11 +2189,11 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   let keypadTurns = 0;
   let cursor = 0;
   const ANSWERS = [
-    '.sign-tile', '.pareja-palabra', '.letter-opcion', '.opcion-picto',
-    '#options .btn-option', '#options .box', '#options .opcion-figura', '#options .pad',
-    '#opciones .btn-option', '#opciones .box', '#cajas .box', '#listasDia .box',
-    '#cajasSecciones .box', '#cajasReconocer .btn-option', '#opcionesQueHago .btn-option', '#opcionesSaber .btn-option',
-    '#opcionesReconocer .btn-option', '#quizOptions .btn-option', '#escena .object',
+    '.sign-tile', '.pair-word', '.letter-opcion', '.opcion-picto',
+    '#options .btn-option', '#options .caja', '#options .option-figure', '#options .pad',
+    '#opciones .btn-option', '#opciones .caja', '#cajas .caja', '#listasDia .caja',
+    '#cajasSecciones .caja', '#cajasReconocer .btn-option', '#opcionesQueHago .btn-option', '#opcionesSaber .btn-option',
+    '#opcionesReconocer .btn-option', '#quizOptions .btn-option', '#escena .objeto',
     '#optionsQuiz .btn-option', '#accionesTienda .btn-option', '#chatOpciones .btn-option',
     '#app .btn-option', '#app .btn-option', '#chatOpciones button',
   ].join(', ');
@@ -1927,11 +2208,11 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   const starsBefore = await starsCount(page);
   for (let step = 0; step < 400; step += 1) {
     if (await endVisible()) {
-      assert.ok(answered >= 1, 'La ronda terminó sin que se respondiera ninguna pregunta');
+      assert.ok(answered >= 1, 'The round ended without answering any question');
       /* A star is earned only for a right answer on the first try. The driver always
          takes the first enabled option, so a round can end with none; the check is
          that the stars never go down. */
-      assert.ok(await starsCount(page) >= starsBefore, 'Las estrellas no pueden bajar durante una ronda');
+      assert.ok(await starsCount(page) >= starsBefore, 'Stars must not go down during a round');
       return 1;
     }
     let label = '';
@@ -1970,10 +2251,10 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       }));
       process.stdout.write('\nDIAGNOSTICO ' + JSON.stringify(dump) + '\n');
     }
-    assert.ok(stalled < 40, 'La ronda se queda parada: no hay ni respuesta, ni «Entendido», ni «Siguiente»');
+    assert.ok(stalled < 40, 'The round is stuck: there is no answer, no «Entendido» and no «Siguiente»');
     await page.waitForTimeout(150);
   }
-  assert.fail('La ronda no llega a su pantalla final en 400 pasos');
+  assert.fail('The round does not reach its final screen in 400 steps');
 }
 
 /* Ecos: a sequence of pads. The game plays the sequence back on its own (pads
@@ -2022,11 +2303,11 @@ async function exerciseEcos(page) {
       await page.waitForTimeout(100);
       waited += 100;
     }
-    assert.ok(waited < 20000, 'Ecos no vuelve a reproducir la secuencia');
+    assert.ok(waited < 20000, 'Ecos does not play the sequence again');
     const played = await page.evaluate(() => ({ count: window.__ecosPlaybacks, seq: window.__ecosLastSeq }));
     if (await page.locator(END).isVisible().catch(() => false)) break;
     seen = played.count;
-    assert.ok(played.seq.length, 'Ecos no reproduce ninguna secuencia');
+    assert.ok(played.seq.length, 'Ecos does not play any sequence');
     for (const index of played.seq) {
       await page.locator('.pad').nth(index).click({ timeout: 3000 });
       await page.waitForTimeout(160);
@@ -2037,7 +2318,7 @@ async function exerciseEcos(page) {
     rounds += 1;
   }
   assert.ok(await page.locator(END).isVisible().catch(() => false),
-    'Ecos no llega a su pantalla final');
+    'Ecos does not reach its final screen');
   return rounds ? 1 : 0;
 }
 
@@ -2110,12 +2391,12 @@ async function waitForMotion(page) {
     .map(animation => animation.finished.catch(() => {})))).catch(() => {});
 }
 
-/* Pulsa un control tolerando las transiciones. El recorrido pulsa y solo
-   espera 25 ms, asi que el control siguiente puede medirse mientras un
-   panel se abre o una tarjeta crece: Playwright lo rechaza con 'Element is
-   outside of the viewport' aunque la app este perfectamente bien. Se deja
-   que la animacion se detenga, se mete el elemento en el viewport a
-   proposito y se reintenta. Devuelve si el control quedo pulsado. */
+/* Clicks a control, tolerating transitions. The walk clicks and only
+   waits 25 ms, so the next control may be measured while a
+   panel opens or a card grows: Playwright rejects it with 'Element is
+   outside of the viewport' even though the app is perfectly fine. It lets
+   the animation stop, brings the element into the viewport on purpose and
+   retries. Returns whether the control was clicked. */
 async function clickControl(page, locator) {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
@@ -2173,14 +2454,14 @@ async function exerciseControls(page) {
       if (!await locator.isVisible().catch(() => false)) continue;
       await waitInsideViewport(page, locator);
       await settleDrawerTransition(page);
-      /* El indice sale de una foto del DOM y el recorrido va pulsando: en
-         cuanto se pulsa un control la vista puede cambiar (una carta abre un
-         panel, un boton navega) y 'button:visible' ya no es la misma lista,
-         de modo que .nth(control.index) resuelve un elemento DISTINTO del
-         inventariado. Sin esta comprobacion el smoke accuse a la app de un
-         boton que no podia pulsar: el indice caduco, no se rompio nada. Si el
-         elemento que resuelve el indice ya no es el del inventario se salta,
-         y se reintenta en la ronda siguiente con el DOM ya refrescado. */
+      /* The index comes from a snapshot of the DOM and the walk keeps clicking: as soon as
+         a control is clicked the view may change (a card opens a
+         panel, a button navigates) and 'button:visible' is no longer the same list,
+         so .nth(control.index) resolves a DIFFERENT element from the inventoried one.
+         Without this check the smoke would blame the app for a button it could not
+         click: the index was stale, nothing was broken. If the
+         element the index resolves to is no longer the inventoried one, it is skipped,
+         and retried in the next round with the DOM already refreshed. */
       const stillInventoried = await locator.evaluate((node, expected) => {
         const text = (node.innerText || node.getAttribute('aria-label') || '').trim().slice(0, 100);
         return node.tagName === expected.tag &&
@@ -2189,55 +2470,55 @@ async function exerciseControls(page) {
           text === expected.text;
       }, control).catch(() => false);
       if (!stillInventoried) continue;
-      /* Solo se marca como visto lo que se ha pulsado de verdad. Marcandolo
-         antes de comprobar el indice, el control se saltaba y no volvia a
-         intentarse en ninguna de las 12 rondas: el smoke dejaba de fallar
-         pero tambien dejaba de probar (medido: -54% de interacciones). */
+      /* Only what was really clicked is marked as seen. Marking it
+         before checking the index, the control was skipped and never retried
+         in any of the 12 rounds: the smoke stopped failing
+         but also stopped testing (measured: -54% of interactions). */
       seen.add(identity);
       try {
         if (control.tag === 'A') await locator.evaluate(node => node.click());
         else await locator.click({ timeout: 2000, force: true });
         actions += 1;
         await page.waitForTimeout(25);
-        /* Ludia anima el tablero y los paneles: sin esperar a que terminen
-           las transiciones, el clic siguiente se mide con la vista a medio
-           mover. Las demás apps no lo necesitan y esperar a cada animación
-           alarga el recorrido, así que la espera queda para Ludia. */
+        /* Ludia animates the board and the panels: without waiting for them to finish
+           the transitions, the next click is measured with the view half
+           moved. The other apps do not need it, and waiting for every animation
+           lengthens the walk, so the wait is kept for Ludia. */
         if (APP === 'ludia') await waitForMotion(page);
-        /* Sinonimia marca <main> como aria-busy mientras carga el bloque de
-           detalle de una palabra: el clic siguiente se mide con la vista
-           a medio cambiar. En las demás apps no hay aria-busy y la
-           comprobación es un no-op. */
+        /* Sinonimia marks <main> as aria-busy while it loads the detail block of
+           a word: the next click is measured with the view
+           half changed. The other apps have no aria-busy and the
+           check is a no-op. */
         await page.waitForFunction(() => !document.querySelector('main[aria-busy="true"]'),
           null, { timeout: NAV_TIMEOUT }).catch(() => {});
       } catch (error) {
-        /* Si el elemento sigue en pantalla tras el fallo, se reintenta una
-           vez dejandolo entrar en el viewport antes de declararlo fallo
-           real. El error tipico es 'Element is outside of the viewport'
-           por una transicion a medias, no un boton roto (lo reproducia
-           okeymoney en /#block-practica con #unidad-bankProducts, que un
-           clic de verdad si acepta). */
+        /* If the element is still on screen after the failure, it is retried once,
+           letting it into the viewport before it is declared a real failure.
+           The typical error is 'Element is outside of the viewport'
+           caused by a half-finished transition, not a broken button (okeymoney
+           reproduced it on /#block-practica with #unidad-bankProducts, which a real
+           click does accept). */
         if (!await locator.isVisible().catch(() => false)) continue;
         if (await clickControl(page, locator)) {
           actions += 1;
           await page.waitForTimeout(25);
           continue;
         }
-        throw new Error('No se pudo activar ' + control.tag + '#' +
-          (control.id || '(sin id)') + ' "' + control.text + '": ' + error.message);
+        throw new Error('Could not activate ' + control.tag + '#' +
+          (control.id || '(no id)') + ' "' + control.text + '": ' + error.message);
       }
     }
   }
   return actions;
 }
 
-/* El cajon de ajustes compartido entra deslizando 160 ms. En cuanto se
-   pulsa el engranaje sus botones ya son :visible para el navegador
-   (visibility cambia con la clase) pero el transform todavia no los ha
-   metido dentro del viewport, de modo que el clic siguiente revienta con
-   'Element is outside of the viewport'. Aqui se espera a que el cajon
-   termine de entrar. Sin esto el recorrido de controles falla en las
-   paginas donde el engranaje cae entre los primeros botones. */
+/* The shared settings drawer slides in over 160 ms. As soon as the
+   gear is pressed its buttons are already :visible for the browser
+   (visibility changes with the class) but the transform has not yet brought them
+   into the viewport, so the next click fails with
+   'Element is outside of the viewport'. Here it waits for the drawer
+   to finish sliding in. Without this the control walk fails on the
+   pages where the gear falls among the first buttons. */
 async function settleDrawerTransition(page) {
   await page.evaluate(() => new Promise((done) => {
     const drawer = document.querySelector('.locale-settings-drawer.is-open');
@@ -2267,11 +2548,11 @@ async function validateLinks(page, baseUrl) {
     try {
       response = await fetch(url.href, { redirect: 'manual' });
     } catch (error) {
-      throw new Error('No se pudo comprobar el enlace interno ' + url.href +
+      throw new Error('Could not check the internal link ' + url.href +
         ': ' + error.message);
     }
     assert.ok(response.status < 400,
-      'Enlace interno roto (' + response.status + '): ' + url.pathname);
+      'Broken internal link (' + response.status + '): ' + url.pathname);
   }
 }
 
@@ -2287,15 +2568,15 @@ async function runRoute(browser, baseUrl, route) {
     const response = await page.goto(baseUrl + route, {
       waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT,
     });
-    assert.ok(response, 'Sin respuesta al navegar a ' + route);
+    assert.ok(response, 'No response when navigating to ' + route);
     assert.ok(response.status() < 400,
-      'La navegación a ' + route + ' devuelve ' + response.status());
+      'Navigating to ' + route + ' returns ' + response.status());
     await waitForApp(page);
     await validateLinks(page, baseUrl);
     await exerciseLanguages(page);
-    /* El campo de búsqueda global sigue en la cabecera mientras se abre un
-       juego con ruta por hash: rellenarlo sacaría de la partida antes de su
-       propio recorrido, así que los formularios solo se ejercitan fuera. */
+    /* The global search field stays in the header while a game is opened
+       by hash route: filling it would leave the game before its own
+       walk-through, so the forms are only exercised outside it. */
     if (!(APP === 'sinonimia' && route.includes('/juego/'))) await exerciseForms(page);
     if (route.includes('#')) {
       await page.goto(baseUrl + route, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
@@ -2303,9 +2584,9 @@ async function runRoute(browser, baseUrl, route) {
     }
     const journeys = await exerciseFullFunctionality(page, route, baseUrl);
     const count = await exerciseControls(page);
-    assert.deepEqual(errors.page, [], 'Errores de página: ' + errors.page.join('; '));
-    assert.deepEqual(errors.console, [], 'Errores de consola: ' + errors.console.join('; '));
-    assert.deepEqual(errors.resources, [], 'Recursos rotos: ' + errors.resources.join('; '));
+    assert.deepEqual(errors.page, [], 'Page errors: ' + errors.page.join('; '));
+    assert.deepEqual(errors.console, [], 'Console errors: ' + errors.console.join('; '));
+    assert.deepEqual(errors.resources, [], 'Broken resources: ' + errors.resources.join('; '));
     return { count, journeys };
   } finally {
     await page.close().catch(() => {});
@@ -2320,7 +2601,7 @@ async function main() {
     ? allRoutes.filter(route => requestedRoutes.includes(route) || requestedRoutes.some(request =>
       request !== '/' && route.includes(request)))
     : allRoutes;
-  assert.ok(routes.length, 'No se han descubierto rutas HTML públicas');
+  assert.ok(routes.length, 'No public HTML routes were discovered');
   const server = await startServer();
   const address = server.address();
   const baseUrl = 'http://127.0.0.1:' + address.port;
@@ -2338,6 +2619,12 @@ async function main() {
     process.stdout.write('\n[' + APP + '] font-size settings OK');
     await exerciseAppearanceSettings(browser, baseUrl);
     process.stdout.write('\n[' + APP + '] theme/contrast/language settings OK');
+    if (APP === 'memofun') {
+      await exerciseConfigLanguage(browser, baseUrl);
+      process.stdout.write('\n[memofun] configuration language selection and persistence OK');
+    }
+    await exerciseNativeSettings(browser, baseUrl);
+    process.stdout.write('\n[' + APP + '] native settings OK');
     if (process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
       await exerciseUnsupportedBrowserLanguage(browser, baseUrl);
       process.stdout.write('\n[' + APP + '] fr-FR fallback OK');
@@ -2351,7 +2638,7 @@ async function main() {
       try {
         const result = await runRoute(browser, baseUrl, route);
         tested += 1; controls += result.count; journeys += result.journeys;
-        process.stdout.write('OK (' + result.count + ' controles, ' + result.journeys + ' recorridos)');
+        process.stdout.write('OK (' + result.count + ' controls, ' + result.journeys + ' journeys)');
       } catch (error) {
         failures.push({ route, message: error.stack || error.message });
         process.stdout.write('FAIL');
@@ -2362,18 +2649,18 @@ async function main() {
     await new Promise(resolve => server.close(resolve));
   }
   if (failures.length) {
-    console.error('\n\nUI Playwright FAIL: ' + failures.length + ' de ' + routes.length + ' rutas');
+    console.error('\n\nUI Playwright FAIL: ' + failures.length + ' of ' + routes.length + ' routes');
     for (const failure of failures) {
       console.error('\n--- ' + failure.route + '\n' + failure.message);
     }
     process.exitCode = 1;
     return;
   }
-  console.log('\n\nUI Playwright PASS: ' + tested + ' rutas, ' + controls +
-    ' interacciones, ' + journeys + ' recorridos funcionales completos, idiomas ES/EN cuando están disponibles');
+  console.log('\n\nUI Playwright PASS: ' + tested + ' routes, ' + controls +
+    ' interactions, ' + journeys + ' complete functional journeys, ES/EN languages when available');
 }
 
 main().catch(error => {
   console.error('UI Playwright FAIL: ' + (error.stack || error.message));
   process.exitCode = 1;
-});
+})
