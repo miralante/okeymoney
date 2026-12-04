@@ -305,13 +305,12 @@
       var progress = $('#activityProgress');
       if (progress) {
         progress.hidden = false;
-        var progressBar = progress.querySelector('progress');
-        if (progressBar) {
-          progressBar.max = cases.length;
-          progressBar.value = currentIndex + 1;
-          progressBar.setAttribute('aria-label', App.i18n.t('core.situationProgress')
-            .replace('{current}', String(currentIndex + 1)).replace('{total}', String(cases.length)));
-        }
+        var total = cases.length;
+        progress.setAttribute('aria-valuemax', String(total));
+        progress.setAttribute('aria-valuenow', String(currentIndex));
+        progress.setAttribute('aria-label', App.i18n.t('core.situationProgress')
+          .replace('{current}', String(currentIndex + 1)).replace('{total}', String(total)));
+        progress.querySelector('.progress-fill').style.width = ((currentIndex / total) * 100) + '%';
       }
       var escena = $('#scene');
       var opciones = $('#options');
@@ -703,10 +702,13 @@
       }
       var progress = document.createElement('div');
       progress.id = 'activityProgress';
-      progress.className = 'activity-progress';
+      /* The suite's progress bar: the shared chrome moves it under the header (data-suite-progress). */
+      progress.className = 'progress-bar';
+      progress.setAttribute('data-suite-progress', '');
       progress.hidden = true;
-      progress.setAttribute('role', 'status');
-      progress.innerHTML = '<progress max="1" value="0"></progress>';
+      progress.setAttribute('role', 'progressbar');
+      progress.setAttribute('aria-valuemin', '0');
+      progress.innerHTML = '<div class="progress-fill"></div>';
       var scene = $('#scene');
       scene.parentNode.insertBefore(progress, scene);
       refreshWalletChip();

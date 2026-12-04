@@ -13,16 +13,16 @@
   <link rel="stylesheet" href="../../assets/css/activities.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
 </head>
-<body data-tema="aprender">
+<body data-tema="aprender" data-suite-kind="activity">
   <div class="container">
-  <main class="activity">
+  <div class="activity">
     <div data-suite-header data-suite-logo="../../assets/img/icono-euro.svg" data-suite-byline></div>
     <div class="suite-chrome-activity" data-suite-activity>
       <a href="../../#unidad-safety" class="back-link" data-i18n="core.back">Volver</a>
       <h1 data-i18n="title">Mi dinero está seguro</h1>
       <span class="practice-tokens" data-suite-stars id="practiceTokens" aria-live="polite" aria-label="0 puntos disponibles">0</span>
     </div>
-    <div class="suite-body">
+    <main class="suite-body">
     <p class="instruction" id="instruction" data-i18n="objetivo">Cuando algo no cuadra, detecta el riesgo antes de mover dinero.</p>
     <div class="scene card center" id="scene" aria-live="polite"></div>
     <div class="options" id="options"></div>
@@ -31,8 +31,8 @@
     <div class="activity-cta">
       <button type="button" class="btn btn-secondary" id="btnRestart" data-i18n="reiniciar" hidden>↻ Volver a hacerlo</button>
     </div>
-    </div>
-  </main>
+    </main>
+  </div>
   <footer data-suite-footer data-suite-base="../../"></footer>
 </div>
   <script src="../../assets/js/utils.js"></script>
