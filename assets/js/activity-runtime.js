@@ -89,10 +89,19 @@
       }
     }
 
+    /* The instruction line under the header: never empty. It carries its key,
+       so a later translation pass keeps the text of the current stage. */
+    function setInstruction(key) {
+      var instruction = $('#instruction');
+      if (!instruction) return;
+      instruction.setAttribute('data-i18n', key);
+      instruction.textContent = App.i18n.t(key);
+      instruction.hidden = false;
+    }
+
     function renderDidactic() {
       var escena = $('#scene');
       var opciones = $('#options');
-      var instruction = $('#instruction');
       var btnReiniciar = $('#btnRestart');
       if (!escena || !opciones) return;
       /* pairedDidactic: the explanation lives in its own panel on the left; the scene stays empty until the cases start. */
@@ -103,10 +112,7 @@
       if (progress) progress.hidden = true;
       resolved = false;
       if (btnReiniciar) btnReiniciar.hidden = true;
-      if (instruction) {
-        instruction.textContent = '';
-        instruction.hidden = true;
-      }
+      setInstruction('objetivo');
 
       explain.innerHTML =
         '<div class="activity-didactic">' +
@@ -321,17 +327,7 @@
       var sceneMode = current.sceneMode || opts.sceneMode || 'html';
       var sceneMarkup = current.sceneHtml || current.escenaHtml; /* backwards compat with pre-migration tools */
 
-      var instruction = $('#instruction');
-      if (instruction) {
-        instruction.hidden = false;
-        if (sceneMode === 'keypad') {
-          instruction.textContent = App.i18n.t('instruccion');
-        } else if (current.instructionKey) {
-          instruction.textContent = App.i18n.t(current.instructionKey);
-        } else {
-          instruction.textContent = App.i18n.t('instruccion');
-        }
-      }
+      setInstruction(sceneMode !== 'keypad' && current.instructionKey ? current.instructionKey : 'instruccion');
 
       if (sceneMode === 'money-token' && typeof current.cents === 'number') {
         var token = App.money.createToken(current.cents);
@@ -615,8 +611,7 @@
       var btnReiniciar = $('#btnRestart');
       escena.innerHTML = '';
       opciones.innerHTML = '';
-      var instruction = $('#instruction');
-      if (instruction) instruction.hidden = true;
+      setInstruction('objetivo');
       pista.hidden = true;
       feedback.textContent = '';
       feedback.className = 'feedback';
