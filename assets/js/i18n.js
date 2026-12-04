@@ -31,7 +31,7 @@
   var DICT = {
     es: {
       core: {
-        back: 'Menú de Teclatlon',
+        back: 'Volver',
         backStep: '← Volver',
         close: 'Cerrar',
         next: 'Siguiente →',
@@ -80,7 +80,7 @@
     },
     en: {
       core: {
-        back: 'Teclatlon menu',
+        back: 'Back',
         backStep: '← Back',
         close: 'Close',
         next: 'Next →',
