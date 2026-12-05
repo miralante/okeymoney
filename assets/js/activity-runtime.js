@@ -508,6 +508,7 @@
         feedback.textContent = App.i18n.t('core.understood') + ' ✓';
         feedback.className = 'feedback success';
         App.feedback.success();
+        if (App.stars) App.stars.award();
         offerContinue();
         return;
       }
@@ -555,6 +556,7 @@
         feedback.textContent = App.i18n.t('core.understood') + ' ✓';
         feedback.className = 'feedback success';
         App.feedback.success();
+        if (App.stars) App.stars.award();
         offerContinue();
         return;
       }
