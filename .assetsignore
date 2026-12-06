@@ -32,3 +32,4 @@
 **/credentials.json
 **/service-account*.json
 /wrangler.toml
+app.config.json
