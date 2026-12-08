@@ -38,7 +38,9 @@
 }
 
 /* The activity's content column takes the activity's own gutters, not a second set. */
-.activity > .suite-body {
+.activity > .suite-main,
+.activity > .suite-chrome-progress,
+.activity > .suite-chrome-instruction {
   padding-inline: 0;
 }
 

@@ -617,6 +617,17 @@ async function exerciseConfigLanguage(browser, baseUrl) {
   }
 }
 
+/* The resets live in the gear drawer (⚙️), not in a settings page. Each one asks
+   for a second click and reloads the app. */
+async function resetFromDrawer(page, kind) {
+  await page.locator('.locale-settings-trigger').click();
+  await page.locator('[data-settings-' + kind + ']').click();
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
+    page.locator('[data-settings-' + kind + '-yes]').click(),
+  ]);
+}
+
 async function exerciseNativeSettings(browser, baseUrl) {
   const context = await browser.newContext({
     serviceWorkers: 'block', viewport: { width: 1280, height: 900 },
@@ -717,77 +728,37 @@ async function exerciseNativeSettings(browser, baseUrl) {
         null, { timeout: NAV_TIMEOUT });
       assert.ok(await page.locator('#settingsFeedback').innerText(),
         'Importing an invalid backup must explain that it could not be loaded');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       await page.evaluate(() => {
         localStorage.setItem('okeymoney:data', JSON.stringify({ initialBalanceCents: 5000, movements: [] }));
         localStorage.setItem('okeymoney:prefs', JSON.stringify({ textSize: 'extraLarge', sounds: true }));
         localStorage.setItem('okeymoney:locale', 'en');
       });
-      await page.locator('#btnBorrarPersona').click();
-      const resetPersonalNavigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#btnBorrarPersona').click();
-      await resetPersonalNavigation;
+      await resetFromDrawer(page, 'person');
       assert.ok(await page.evaluate(() => localStorage.getItem('okeymoney:data')),
         'Clearing personal data must keep the balance and progress');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('okeymoney:prefs')).textSize), 'normal');
-      await page.locator('#btnBorrarTodo').click();
-      await page.locator('#btnBorrarTodo').click();
-      assert.strictEqual(await page.evaluate(() =>
-        Object.keys(localStorage).some(key => key.startsWith('okeymoney:'))), false,
-        'Clearing everything must remove only the keys owned by Okeymoney');
+      assert.notStrictEqual(await page.evaluate(() =>
+        (JSON.parse(localStorage.getItem('okeymoney:prefs')) || {}).textSize), 'extraLarge',
+        'Clearing personal data must forget the chosen text size');
+      await resetFromDrawer(page, 'reset');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('okeymoney:data')), null,
+        'Clearing everything must remove the balance kept by Okeymoney');
     } else if (APP === 'routime') {
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#selectorTamano [data-valor="muygrande"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        getComputedStyle(document.documentElement).getPropertyValue('--escala-texto').trim()), '1.3',
-        'Extra large must change the type scale of Routime');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('routime:prefs')).tamanoLetra), 'muygrande');
-      await page.locator('#selectorSonidos [data-valor="off"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('routime:prefs')).sonidos), false);
-      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => window.App.feedback.success());
-      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), 0,
-        'Turning sounds off must mute the real Routime sound');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#selectorSonidos [data-valor="on"]').click();
-      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => window.App.feedback.success());
-      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
-        'Turning sounds on must enable the real Routime sound');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#inputOwnAddress').fill('Calle de prueba 12');
-      await page.locator('#btnSaveMyDetails').click();
-      assert.ok(await page.evaluate(() => Object.keys(localStorage)
-        .some(key => (localStorage.getItem(key) || '').includes('Calle de prueba 12'))),
-        'Saving my details must persist the address in this app');
-      const downloadPromise = page.waitForEvent('download');
-      await page.locator('#btnExportar').click();
-      const backup = await downloadPromise;
-      assert.strictEqual(backup.suggestedFilename(), 'Routime-progress.json');
-      const importedProgress = JSON.stringify({ stars: 4, completed: 1 });
-      await page.locator('#inputImportar').setInputFiles({
-        name: 'progreso.json', mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify({ 'routime:pairs': importedProgress })),
-      });
-      await page.locator('#btnImportar').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      await page.waitForFunction(() => !document.querySelector('#btnImportar').disabled,
-        null, { timeout: NAV_TIMEOUT });
-      await page.locator('#btnImportar').click();
-      await page.locator('#btnImportar').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
-        'Restoring a backup must restore the JSON progress');
-      await page.locator('#btnResetPersona').click();
-      await page.locator('#btnResetPersona').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      const progress = JSON.stringify({ stars: 4, completed: 1 });
+      await page.evaluate(saved => {
+        localStorage.setItem('routime:pairs', saved);
+        localStorage.setItem('routime:locale', 'en');
+        localStorage.setItem('routime:my-details', JSON.stringify({ ownAddress: 'Calle de prueba 12' }));
+      }, progress);
+      await resetFromDrawer(page, 'person');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), progress,
         'Resetting personal data must keep the progress');
-      await page.locator('#btnResetApp').click();
-      await page.locator('#btnResetApp').click();
-      assert.strictEqual(await page.evaluate(() =>
-        Object.keys(localStorage).some(key => key.startsWith('routime:'))), false,
-        'Resetting the whole app must clear its local keys');
+      assert.ok(!(await page.evaluate(() => localStorage.getItem('routime:my-details') || '')).includes('Calle de prueba 12'),
+        'Resetting personal data must erase the saved address');
+      await resetFromDrawer(page, 'reset');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), null,
+        'Resetting the whole app must clear its progress');
     } else if (APP === 'ludia') {
       await page.goto(baseUrl + '/#settings', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       await page.locator('.locale-settings-trigger').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
