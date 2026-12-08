@@ -653,17 +653,32 @@ async function exerciseNativeSettings(browser, baseUrl) {
     });
 
     if (APP === 'calculia') {
-      await page.addInitScript(() => localStorage.setItem('calculia:pairs',
-        JSON.stringify({ stars: 2, completed: 1 })));
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#btnResetPersona').click();
-      await page.locator('#btnResetPersona').click();
+      /* Seed once per browser session: both resets reload the page, and a
+         seed on every load would bring the progress back before the check. */
+      await page.addInitScript(() => {
+        if (!sessionStorage.getItem('__calculia_settings_seeded')) {
+          sessionStorage.setItem('__calculia_settings_seeded', 'true');
+          localStorage.setItem('calculia:pairs', JSON.stringify({ stars: 2, completed: 1 }));
+          localStorage.setItem('calculia:locale', 'es');
+        }
+      });
+      /* Calculia has no settings page: the resets live in the gear drawer (⚙️). */
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('.locale-settings-trigger').click();
+      await page.locator('[data-settings-person]').click();
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
+        page.locator('[data-settings-person-yes]').click(),
+      ]);
       assert.ok(await page.evaluate(() => localStorage.getItem('calculia:pairs')),
-        '"Restablecer datos personales" must keep the Calculia progress');
+        '"Borrar los datos de la persona" must keep the Calculia progress');
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:locale')), null,
-        '"Restablecer datos personales" must erase the saved language');
-      await page.locator('#btnResetApp').click();
-      await page.locator('#btnResetApp').click();
+        '"Borrar los datos de la persona" must erase the saved language');
+      await page.locator('.locale-settings-trigger').click();
+      await page.locator('[data-settings-reset]').click();
+      await page.locator('[data-settings-reset-yes]').click();
+      await page.waitForLoadState('domcontentloaded');
+      await page.waitForTimeout(400);
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:pairs')), null,
         '"Restablecer la app" must erase the Calculia progress');
     } else if (APP === 'memofun') {
@@ -1232,7 +1247,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
   assert.equal(await page.locator('#levels').count(), 0,
     name + ': the empty <div id="levels"> that left the activity unreachable is back');
   await page.locator('#btnStart').click();
-  await page.waitForSelector('#screenGame:not(.hidden)', { timeout: NAV_TIMEOUT });
+  await page.waitForSelector('#screenTest:not(.hidden)', { timeout: NAV_TIMEOUT });
   actions += 1;
 
   let accepted = 0;
@@ -1274,12 +1289,14 @@ async function exerciseSimpleStart(page, baseUrl, route) {
    fresh load shows the menu before the introduction. This picks the first
    sheet when the menu is on screen and waits for the introduction. */
 async function enterShapesIntro(page) {
-  await page.waitForSelector('#screenIntro:not(.hidden), #activitiesMenu .btn-activity', { timeout: NAV_TIMEOUT });
+  /* The explanation is #learnExplain inside #screenLearn: the stage keeps its own class when the section is
+     hidden, so the section is the one to wait for. */
+  await page.waitForSelector('#screenLearn:not(.hidden), #activitiesMenu .btn-activity', { timeout: NAV_TIMEOUT });
   const firstSheet = page.locator('#activitiesMenu .btn-activity').first();
   if (await firstSheet.isVisible().catch(() => false)) {
     await firstSheet.click();
   }
-  await page.waitForSelector('#screenIntro:not(.hidden)', { timeout: NAV_TIMEOUT });
+  await page.waitForSelector('#screenLearn:not(.hidden) #learnExplain', { timeout: NAV_TIMEOUT });
 }
 
 /* Raised when the four test questions show no hint at all (see the check in
@@ -1500,9 +1517,9 @@ async function exerciseShapesOnce(page, baseUrl) {
     'The gallery does not return to the first slide when finished');
 
   await page.locator('#introContinue').click();
-  assert.ok(await page.locator('#screenReal').isVisible(),
+  assert.ok(await page.locator('#learnReal').isVisible(),
     'The introduction does not move on to the real examples');
-  assert.equal(await page.locator('#screenReal [data-i18n="instructionReal"], #realShape').count(), 0,
+  assert.equal(await page.locator('#learnReal [data-i18n="instructionReal"], #realShape').count(), 0,
     'The examples screen repeats the introduction or the shape explanation');
   actions += 1;
   /* The three concepts do not stay on the concepts slide: they are also
@@ -1738,15 +1755,16 @@ async function exerciseShapesOnce(page, baseUrl) {
     'The triangle example stops showing a triangle when going back');
   await page.locator('#realNext').click();
   await page.locator('#realContinue').click();
-  /* With a single test there is nothing to choose, and app.js goes straight into it:
-     the menu that said "Elige un test" over a grid of one button was a step that only
-     delayed things. The gate still
-     accepts both shapes (a menu when there is more than one test) so as not to
-     tie the smoke to a value that may change. */
-  /* The sheet is chosen at the start (the menu on load), so after the real
-     examples the round goes straight to the test. */
-  assert.ok(await page.locator('#screenGame').isVisible(),
-    'The real examples do not lead into the test of the chosen sheet');
+  /* The first sheet of the menu is the theory (noTest): its last button closes it with
+     the celebration and opens no test. The test is the other sheet («Prueba de formas»,
+     noIntro), so go back to the menu and open it; it goes straight into the round. */
+  if (!await page.locator('#screenTest').isVisible().catch(() => false)) {
+    await page.reload();
+    await page.locator('#activitiesMenu .btn-activity').filter({ hasText: 'Prueba de formas' }).click();
+  }
+  await page.waitForSelector('#screenTest:not(.hidden)', { timeout: NAV_TIMEOUT });
+  assert.ok(await page.locator('#screenTest').isVisible(),
+    'The test sheet does not open after the real examples or from the menu');
 
   /* One question per slide. A wrong option shows a hint in the feedback that
      names nothing, and the options stay open for another try; the right one is
@@ -1772,6 +1790,13 @@ async function exerciseShapesOnce(page, baseUrl) {
       assert.equal(await page.locator('#testOptions .option-btn.correct').count(), 0,
         'A wrong answer already marks the correct option: ' + hint);
       hintsSeen += 1;
+      /* A wrong answer locks the options until the hint is acknowledged («Entendido»,
+         .btn-got-it); only then can the next option be tried. */
+      const understood = page.locator('.btn-got-it:visible');
+      if (await understood.count()) {
+        await understood.first().click();
+        await page.waitForTimeout(150);
+      }
     }
     assert.ok(answered, 'No option of question ' + (question + 1) + ' is marked as correct');
     await page.waitForSelector('#btnNext:not(.hidden)', { timeout: NAV_TIMEOUT });
@@ -1887,19 +1912,20 @@ async function exerciseNumbers(page, baseUrl) {
   await page.waitForURL('**/tools/numbers-group/', { timeout: NAV_TIMEOUT });
 
   /* The group no longer offers Positivos y negativos or Cuentas rápidas (now inside Cuentas rápidas): four activities remain. */
-  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
+  await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
     'The Números group does not show the four expected activities');
-  assert.equal(await page.locator('#activitiesMenu a.btn-activity[href*="positivos"]').count(), 0,
+  assert.equal(await page.locator('#screenMenu a.btn-activity[href*="positivos"]').count(), 0,
     'The Números group still links Positivos y negativos');
   actions += 1;
 
   /* An activity that still exists is opened from the group (with its
      explanation in the expo section). The star migration is
-     checked afterwards, because it runs when tools/numbers/ is opened. */
-  await page.locator('#activitiesMenu a.btn-activity[href="../numbers/?sub=unidades"]').click();
-  await page.waitForURL('**/tools/numbers/?sub=unidades', { timeout: NAV_TIMEOUT });
-  await page.waitForSelector('#expoScreen:not(.hidden)', { timeout: NAV_TIMEOUT });
+     checked afterwards, because it runs when tools/numbers-units/ is opened. */
+  await page.locator('#screenMenu a.btn-activity[href="../numbers-units/"]').click();
+  await page.waitForURL('**/tools/numbers-units/', { timeout: NAV_TIMEOUT });
+  /* The explanation is the learnExplain stage of screenLearn (the page's own stage ids). */
+  await page.waitForSelector('#screenLearn:not(.hidden) #learnExplain', { timeout: NAV_TIMEOUT });
   actions += 1;
 
   const migrated = await page.evaluate(() => ({
@@ -1916,8 +1942,8 @@ async function exerciseNumbers(page, baseUrl) {
 
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.goto(baseUrl + '/tools/numbers-group/');
-  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
+  await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
     'The numbers group does not show the four expected activities');
   actions += 1;
 
@@ -1925,17 +1951,17 @@ async function exerciseNumbers(page, baseUrl) {
 }
 
 async function exerciseRoutimeSafeChat(page) {
-  const cards = page.locator('#listaChats .card-chat:visible');
+  const cards = page.locator('#listChats .chat-card:visible');
   const cardCount = await cards.count();
-  const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).escenarios.length);
+  const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).scenarios.length);
   assert.equal(cardCount, expectedCards, 'Chat Seguro does not show all its scenarios');
   await cards.first().click({ timeout: 3000 });
-  await page.locator('#pantallaChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+  await page.locator('#screenChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
   let validatedSocraticPause = false;
 
-  for (let round = 0; round < 16; round += 1) {
-    if (await page.locator('#reglaFinal:not(.hidden)').isVisible().catch(() => false)) {
-      assert.match(await page.locator('#reglaTexto').innerText(), /\S/,
+  for (let round = 0; round < 40; round += 1) {
+    if (await page.locator('#reglaFinal:not(.hidden)').count()) {
+      assert.match(await page.locator('#reglaText').innerText(), /\S/,
         'Chat Seguro ends without showing the closing rule');
       assert.match(await page.locator('#stars').innerText(), /[1-9]/,
         'Completing a chat must add a star');
@@ -1944,36 +1970,44 @@ async function exerciseRoutimeSafeChat(page) {
       return 1;
     }
 
-    const choices = page.locator('#chatOpciones .btn-option:visible');
+    /* Each message, and the praise of a safe answer, stays until «Entendido». */
+    const gotIt = page.locator('#screenChat .btn-got-it:visible');
+    if (await gotIt.count()) {
+      await gotIt.first().click({ timeout: 3000 });
+      await page.waitForTimeout(300);
+      continue;
+    }
+
+    const choices = page.locator('#chatOptions .btn-option:visible');
     if (await choices.count()) {
       const answers = await page.evaluate(() => {
         const locale = App.i18n.locale();
         const data = DATA[locale] || DATA.es;
         const alias = document.querySelector('#chatAlias').textContent;
-        const group = data.escenarios.find(item => item.variantes.some(v => v.contacto === alias));
-        const variant = group && group.variantes.find(v => v.contacto === alias);
-        const incoming = document.querySelectorAll('#chatMensajes .bubble.them');
+        const group = data.scenarios.find(item => item.variants.some(v => v.contact === alias));
+        const variant = group && group.variants.find(v => v.contact === alias);
+        const incoming = document.querySelectorAll('#chatMessages .bubble.them');
         const lastMessage = incoming.length ? incoming[incoming.length - 1].textContent : '';
         if (!variant) return '';
         let messageIndex = -1;
         variant.steps.forEach((step, index) => {
-          if (step.tipo === 'msg' && step.text === lastMessage) messageIndex = index;
+          if (step.type === 'msg' && step.text === lastMessage) messageIndex = index;
         });
-        const choice = variant.steps.slice(messageIndex + 1).find(step => step.tipo === 'eleccion');
-        const safe = choice && choice.options.find(option => option.segura);
-        const wrong = choice && choice.options.find(option => !option.segura);
+        const choice = variant.steps.slice(messageIndex + 1).find(step => step.type === 'eleccion');
+        const safe = choice && choice.options.find(option => option.safe);
+        const wrong = choice && choice.options.find(option => !option.safe);
         return { safe: safe ? safe.text : '', wrong: wrong ? wrong.text : '' };
       });
       assert.ok(answers.safe, 'The safe answer of the current step was not found');
       if (!validatedSocraticPause && answers.wrong) {
-        const wrongButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.wrong });
-        const safeButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe });
+        const wrongButton = page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.wrong });
+        const safeButton = page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.safe });
         await wrongButton.click({ timeout: 3000 });
         const hintZone = page.locator('#consejo');
         await hintZone.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-        assert.ok((await page.locator('#consejoTexto').innerText()).trim(),
+        assert.ok((await page.locator('#consejoText').innerText()).trim(),
           'A failure must show a Socratic hint');
-        assert.equal(await page.locator('#chatOpciones .btn-option:visible').count(), 0,
+        assert.equal(await page.locator('#chatOptions .btn-option:visible').count(), 0,
           'While the hint is shown, the answers must stay hidden');
         await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
@@ -1983,23 +2017,23 @@ async function exerciseRoutimeSafeChat(page) {
           'The answer already tried must stay blocked');
         validatedSocraticPause = true;
       }
-      await page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe })
+      await page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
       await page.waitForTimeout(3600);
       continue;
     }
 
-    const action = page.locator('#chatOpciones button:visible').first();
+    const action = page.locator('#chatOptions button:visible').first();
     if (await action.count() && await action.isVisible().catch(() => false)) {
       await action.click({ timeout: 3000 });
       await page.waitForTimeout(1400);
       continue;
     }
     /* The chat's last action can open the closing rule directly:
-       then #chatOpciones stays empty and no button arrives. It waits for
+       then #chatOptions stays empty and no button arrives. It waits for
        whichever happens first: a new button or the closing screen. */
     await Promise.race([
-      page.locator('#chatOpciones button:visible').first()
+      page.locator('#chatOptions button:visible, #screenChat .btn-got-it:visible').first()
         .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
       page.locator('#reglaFinal:not(.hidden)')
         .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
@@ -2023,20 +2057,20 @@ const ROUTIME_ROUNDS = [
   ['what-do-i-need', [[]]], ['trust-circle', [[]]], ['where-to-store', [[]]],
   ['post-or-not', [[]]], ['sentence', [[]]], ['signs', [[]]], ['times-of-day', [[]]],
   ['healthy-food', [[]]], ['idioms', [[]]], ['double-meaning', [[]]], ['where-is', [[]]],
-  ['be-prepared', [['#tarjetaSaber']]],
-  ['situations', [['#menuNiveles .card-activity']]],
-  ['emergencies', [['#tarjetaReconocer']]],
-  ['social-safety', [['#listaTemas button']]],
-  ['while-help-arrives', [['#tarjetaQueHago']]],
+  ['be-prepared', [['#cardKnowledge']]],
+  ['situations', [['#menuLevels .card-tile-activity']]],
+  ['emergencies', [['#cardReconocer']]],
+  ['social-safety', [['#topicList button']]],
+  ['while-help-arrives', [['#cardQueHago']]],
   ['phone-numbers', [[]]],
-  ['shop', [['[data-actividad="quedame"]', '#niveles button'],
-    ['[data-actividad="tienda"]', '#niveles button']]],
-  ['shopping', [['#tarjetaSecciones']]],
+  ['shop', [['[data-actividad="keep"]', '#levels button'],
+    ['[data-actividad="shop"]', '#levels button']]],
+  ['shopping', [['#cardSections']]],
   ['turns-mirrors', [[]]], ['whats-missing', [[]]],
-  ['clock', [['#modos .btn-modo', '#niveles .btn-level']]],
+  ['clock', [['#modes .btn-mode', '#levels .btn-level']]],
   ['spelling', [[]]], ['dictionary', [[]]],
-  ['bullying-chat', [['#listaChats .card-chat:not(:first-child)']]],
-  ['phishing-alert', [['#listaChats .card-chat:not(:first-child)']]],
+  ['bullying-chat', [['#listChats .chat-card:not(:first-child)']]],
+  ['phishing-alert', [['#listChats .chat-card:not(:first-child)']]],
   ['good-manners', [['#app .btn-level']]],
   ['education-norms', [['#app .btn-level']]],
 ];
@@ -2160,20 +2194,20 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   let keypadTurns = 0;
   let cursor = 0;
   const ANSWERS = [
-    '.sign-tile', '.pair-word', '.letter-opcion', '.opcion-picto',
-    '#options .btn-option', '#options .caja', '#options .option-figure', '#options .pad',
-    '#opciones .btn-option', '#opciones .caja', '#cajas .caja', '#listasDia .caja',
-    '#cajasSecciones .caja', '#cajasReconocer .btn-option', '#opcionesQueHago .btn-option', '#opcionesSaber .btn-option',
-    '#opcionesReconocer .btn-option', '#quizOptions .btn-option', '#escena .objeto',
-    '#optionsQuiz .btn-option', '#accionesTienda .btn-option', '#chatOpciones .btn-option',
-    '#app .btn-option', '#app .btn-option', '#chatOpciones button',
+    '.sign-tile', '.pair-word', '.letter-option', '.option-pictogram',
+    '#options .btn-option', '#options .box', '#options .option-figure', '#options .pad',
+    '#boxes .box', '#listsDay .box',
+    '#boxesSections .box', '#boxesReconocer .btn-option', '#optionsQueHago .btn-option', '#optionsKnowledge .btn-option',
+    '#optionsReconocer .btn-option', '#quizOptions .btn-option', '#scene .object',
+    '#optionsQuiz .btn-option', '#actionsShop .btn-option', '#chatOptions .btn-option',
+    '#app .btn-option', '#app .btn-option', '#chatOptions button',
   ].join(', ');
   const NEXTS = [
-    '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinuarTienda',
-    '#btnSiguienteSecciones', '#btnSiguienteSaber', '#btnSiguienteReconocer', '#btnSiguienteQueHago',
+    '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinueShop',
+    '#btnNextSections', '#btnNextList', '#btnNextKnowledge', '#btnNextReconocer', '#btnNextQueHago',
     '#quizNextBtn', '#startQuizBtn', '#btnListo',
   ].join(', ');
-  const PAY = '#accionesTienda .btn:not(.btn-option)';
+  const PAY = '#actionsShop .btn:not(.btn-option)';
   let answered = 0;
   let stalled = 0;
   const starsBefore = await starsCount(page);
@@ -2188,10 +2222,10 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
     }
     let label = '';
     if (await safeClick('.btn-got-it')) label = 'ack';
-    else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
+    else if (await safeClick('#btnPlay, #btnContinueIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
-      for (let coin = 0; coin < 20 && await safeClick('#mesaTienda button'); coin += 1) {
+      for (let coin = 0; coin < 20 && await safeClick('#mesaShop button'); coin += 1) {
         await page.waitForTimeout(SETTLE_MS);
       }
       await safeClick(PAY);
@@ -2261,11 +2295,12 @@ async function exerciseEcos(page) {
   await page.addInitScript(ECOS_RECORDER);
   await page.reload({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
   await waitForApp(page);
+  await clickFirstEnabled(page, '#btnPlay');
   const END = '#endScreen:not(.hidden)';
   let seen = 0;
   let rounds = 0;
   for (let guard = 0; guard < 80; guard += 1) {
-    if (await page.locator(END).isVisible().catch(() => false)) break;
+    if (await page.locator(END).count()) break;
     let waited = 0;
     while (waited < 20000) {
       const ready = await page.evaluate(n => window.__ecosPlaybacks > n ||
@@ -2276,7 +2311,7 @@ async function exerciseEcos(page) {
     }
     assert.ok(waited < 20000, 'Ecos does not play the sequence again');
     const played = await page.evaluate(() => ({ count: window.__ecosPlaybacks, seq: window.__ecosLastSeq }));
-    if (await page.locator(END).isVisible().catch(() => false)) break;
+    if (await page.locator(END).count()) break;
     seen = played.count;
     assert.ok(played.seq.length, 'Ecos does not play any sequence');
     for (const index of played.seq) {
@@ -2288,13 +2323,13 @@ async function exerciseEcos(page) {
     await clickFirstEnabled(page, '#btnNext');
     rounds += 1;
   }
-  assert.ok(await page.locator(END).isVisible().catch(() => false),
+  assert.ok(await page.locator(END).count(),
     'Ecos does not reach its final screen');
   return rounds ? 1 : 0;
 }
 
 async function exerciseFullFunctionality(page, route, baseUrl) {
-  if (APP === 'calculia' && route.includes('/tools/numbers/')) {
+  if (APP === 'calculia' && route.includes('/tools/numbers-units/')) {
     return exerciseNumbers(page, baseUrl);
   }
   if (APP === 'calculia' && route.includes('/tools/shapes/')) {
