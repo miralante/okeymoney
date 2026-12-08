@@ -703,8 +703,9 @@
         if (restart && restart.parentNode) frame.appendChild(restart.parentNode);
       }
       var progress = document.createElement('div');
-      progress.id = 'activityProgress';
-      /* The suite's progress bar: the shared chrome moves it under the header (data-suite-progress). */
+      /* The suite's progress bar: the page's only one, #progressBar. The shared chrome
+         moves it under the header (data-suite-progress). */
+      progress.id = 'progressBar';
       progress.className = 'progress-bar';
       progress.setAttribute('data-suite-progress', '');
       progress.hidden = true;
