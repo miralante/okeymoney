@@ -6,7 +6,7 @@
    When adding new files: add them to FILES and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'okeymoney-v254';
+var VERSION = 'okeymoney-v255';
 
 var FILES = [
   './tools/monthly-payments/',
