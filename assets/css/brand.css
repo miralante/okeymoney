@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Okeymoney — brand. The only file that sets this app's brand colours.
+   Loads after suite-base.css (the suite template defaults) and before
+   tokens.css. Values are the ones Okeymoney already used; moving them here
+   changes nothing on screen.
+
+   --accent is the money/savings green of the interface (primary buttons);
+   --accent-2 is the gold for coins and savings highlights. The per-theme
+   catalogue colours (--mod-*) stay in tokens.css: they mark sections, not
+   the interface.
+   ========================================================================== */
+
+:root {
+  --accent: #2E7D32;
+  --accent-soft: #E6F2E6;
+  --accent-2: #B8860B;
+  --accent-2-soft: #F7EFDD;
+  /* Text on the accent: white on the green of the light theme. */
+  --color-on-accent: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --accent: #7BD389;
+  --accent-soft: #1E3D24;
+  --accent-2: #E0B85C;
+  --accent-2-soft: #3A2C1E;
+  /* In the dark theme the accent is lighter, so the ink goes dark. */
+  --color-on-accent: #14161E;
+}
+
+/* High contrast: the accents turn pure, so the ink goes black. */
+[data-theme="contrast"] {
+  --accent: #00FF66;
+  --accent-soft: #000000;
+  --accent-2: #FFFF00;
+  --accent-2-soft: #000000;
+  --color-on-accent: #000000;
+}
