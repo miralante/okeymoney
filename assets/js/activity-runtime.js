@@ -227,10 +227,8 @@
 
       var submitEl;
       if (!haveSubmit) {
-        submitEl = document.createElement('button');
-        submitEl.type = 'button';
+        submitEl = App.buttons.create();
         submitEl.id = 'wizSubmit';
-        submitEl.className = 'btn';
         submitEl.textContent = App.i18n.t('core.keypad.check');
         submitEl.disabled = true;
         opciones.appendChild(submitEl);
@@ -241,9 +239,7 @@
       var value = 0;
       var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '⌦'];
       keys.forEach(function (k) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'keypad-key';
+        var btn = App.buttons.create('keypad-key');
         btn.textContent = k;
         if (k === '⌫') btn.setAttribute('aria-label', App.i18n.t('core.keypad.deleteDigit'));
         if (k === '⌦') btn.setAttribute('aria-label', App.i18n.t('core.keypad.clear'));
@@ -435,9 +431,7 @@
       var order = shuffle(optionIndices);
       order.forEach(function (i) {
         var optIdx = i;
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'option-btn';
+        var btn = App.buttons.create('option-btn');
         var label = current.options[optIdx];
         if (typeof opts.formatOption === 'function') {
           btn.textContent = opts.formatOption(label, current);
