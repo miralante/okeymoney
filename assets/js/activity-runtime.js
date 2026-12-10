@@ -639,7 +639,7 @@
       var transfer = document.createElement('p');
       transfer.textContent = App.i18n.t(opts.transferKey || 'target');
       escena.appendChild(transfer);
-      var back = document.querySelector('.suite-chrome-activity .back-link');
+      var back = document.querySelector('[data-suite-flow-block] .suite-chrome-menu');
       if (back) {
         var returnLink = back.cloneNode(true);
         returnLink.className = 'btn';
