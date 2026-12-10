@@ -168,7 +168,7 @@
   <link rel="stylesheet" href="assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-tema="dinero" data-suite-kind="home" data-suite-blocks>
+<body data-tema="dinero" data-suite-kind="home" data-suite-screens data-suite-blocks>
   <!--
     Home unificado: un único scroll con tres partes y en orden natural:
     1) situaciones cotidianas, 2) acciones con dinero y 3) ideas para cuidarlo.
@@ -179,6 +179,9 @@
 
     <header>
       <div data-suite-header data-suite-logo="assets/img/icono-euro.svg" data-suite-name="Okeymoney" data-suite-heading data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
+      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="💶" hidden>
+        <h2 id="activityTitle"></h2>
+      </div>
       <div data-suite-details>
         <p class="welcome" id="welcome" data-i18n="home.welcome">Hola. ¿Qué quieres hacer hoy?</p>
         <span class="stars" data-suite-stars id="stars">0 ⭐</span>
@@ -189,7 +192,7 @@
     <nav class="anchor-modules" aria-label="Ir a una parte" id="anclasModulo"></nav>
 
     <main id="content" class="suite-main">
-    <div data-suite-block="catalogue" class="stack modules">
+    <div data-suite-block="catalogue" data-suite-screen="home" class="stack modules">
 
       <!-- Parte 1: situaciones cotidianas que se abren para ver su desarrollo. -->
       <section id="block-didactico" class="learning-block learning-block--didactic" style="--acento: var(--acento-3); --acento-suave: var(--acento-3-suave);">
@@ -315,12 +318,13 @@
 
         </div>
   </main>
+  <div data-suite-flow-block></div>
   <footer data-suite-footer data-suite-base="./" data-suite-contact="hello@apptonomia.uk"></footer>
 
     <!-- Pantalla del wizard paso a paso (registrar gasto / nueva meta /
          añadir dinero a meta / cambiar saldo). Solo se muestra mientras
          hay un wizard abierto; el resto del tiempo está oculto. -->
-    <section id="screen-wizard" class="stack hidden screen-body" aria-live="polite"></section>
+    <section id="screen-wizard" data-suite-screen="wizard" data-suite-parent="home" class="stack hidden screen-body" aria-live="polite"></section>
 
     <div class="footer-app">
       <button type="button" class="legal-link legal-link-button" id="btnSettings" data-i18n="core.config">Configuración</button>

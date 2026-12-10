@@ -81,6 +81,7 @@
        se cierra, simplemente lo ocultamos y el home ya está renderizado. */
     $('#screen-wizard').classList.remove('hidden');
     document.body.classList.add('wizard-open');
+    setWizardActivity(true);
     renderWizard();
   }
 
@@ -88,8 +89,28 @@
     wizard = null;
     $('#screen-wizard').classList.add('hidden');
     document.body.classList.remove('wizard-open');
+    setWizardActivity(false);
     renderHome();
   }
+
+  /* The contract (doc/en/single-page-app.md): the wizard is a screen of the home. Its activity
+     block (the title and the "← Menú" of the header row) shows while it is open. */
+  function setWizardActivity(on) {
+    var block = document.querySelector('[data-suite-activity]');
+    if (block) block.hidden = !on;
+    if (on && window.App && window.App.suiteChrome && window.App.suiteChrome.setTitle) {
+      window.App.suiteChrome.setTitle(App.i18n.t('wizard.title'), '💶');
+    }
+  }
+
+  /* The one back step of the page: an open wizard closes (without saving), and the home returns
+     false so the chrome follows its own link. */
+  window.App = window.App || {};
+  window.App.backStep = function () {
+    if (!wizard) return false;
+    closeWizard();
+    return true;
+  };
 
   /* ---------- Home (single long scroll, estilo Apptonomia) ----------
      The presentation has three clear parts: everyday situations, actions

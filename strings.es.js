@@ -672,6 +672,7 @@
 },
 
     wizard: {
+      title: 'Practicar',
       closeAria: 'Cerrar y no guardar'
     },
 

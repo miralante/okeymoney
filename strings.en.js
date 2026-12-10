@@ -672,6 +672,7 @@
 },
 
     wizard: {
+      title: 'Practice',
       closeAria: 'Close without saving'
     },
 
