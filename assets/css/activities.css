@@ -2,10 +2,10 @@
    Okeymoney — Activity-specific styles
 
    Phase 3 audit (TODO.md §5.3): every selector that duplicated a
-   component in `assets/css/componentes.css` has been removed. The
+   component in `assets/css/components.css` has been removed. The
    shared components (`.feedback`, `.wallet-chip`, `.option-btn`,
    `.hint`, `.activity-header`, `.options`, `.scene`, `.agent`)
-   are now sourced exclusively from `componentes.css`. This file
+   are now sourced exclusively from `components.css`. This file
    keeps ONLY the rules that are genuinely activity-mechanic specific
    and would not belong in the shared components layer.
    ========================================================================== */

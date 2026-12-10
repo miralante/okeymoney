@@ -1,6 +1,6 @@
 /* tools/change-back — only what's genuinely specific to the change/vuelta
    mechanic. The shared keypad/amount-display/money-table components now
-   live in `assets/css/componentes.css` (TODO.md §3.3) and are imported
+   live in `assets/css/components.css` (TODO.md §3.3) and are imported
    via the activities cascade. */
 
 .tokens-row {

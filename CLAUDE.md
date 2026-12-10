@@ -64,7 +64,7 @@ page's own stylesheet holds only what is specific to it (a picture, a grid,
 a symbol). Copies drift apart without anybody noticing: the same control ends
 up in a different place on each page, and every copy is valid CSS, so no check
 fails. A component used by two pages moves to the shared sheet in the same
-change. This app keeps its shared stylesheet in `assets/css/componentes.css`.
+change. This app keeps its shared stylesheet in `assets/css/components.css`.
 
 Where an app has a shared component, it documents it in its design guide and
 guards it with a check. Calculia is the reference: the explanation carousel

@@ -1,10 +1,10 @@
 /* ==========================================================================
    Okeymoney — App-specific styles only.
-   Shared components live in assets/css/componentes.css.
+   Shared components live in assets/css/components.css.
 
    La cabecera tipo catálogo, las anclas de módulo y las tarjetas
    grandes (.card-tile / .card-tile--money / .card-tile--goals) viven en
-   componentes.css §3.X (estilo Routime). Aquí solo lo genuinamente
+   components.css §3.X (estilo Routime). Aquí solo lo genuinamente
    específico de Okeymoney. ========================================================================== */
 
 /* Wizard: campo de nombre de la meta (sigue usándose en los wizards
