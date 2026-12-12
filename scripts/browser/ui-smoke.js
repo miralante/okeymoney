@@ -494,8 +494,8 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
     const bodyColors = () => page.evaluate(() => ({
       background: getComputedStyle(document.body).backgroundColor,
       color: getComputedStyle(document.body).color,
-      palette: ['--paper', '--color-bg', '--color-fondo', '--color-background',
-        '--ink', '--color-text', '--color-texto'].map(name =>
+      palette: ['--color-bg', '--color-bg', '--color-bg', '--color-background',
+        '--color-text', '--color-text', '--color-text'].map(name =>
         getComputedStyle(document.documentElement).getPropertyValue(name).trim()),
     }));
     await drawer.locator('[data-settings-theme="light"]').click();
@@ -590,33 +590,6 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
   }
 }
 
-async function exerciseConfigLanguage(browser, baseUrl) {
-  const context = await browser.newContext({
-    serviceWorkers: 'block', locale: 'es-ES', viewport: { width: 1280, height: 900 },
-  });
-  const page = await context.newPage();
-  try {
-    await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-    assert.strictEqual(await page.locator('html').getAttribute('lang'), 'es');
-    assert.strictEqual(await page.locator('#lang-es').getAttribute('aria-pressed'), 'true');
-    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'false');
-
-    await page.locator('#lang-en').click();
-    await page.waitForFunction(() => document.documentElement.lang === 'en', null, { timeout: NAV_TIMEOUT });
-    assert.strictEqual(await page.title(), 'Settings | Memofun');
-    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'true');
-    assert.strictEqual(await page.locator('#lang-es').getAttribute('aria-pressed'), 'false');
-    assert.strictEqual(await page.evaluate(() => localStorage.getItem('memofun:locale')), 'en');
-
-    await page.reload({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'true');
-    assert.strictEqual(await page.locator('html').getAttribute('lang'), 'en');
-  } finally {
-    await page.close().catch(() => {});
-    await context.close().catch(() => {});
-  }
-}
-
 /* The resets live in the gear drawer (⚙️), not in a settings page. Each one asks
    for a second click and reloads the app. */
 async function resetFromDrawer(page, kind) {
@@ -682,30 +655,7 @@ async function exerciseNativeSettings(browser, baseUrl) {
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:pairs')), null,
         '"Restablecer la app" must erase the Calculia progress');
     } else if (APP === 'memofun') {
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#text-size-group [data-value="extraLarge"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        getComputedStyle(document.documentElement).getPropertyValue('--text-scale').trim()), '1.3',
-        '"Muy grande" must change the visible text scale');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('memofun:prefs')).textSize), 'extraLarge');
-      await page.locator('#sounds-group [data-value="off"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('memofun:prefs')).sounds), false);
-      await page.evaluate(() => window.App.feedback.success());
-      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), 0,
-        'Turning sounds off in Settings must mute the real Memofun sound');
-      await page.locator('#sounds-group [data-value="on"]').click();
-      await page.evaluate(() => window.App.feedback.success());
-      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
-        'Turning sounds on in Settings must enable the real Memofun sound');
-      await Promise.all([
-        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
-        page.locator('#lang-en').click(),
-      ]);
-      await page.waitForFunction(() =>
-        !!(document.documentElement && document.documentElement.lang.slice(0, 2) === 'en'),
-        null, { timeout: NAV_TIMEOUT });
+      await page.goto(baseUrl + '/importar/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks', 'manifest.json'), 'utf8'));
       const sampleDeck = manifest[0];
       assert.ok(sampleDeck && sampleDeck.file, 'There must be an installed deck to test the import');
@@ -717,8 +667,7 @@ async function exerciseNativeSettings(browser, baseUrl) {
       assert.ok((await page.locator('#flashcard').innerText()).trim(),
         'A valid JSON deck must open for review');
       await page.evaluate(() => localStorage.setItem('memofun:progress', JSON.stringify({ stars: 3 })));
-      await page.locator('#btn-reset').click();
-      await page.locator('#btn-reset').click();
+      await resetFromDrawer(page, 'reset');
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('memofun:progress')), null,
         'Clearing progress must remove the saved stars');
     } else if (APP === 'okeymoney') {
@@ -2615,7 +2564,7 @@ async function main() {
   const failures = [];
   let tested = 0, controls = 0, journeys = 0;
   try {
-    if (['ludia', 'memofun', 'routime'].includes(APP)) {
+    if (['ludia', 'routime'].includes(APP)) {
       process.stdout.write('\n[' + APP + '] app-specific sound settings covered below');
     } else {
       await exerciseSoundSettings(browser, baseUrl);
@@ -2625,10 +2574,6 @@ async function main() {
     process.stdout.write('\n[' + APP + '] font-size settings OK');
     await exerciseAppearanceSettings(browser, baseUrl);
     process.stdout.write('\n[' + APP + '] theme/contrast/language settings OK');
-    if (APP === 'memofun') {
-      await exerciseConfigLanguage(browser, baseUrl);
-      process.stdout.write('\n[memofun] configuration language selection and persistence OK');
-    }
     await exerciseNativeSettings(browser, baseUrl);
     process.stdout.write('\n[' + APP + '] native settings OK');
     if (process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {

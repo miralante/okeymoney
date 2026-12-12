@@ -73,6 +73,7 @@
      Sin pestañas (Fase 3): el home es un único scroll. El único "salto"
      real es ocultar el home para mostrar el wizard a pantalla completa. */
   var wizard = null; /* { type, step, ...fields } while a wizard is open */
+  var wizardBack = null; /* the open wizard's step back, or null on its first step */
   var openLessonId = lessonFromHash(); /* selected topic in the home catalogue */
 
   function openWizard(w) {
@@ -81,35 +82,45 @@
        se cierra, simplemente lo ocultamos y el home ya está renderizado. */
     $('#screen-wizard').classList.remove('hidden');
     document.body.classList.add('wizard-open');
-    setWizardActivity(true);
+    syncActivityBlock();
     renderWizard();
   }
 
   function closeWizard() {
     wizard = null;
+    wizardBack = null;
     $('#screen-wizard').classList.add('hidden');
     document.body.classList.remove('wizard-open');
-    setWizardActivity(false);
+    syncActivityBlock();
     renderHome();
   }
 
-  /* The contract (doc/en/single-page-app.md): the wizard is a screen of the home. Its activity
-     block (the title and the "← Menú" of the header row) shows while it is open. */
-  function setWizardActivity(on) {
+  /* The contract (doc/en/single-page-app.md): a screen of the home (the wizard, a lesson's detail)
+     shows the activity block (its title and the flow menu's "← Menú" in the header row) while it is
+     open, and the flow menu's exit is App.backStep. */
+  function syncActivityBlock() {
     var block = document.querySelector('[data-suite-activity]');
+    var lesson = openLessonId ? lessonById(openLessonId) : null;
+    var on = Boolean(wizard) || Boolean(lesson);
     if (block) block.hidden = !on;
-    if (on && window.App && window.App.suiteChrome && window.App.suiteChrome.setTitle) {
-      window.App.suiteChrome.setTitle(App.i18n.t('wizard.title'), '💶');
-    }
+    if (!on || !window.App || !window.App.suiteChrome || !window.App.suiteChrome.setTitle) return;
+    if (wizard) window.App.suiteChrome.setTitle(App.i18n.t('wizard.title'), '💶');
+    else window.App.suiteChrome.setTitle(App.i18n.t('blocks.didactic.lessons.' + lesson.id + 'Title'), lesson.icon);
   }
 
-  /* The one back step of the page: an open wizard closes (without saving), and the home returns
-     false so the chrome follows its own link. */
+  /* The one back step of the page: an open wizard steps back, or closes on its first step
+     (without saving). The home returns false so the chrome follows its own link. */
   window.App = window.App || {};
   window.App.backStep = function () {
-    if (!wizard) return false;
-    closeWizard();
-    return true;
+    if (wizard) {
+      if (wizardBack) wizardBack(); else closeWizard();
+      return true;
+    }
+    if (openLessonId && lessonById(openLessonId)) {
+      closeLessonDetail();
+      return true;
+    }
+    return false;
   };
 
   /* ---------- Home (single long scroll, estilo Apptonomia) ----------
@@ -357,7 +368,7 @@
       var a = document.createElement('a');
       a.href = '#' + block.anchor;
       a.className = 'anchor-module';
-      a.style.setProperty('--acento', getComputedStyle(document.documentElement).getPropertyValue('--' + block.accent).trim());
+      a.style.setProperty('--accent', getComputedStyle(document.documentElement).getPropertyValue('--' + block.accent).trim());
       var label = App.i18n.t('blocks.' + block.id + '.title');
       a.textContent = label;
       a.setAttribute('aria-label', App.i18n.t('home.anchorNavAria') + ': ' + label);
@@ -441,8 +452,8 @@
         card.className = 'card simulation-card simulation-card--action' + (simulation.advanced ? ' simulation-card--advanced' : '') +
           (simulation.variant === 'money' ? ' card--money' : '') + (simulation.variant === 'goals' ? ' card--goals' : '');
         card.dataset.simulationId = simulation.id;
-        card.style.setProperty('--acento', 'var(--' + simulation.accent + ')');
-        card.style.setProperty('--acento-suave', 'var(--' + simulation.accent + '-suave)');
+        card.style.setProperty('--accent', 'var(--' + simulation.accent + ')');
+        card.style.setProperty('--accent-soft', 'var(--' + simulation.accent + '-suave)');
         var detail = App.i18n.t(simulation.detailKey);
         var extra = '';
         if (simulation.variant === 'money') {
@@ -492,8 +503,6 @@
     }).join('');
     detail.classList.remove('hidden');
     detail.innerHTML =
-      '<button type="button" class="back-link lesson-detail__back" id="lessonDetailBack">' +
-        App.i18n.t('blocks.didactic.detailBack') + '</button>' +
       '<div class="lesson-detail__header">' +
         '<span class="pictogram" aria-hidden="true">' + lesson.icon + '</span>' +
         '<h3 id="lessonDetailTitle">' + App.utils.escapeHtml(title) + '</h3>' +
@@ -507,13 +516,16 @@
     $$('[data-topic-simulation]', detail).forEach(function (button) {
       button.addEventListener('click', function () { openSimulation(button.dataset.topicSimulation); });
     });
-    detail.querySelector('#lessonDetailBack').addEventListener('click', function () {
-      openLessonId = null;
-      history.replaceState(null, '', '#block-didactico');
-      renderDidacticLessons($('#didacticLessons'));
-      var card = $('#unidad-' + lesson.id);
-      if (card) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: 'nearest' }); }
-    });
+  }
+
+  /* Leaves a lesson's detail for the list, and puts the focus back on its card. */
+  function closeLessonDetail() {
+    var lesson = lessonById(openLessonId);
+    openLessonId = null;
+    history.replaceState(null, '', '#block-didactico');
+    renderDidacticLessons($('#didacticLessons'));
+    var card = lesson && $('#unidad-' + lesson.id);
+    if (card) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: 'nearest' }); }
   }
 
   /* The home is a short path: each unit opens its idea and the small
@@ -539,8 +551,8 @@
       var section = document.createElement('section');
       section.className = 'activity-module';
       section.id = 'practice-' + theme.id;
-      section.style.setProperty('--acento', 'var(--' + theme.accent + ')');
-      section.style.setProperty('--acento-suave', 'var(--' + theme.accent + '-suave)');
+      section.style.setProperty('--accent', 'var(--' + theme.accent + ')');
+      section.style.setProperty('--accent-soft', 'var(--' + theme.accent + '-suave)');
       var heading = document.createElement('h3');
       heading.textContent = App.i18n.t('learn.themes.' + theme.id);
       section.appendChild(heading);
@@ -582,10 +594,12 @@
       } else {
         wrap.classList.add('hidden');
         renderLessonDetail(detail, selected);
+        syncActivityBlock();
         return;
       }
     }
     wrap.classList.remove('hidden');
+    syncActivityBlock();
     if (detail) {
       detail.classList.add('hidden');
       detail.innerHTML = '';
@@ -761,25 +775,18 @@
   }
 
   /* ---------- Wizard: shared chrome (back/close + step dots) ---------- */
-  function wizardChrome(totalSteps, step, onBack) {
+  function wizardChrome(totalSteps, step) {
     var dots = '';
     for (var i = 1; i <= totalSteps; i++) {
       dots += '<span class="dot ' + (i < step ? 'done' : i === step ? 'active' : '') + '"></span>';
     }
-    var backButton = onBack
-      ? '<button type="button" class="back-link" id="wizBack">' + App.i18n.t('core.backStep') + '</button>'
-      : '<span></span>';
-    return (
-      '<div class="wizard-header">' + backButton +
-      '<button type="button" class="back-link" id="wizClose" aria-label="' + App.i18n.t('wizard.closeAria') + '">✕</button>' +
-      '</div>' +
-      (totalSteps > 1 ? '<div class="step-dots">' + dots + '</div>' : '')
-    );
+    return totalSteps > 1 ? '<div class="step-dots">' + dots + '</div>' : '';
   }
 
+  /* The step back of the open wizard, if its screen has one. The flow menu reaches it through
+     App.backStep; a wizard on its first step has none, and the menu closes it. */
   function wireChrome(onBack) {
-    $('#wizClose').addEventListener('click', closeWizard);
-    if (onBack) $('#wizBack').addEventListener('click', onBack);
+    wizardBack = onBack || null;
   }
 
   /* ---------- Wizard: reusable amount step (keypad + coin preview) ----------

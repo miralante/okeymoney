@@ -38,11 +38,11 @@ html {
 }
 
 body {
-  font-family: var(--font);
+  font-family: var(--font-text);
   font-size: var(--text-base);
   line-height: 1.5;
-  color: var(--texto-primario);
-  background: var(--superficie-base);
+  color: var(--color-text);
+  background: var(--color-bg);
   min-height: 100vh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -65,13 +65,13 @@ button {
   cursor: pointer;
 }
 
-a { color: var(--acento); }
+a { color: var(--accent); }
 
 /* Visible focus on every interactive element — uses the active accent
    so it stays visible on both light and dark surfaces and follows the
    per-tab theme via data-tema on <body>. */
 :root {
-  --color-focus: var(--acento);
+  --color-focus: var(--accent);
 }
 
 :focus-visible {

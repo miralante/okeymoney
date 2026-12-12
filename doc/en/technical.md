@@ -513,7 +513,7 @@ with the agent's emoji avatar (`👤` / `🏪` / `🏦`), a role label from
 4. Add the slug to `DATA.activities` in `data.js` (root) with
    `available: true` and a `theme` matching one of `DATA.learnThemes`
    (`concepts` / `daily` / `safety` — add a new theme entry there, with
-   an `accent` pointing at one of the `--acento*` tokens in
+   an `accent` pointing at one of the `--accent*` tokens in
    `assets/css/tokens.css`, only if it genuinely doesn't fit an existing
    section) so the home catalogue and the Aprender tab show it in the
    right section.

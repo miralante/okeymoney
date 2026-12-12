@@ -14,7 +14,7 @@
 .tokens-row__label {
   font-size: var(--texto-400);
   font-weight: var(--peso-medio);
-  color: var(--texto-secundario);
+  color: var(--color-text-soft);
 }
 
 .token-large { width: 96px; height: 96px; font-size: 22px; }

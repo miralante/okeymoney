@@ -39,7 +39,7 @@
      (still hits the SPEC.md §4.4 "20 px base" target when text-scale
      is at 0.9 — the v1 normal preference). All other scale steps get a
      proportional bump. */
-  --font: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-text: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
   --text-scale: 1;
   --text-base: calc(22px * var(--text-scale));
   --text-small: calc(19px * var(--text-scale));
@@ -69,39 +69,37 @@
      que su hermano (mismo fondo beige cálido, misma superficie
      blanca). Contrast verified: #1A1A2E on #FAF7F2 = 14.7:1 (AAA),
      #4A4A68 on #FAF7F2 = 8.5:1 (AAA), #7B7488 on #FAF7F2 = 4.6:1 (AA). */
-  --superficie-base: #FAF7F2;
-  --superficie-1: #FFFFFF;
-  --superficie-2: #F4ECDC;          /* hovers, elevación suave */
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F4ECDC;          /* hovers, elevación suave */
   --superficie-3: #ECE5D5;          /* más elevación, fondos secundarios */
 
   /* Text (TODO.md §2.2) — contraste AAA verificado arriba. */
-  --texto-primario: #1A1A2E;
-  --texto-secundario: #4A4A68;
+  --color-text: #1A1A2E;
+  --color-text-soft: #4A4A68;
   /* Texto tenue (captions, notas): #7B7488 daba 4.47:1, justo por
      debajo del 4.5:1 que exige WCAG AA para texto normal. Este gris
      da 5.1:1 sin perder la intención de "secundario". */
-  --texto-tenue: #6E6879;
+  --color-text-tenue: #6E6879;
 
   /* Per-theme accent palette (TODO.md §2.2) — valores claros,
      coherentes con la paleta v1 ya en uso por Routime. Las tarjetas
-     y los anclas del home leen --acento/--acento-suave para colorearse
+     y los anclas del home leen --accent/--accent-soft para colorearse
      según el módulo temático. */
-  --acento: #2E7D32;                /* verde dinero (Mi dinero) */
-  --acento-suave: #E6F2E6;
-  --acento-2: #8A6208;              /* oro (Mis metas) — legible como
+  --accent: #2E7D32;                /* verde dinero (Mi dinero) */
+  --accent-soft: #E6F2E6;
+  --accent-2: #8A6208;              /* oro (Mis metas) — legible como
                                        texto: #B8860B daba 3.25:1 en los
                                        eyebrows, este da 4.8:1 */
-  --acento-2-suave: #F7EFDD;
+  --accent-2-soft: #F7EFDD;
   --acento-3: #1B6CA8;              /* azul (Aprender / catálogo) */
   --acento-3-suave: #DCE9F2;
 
   /* Status / feedback (TODO.md §2.2) — light-friendly values. */
-  --exito: #2E7D32;
+  --color-success: #2E7D32;
   --aliento: #C05621;
   --error: #B33A2A;                 /* destructive confirmations only */
 
   /* Borders / shadows (TODO.md §2.2) — light theme. */
-  --borde: #D8D2C8;
   --borde-fuerte: #A89E8C;
   --sombra-1: 0 1px 2px rgba(26, 26, 46, 0.08);
   --sombra-2: 0 6px 18px rgba(26, 26, 46, 0.12);
@@ -109,10 +107,9 @@
 
   /* Type scale (TODO.md §2.3) — additional sizes Phase 2 will use for
      components. Base/text scale stays as --text-base for compatibility. */
-  --fuente-base: var(--font);
+  --fuente-base: var(--font-text);
   --texto-100: calc(14px * var(--text-scale));   /* captions only */
   --texto-200: calc(16px * var(--text-scale));   /* secondary body */
-  --texto-300: var(--text-small);                /* 17px — body */
   --texto-400: var(--text-base);                 /* 20px — emphasised */
   --texto-500: var(--text-large);                /* 28px — section */
   --texto-600: var(--text-title);                /* 36px — page title */
@@ -140,11 +137,11 @@
   --radio-1: 8px;
   --radio-2: var(--radius);
   --radio-3: 18px;
-  --radio-pill: 999px;
+  --radius-pill: 999px;
 
   /* Motion (TODO.md §2.4). The prefers-reduced-motion override in
      base.css disables them globally when the system requests it. */
-  --motion-rapida: 150ms;
+  --motion-fast: 150ms;
   --motion-normal: 240ms;
   --motion-lenta: 360ms;
   --ease-suave: cubic-bezier(.2, .7, .2, 1);
@@ -152,7 +149,6 @@
   /* Layout (TODO.md §2.5) */
   --contenedor-max: 960px;          /* was 640px in components.css:14 */
   --contenedor-lectura: 640px;      /* legal, Aprender intro */
-  --tocable: 64px;                  /* alias of --button-min */
   --tocable-lg: 88px;
   --tocable-xl: 120px;
 
@@ -161,7 +157,7 @@
      button reads as white-on-light and is illegible. */
   --color-on-error: #FFFFFF;
   --color-on-success: #FFFFFF;
-  --texto-sobre-acento: #FFFFFF;
+  --color-on-accent: #FFFFFF;
 }
 
 /* -------- Dark theme --------
@@ -172,27 +168,26 @@
   --color-bg: #14161E;
   --color-border: #39405A;
 
-  --superficie-base: #14161E;
-  --superficie-1: #1E2230;
-  --superficie-2: #262B3C;
+  --color-surface: #1E2230;
+  --color-surface-2: #262B3C;
   --superficie-3: #2F3547;
 
-  --texto-primario: #F2F0EA;
-  --texto-secundario: #B3B0C8;
-  --texto-tenue: #9693AC;
+  --color-text: #F2F0EA;
+  --color-text-soft: #B3B0C8;
+  --color-text-tenue: #9693AC;
 
 
-  --acento: #7BD389;
-  --acento-suave: #1E3D24;
-  --acento-2: #E0B85C;
-  --acento-2-suave: #3A2C1E;
+  --accent: #7BD389;
+  --accent-soft: #1E3D24;
+  --accent-2: #E0B85C;
+  --accent-2-soft: #3A2C1E;
   --acento-3: #6BB4F2;
   --acento-3-suave: #19354D;
 
   --color-encourage: #F2B07A;
   --color-encourage-soft: #3A2C1E;
 
-  --exito: #7BD389;
+  --color-success: #7BD389;
   --aliento: #F2B07A;
   --error: #F2907A;
 
@@ -201,7 +196,6 @@
   --mod-safe: #C3A0F0;
   --mod-safe-soft: #2C2340;
 
-  --borde: #39405A;
   --borde-fuerte: #4E5675;
   --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --sombra-2: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -210,7 +204,7 @@
 
   --color-on-error: #14161E;
   --color-on-success: #14161E;
-  --texto-sobre-acento: #14161E;
+  --color-on-accent: #14161E;
 }
 
 /* -------- High contrast -------- */
@@ -221,20 +215,16 @@
   --color-text-soft: #FFFFFF;
   --color-border: #FFFFFF;
 
-  --superficie-base: #000000;
-  --superficie-1: #000000;
-  --superficie-2: #000000;
+  --color-surface-2: #000000;
   --superficie-3: #000000;
 
-  --texto-primario: #FFFFFF;
-  --texto-secundario: #FFFFFF;
-  --texto-tenue: #FFFFFF;
+  --color-text-tenue: #FFFFFF;
 
 
-  --acento: #00FF66;
-  --acento-suave: #000000;
-  --acento-2: #FFFF00;
-  --acento-2-suave: #000000;
+  --accent: #00FF66;
+  --accent-soft: #000000;
+  --accent-2: #FFFF00;
+  --accent-2-soft: #000000;
   --acento-3: #FFFF00;
   --acento-3-suave: #000000;
 
@@ -243,7 +233,6 @@
   --color-encourage: #FF8800;
   --color-encourage-soft: #000000;
 
-  --exito: #00FF66;
   --aliento: #FF8800;
   --error: #FF6666;
 
@@ -252,7 +241,6 @@
   --mod-safe: #FF66FF;
   --mod-safe-soft: #000000;
 
-  --borde: #FFFFFF;
   --borde-fuerte: #FFFFFF;
   --sombra-1: none;
   --sombra-2: none;
@@ -262,6 +250,6 @@
 
   --color-on-error: #000000;
   --color-on-success: #000000;
-  --texto-sobre-acento: #000000;
+  --color-on-accent: #000000;
 }
 

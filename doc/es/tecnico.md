@@ -554,7 +554,7 @@ reutilizan las mismas tres entradas del mapa `AGENTES` en
    `available: true` y un `theme` que coincida con uno de
    `DATA.learnThemes` (`concepts` / `daily` / `safety` — añadir una
    entrada de tema nueva ahí, con un `accent` que apunte a uno de los
-   tokens `--acento*` en `assets/css/tokens.css`, solo si de verdad no
+   tokens `--accent*` en `assets/css/tokens.css`, solo si de verdad no
    encaja en ninguna sección existente) para que el catálogo de la
    página de inicio y la pestaña Aprender lo muestren en la sección
    correcta.

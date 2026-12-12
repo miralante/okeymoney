@@ -18,8 +18,8 @@
    and choices read as separate moments.
    -------------------------------------------------------------------------- */
 .activity {
-  --acento: var(--acento-3);
-  --acento-suave: var(--acento-3-suave);
+  --accent: var(--acento-3);
+  --accent-soft: var(--acento-3-suave);
   max-width: var(--contenedor-lectura);
   margin-inline: auto;
   /* The activity's own gutter is --espacio-4, but the .container already
@@ -54,9 +54,9 @@
 .activity-objective {
   margin: 0 0 var(--espacio-7);
   padding: var(--espacio-4) var(--espacio-5);
-  border-left: 4px solid var(--acento);
-  background: color-mix(in srgb, var(--acento-suave) 58%, var(--superficie-1));
-  color: var(--texto-secundario);
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 58%, var(--color-surface));
+  color: var(--color-text-soft);
   border-radius: 0 var(--radio-3) var(--radio-3) 0;
   font-size: var(--texto-400);
   line-height: var(--linea-base);
@@ -73,7 +73,7 @@
 
 .activity > .scene > p {
   margin: var(--espacio-2) 0;
-  color: var(--texto-primario);
+  color: var(--color-text);
   font-size: var(--texto-400);
   line-height: var(--linea-base);
 }
@@ -100,22 +100,22 @@
 .option-btn {
   min-height: var(--tocable-lg);
   padding: var(--espacio-4);
-  background: var(--superficie-1);
-  border: 1px solid var(--borde);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radio-2);
-  color: var(--texto-primario);
+  color: var(--color-text);
   font-size: var(--texto-500);
   font-weight: var(--peso-fuerte);
   cursor: pointer;
-  transition: border-color var(--motion-rapida) var(--ease-suave),
-              background var(--motion-rapida) var(--ease-suave),
-              transform var(--motion-rapida) var(--ease-suave);
+  transition: border-color var(--motion-fast) var(--ease-suave),
+              background var(--motion-fast) var(--ease-suave),
+              transform var(--motion-fast) var(--ease-suave);
 }
-.option-btn:hover { border-color: var(--acento); }
+.option-btn:hover { border-color: var(--accent); }
 .option-btn:active { transform: scale(0.98); }
 .option-btn.correct {
-  border-color: var(--exito);
-  background: var(--acento-suave);
+  border-color: var(--color-success);
+  background: var(--accent-soft);
 }
 .option-btn.encouraged {
   border-color: var(--aliento);
@@ -133,38 +133,38 @@
 }
 .activity-didactic h2 {
   margin: 0 0 var(--espacio-3);
-  color: var(--acento);
+  color: var(--accent);
   font-size: var(--texto-500);
   line-height: var(--linea-apretada);
 }
 .activity-didactic > p:not(.activity-didactic__example) {
   margin: 0;
-  color: var(--texto-secundario);
+  color: var(--color-text-soft);
   font-size: var(--texto-400);
   line-height: var(--linea-base);
 }
 .activity-didactic__example {
   margin: var(--espacio-5) 0 0;
   padding: var(--espacio-4) var(--espacio-5);
-  border-left: 4px solid var(--acento);
-  background: var(--superficie-2);
+  border-left: 4px solid var(--accent);
+  background: var(--color-surface-2);
   border-radius: 0 var(--radio-2) var(--radio-2) 0;
-  color: var(--texto-primario);
+  color: var(--color-text);
   font-size: var(--texto-400);
   line-height: var(--linea-base);
 }
 .activity-didactic__example strong {
-  color: var(--acento);
+  color: var(--accent);
 }
 .activity-presentation {
   margin-top: var(--espacio-6);
   padding-top: var(--espacio-5);
-  border-top: 1px solid var(--borde);
+  border-top: 1px solid var(--color-border);
 }
 .activity-presentation__title {
   margin: 0 0 var(--espacio-4);
-  color: var(--texto-primario);
-  font-size: var(--texto-300);
+  color: var(--color-text);
+  font-size: var(--text-small);
   font-weight: var(--peso-fuerte);
 }
 .activity-presentation__list {
@@ -178,8 +178,8 @@
   flex-direction: column;
   align-items: center;
   gap: var(--espacio-2);
-  color: var(--texto-secundario);
-  font-size: var(--texto-300);
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
   text-align: center;
 }
 .activity-money {
@@ -199,8 +199,8 @@
 }
 .activity-equivalent__label,
 .activity-change__label {
-  color: var(--texto-secundario);
-  font-size: var(--texto-300);
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
   font-weight: var(--peso-fuerte);
 }
 .activity-change {
@@ -218,7 +218,7 @@
   position: absolute;
   left: calc(var(--espacio-7) * -0.75);
   top: 50%;
-  color: var(--texto-tenue);
+  color: var(--color-text-tenue);
   font-size: var(--texto-500);
   font-weight: var(--peso-medio);
 }
@@ -257,7 +257,7 @@
   .activity-objective {
     margin-bottom: var(--espacio-3);
     padding: var(--espacio-3);
-    font-size: var(--texto-300);
+    font-size: var(--text-small);
   }
 
   .activity > .scene {
@@ -267,7 +267,7 @@
 
   .activity > .scene > p {
     margin: var(--espacio-1) 0;
-    font-size: var(--texto-300);
+    font-size: var(--text-small);
   }
 
   .activity > .options {

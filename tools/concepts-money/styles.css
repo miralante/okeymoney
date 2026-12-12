@@ -3,7 +3,7 @@
    Activity-specific styles for "¿Qué es el dinero?".
    Inherits tokens + base + components from the shared app shell.
    Dark theme active — uses new tokens (--superficie-*, --texto-*,
-   --acento, --exito, --aliento). Only the .option-btn.correct /
+   --accent, --color-success, --aliento). Only the .option-btn.correct /
    .encouraged state colours and the head-shake feedback animation remain
    activity-specific.
    ========================================================================== */
@@ -39,22 +39,22 @@
    feedback animation on .encouraged (head-shake, banned for destructive
    feedback by SPEC.md §3.1 but used here as gentle motion-cue only). */
 .option-btn {
-  min-height: var(--tocable);
+  min-height: var(--button-min);
   font-weight: var(--peso-medio);
   cursor: pointer;
-  transition: transform var(--motion-rapida) var(--ease-suave),
-              border-color var(--motion-rapida) var(--ease-suave),
-              background var(--motion-rapida) var(--ease-suave);
+  transition: transform var(--motion-fast) var(--ease-suave),
+              border-color var(--motion-fast) var(--ease-suave),
+              background var(--motion-fast) var(--ease-suave);
 }
 .option-btn:hover:not(:disabled),
 .option-btn:focus-visible:not(:disabled) {
-  border-color: var(--acento);
+  border-color: var(--accent);
   transform: scale(1.02);
 }
 .option-btn.correct {
-  border-color: var(--exito);
-  background: var(--acento-suave);
-  color: var(--exito);
+  border-color: var(--color-success);
+  background: var(--accent-soft);
+  color: var(--color-success);
 }
 .option-btn.encouraged {
   border-color: var(--aliento);
@@ -67,9 +67,9 @@
 .hint {
   text-align: center;
   font-size: var(--texto-400);
-  color: var(--texto-secundario);
+  color: var(--color-text-soft);
   padding: var(--espacio-4);
-  background: var(--superficie-1);
+  background: var(--color-surface);
   border: 2px dashed var(--aliento);
   border-radius: var(--radio-2);
   margin-bottom: var(--espacio-4);

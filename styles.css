@@ -14,7 +14,7 @@
 }
 
 #goalName::placeholder {
-  color: var(--texto-tenue);
+  color: var(--color-text-tenue);
 }
 
 /* Mobile home: keep the catalogue scannable without shrinking touch targets.
@@ -66,12 +66,12 @@
 
   .card-tile .pictogram,
   .activity-card .pictogram { font-size: 36px; }
-  .card-tile .name { font-size: var(--texto-300); }
+  .card-tile .name { font-size: var(--text-small); }
   .card-tile .detail { font-size: var(--texto-200); }
   .card-tile--money .card-tile__name { font-size: var(--texto-500); }
   .topic-card { min-height: 150px; }
   .topic-card .pictogram { margin-bottom: var(--espacio-1); }
-  .topic-card__title { font-size: var(--texto-300); }
+  .topic-card__title { font-size: var(--text-small); }
   .topic-card__detail { font-size: var(--texto-200); }
 
   .practice-summary { padding: var(--espacio-3); margin-block: var(--espacio-2); }
@@ -92,17 +92,17 @@
 }
 /* Routime catalogue: visible activities, coloured modules and large pictograms. */
 .activity-modules { display: grid; gap: 40px; margin-block: 24px 40px; }
-.activity-module h3 { color: var(--acento); border-left: 8px solid var(--acento); padding-left: 12px; margin-bottom: 16px; }
-.activity-card { min-height: 170px; border: 3px solid var(--acento-suave); text-align: center; }
+.activity-module h3 { color: var(--accent); border-left: 8px solid var(--accent); padding-left: 12px; margin-bottom: 16px; }
+.activity-card { min-height: 170px; border: 3px solid var(--accent-soft); text-align: center; }
 .activity-card .pictogram { font-size: 60px; }
-.activity-card:hover, .activity-card:focus-visible { border-color: var(--acento); }
+.activity-card:hover, .activity-card:focus-visible { border-color: var(--accent); }
 .catalog-heading { grid-column: 1 / -1; margin-block: 24px 16px; }
 .lesson-steps { padding-left: 28px; }
 .lesson-steps li { margin-block: 16px; }
-.lesson-example { padding: 20px; background: var(--acento-suave); border-radius: 16px; }
+.lesson-example { padding: 20px; background: var(--accent-soft); border-radius: 16px; }
 
 .subgroup-nav { display: flex; flex-wrap: wrap; gap: 16px; margin-block: 24px; }
-.practice-summary { padding: 24px; background: var(--acento-suave); border-radius: 16px; margin-block: 24px; }
+.practice-summary { padding: 24px; background: var(--accent-soft); border-radius: 16px; margin-block: 24px; }
 .practice-summary progress {
   display: block;
   appearance: none;
@@ -112,14 +112,14 @@
   border-radius: 4px;
   overflow: hidden;
   background: var(--color-border, #D8D2C8);
-  color: var(--acento, var(--accent, #2E7D32));
-  accent-color: var(--acento, var(--accent, #2E7D32));
+  color: var(--accent, #2E7D32);
+  accent-color: var(--accent, #2E7D32);
 }
 .practice-summary progress::-webkit-progress-bar { background: var(--color-border, #D8D2C8); border-radius: 4px; }
-.practice-summary progress::-webkit-progress-value { background: var(--acento, var(--accent, #2E7D32)); background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px); border-radius: 4px; }
-.practice-summary progress::-moz-progress-bar { background: var(--acento, var(--accent, #2E7D32)); background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px); border-radius: 4px; }
+.practice-summary progress::-webkit-progress-value { background: var(--accent, #2E7D32); background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px); border-radius: 4px; }
+.practice-summary progress::-moz-progress-bar { background: var(--accent, #2E7D32); background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px); border-radius: 4px; }
 .module-achievement { font-weight: 700; margin-top: 16px; }
-.practice-notice { padding: 16px; border: 2px solid var(--acento); border-radius: 12px; }
+.practice-notice { padding: 16px; border: 2px solid var(--accent); border-radius: 12px; }
 [id^="practice-"], #topic-catalog { scroll-margin-top: 24px; }
 
 /* Keep these after the legacy catalogue declarations above. */
