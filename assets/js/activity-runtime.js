@@ -77,11 +77,11 @@
     }
 
     function clearFeedback() {
-      var pista = $('#hint');
+      var hint = $('#hint');
       var feedback = $('#feedback');
-      if (pista) {
-        pista.hidden = true;
-        pista.textContent = '';
+      if (hint) {
+        hint.hidden = true;
+        hint.textContent = '';
       }
       if (feedback) {
         feedback.textContent = '';
@@ -101,9 +101,9 @@
 
     function renderDidactic() {
       var escena = $('#scene');
-      var opciones = $('#options');
+      var options = $('#options');
       var btnReiniciar = $('#btnRestart');
-      if (!escena || !opciones) return;
+      if (!escena || !options) return;
       /* pairedDidactic: the explanation lives in its own panel on the left; the scene stays empty until the cases start. */
       var explain = opts.pairedDidactic ? ($('#explainPanel') || escena) : escena;
 
@@ -150,7 +150,7 @@
         explain.querySelector('.activity-didactic').appendChild(presentation);
       }
       if (explain !== escena) escena.innerHTML = '';
-      opciones.innerHTML =
+      options.innerHTML =
         '<button type="button" class="btn activity-didactic__start" id="btnStartActivity">' +
           App.utils.escapeHtml(App.i18n.t('didacticContinue')) +
         '</button>';
@@ -198,8 +198,8 @@
     }
 
     function renderKeypad(onSubmit) {
-      var opciones = $('#options');
-      opciones.innerHTML = '';
+      var options = $('#options');
+      options.innerHTML = '';
       /* If the activity HTML already provides #wizAmount / #wizPreview /
          #wizSubmit outside #options (legacy change-back v1 layout),
          reuse them in place; otherwise create them inside #options. */
@@ -211,19 +211,19 @@
         amountEl.id = 'wizAmount';
         amountEl.className = 'amount-display';
         amountEl.setAttribute('aria-live', 'polite');
-        opciones.appendChild(amountEl);
+        options.appendChild(amountEl);
       }
       if (!havePreview) {
         var previewEl = document.createElement('div');
         previewEl.id = 'wizPreview';
         previewEl.className = 'money-table';
         previewEl.setAttribute('aria-hidden', 'true');
-        opciones.appendChild(previewEl);
+        options.appendChild(previewEl);
       }
 
       var keypadEl = document.createElement('div');
       keypadEl.className = 'keypad';
-      opciones.appendChild(keypadEl);
+      options.appendChild(keypadEl);
 
       var submitEl;
       if (!haveSubmit) {
@@ -231,7 +231,7 @@
         submitEl.id = 'wizSubmit';
         submitEl.textContent = App.i18n.t('core.keypad.check');
         submitEl.disabled = true;
-        opciones.appendChild(submitEl);
+        options.appendChild(submitEl);
       } else {
         submitEl = $('#wizSubmit');
       }
@@ -309,10 +309,10 @@
         progress.querySelector('.progress-fill').style.width = ((currentIndex / total) * 100) + '%';
       }
       var escena = $('#scene');
-      var opciones = $('#options');
+      var options = $('#options');
       clearFeedback();
       escena.innerHTML = '';
-      opciones.innerHTML = '';
+      options.innerHTML = '';
       var submitEl = $('#wizSubmit');
       if (submitEl) submitEl.disabled = true;
 
@@ -440,7 +440,7 @@
         }
         btn.setAttribute('data-idx', String(optIdx));
         btn.addEventListener('click', function () { onAnswer(btn, optIdx, current); });
-        opciones.appendChild(btn);
+        options.appendChild(btn);
       });
       if (sortMode) {
         $$('#options .option-btn').forEach(function (b) { b.disabled = true; });
@@ -470,8 +470,8 @@
         title.className = 'basket-title';
         title.textContent = App.i18n.t('core.basketTitle');
         basket.appendChild(title);
-        var opciones = $('#options');
-        if (opciones && opciones.parentNode) opciones.parentNode.insertBefore(basket, opciones);
+        var options = $('#options');
+        if (options && options.parentNode) options.parentNode.insertBefore(basket, options);
       }
       var chip = document.createElement('span');
       chip.className = 'basket-item';
@@ -489,14 +489,14 @@
 
     function onAnswer(btn, chosenIdx, current) {
       if (answerLocked) return;
-      var pista = $('#hint');
+      var hint = $('#hint');
       var feedback = $('#feedback');
       var allBtns = $$('#options .option-btn');
 
       if (chosenIdx === current.correctIndex) {
         btn.classList.add('correct');
-        pista.hidden = true;
-        pista.textContent = '';
+        hint.hidden = true;
+        hint.textContent = '';
         App.feedback.markCorrect(btn, allBtns);
         addToBasket(btn.textContent);
         feedback.textContent = App.i18n.t('core.understood') + ' ✓';
@@ -516,18 +516,18 @@
         allBtns.forEach(function (b) {
           b.disabled = true;
         });
-        pista.hidden = false;
-        pista.textContent = App.i18n.t(current.hintKey || 'pistaSigue');
+        hint.hidden = false;
+        hint.textContent = App.i18n.t(current.hintKey || 'pistaSigue');
         App.feedback.lockUntilAck([], feedback, function () {
           allBtns.forEach(function (b) {
             if (Number(b.getAttribute('data-idx')) === current.correctIndex) b.classList.add('correct');
           });
-          pista.textContent = App.i18n.t(current.explanationKey || current.hintKey || 'pistaSigue');
+          hint.textContent = App.i18n.t(current.explanationKey || current.hintKey || 'pistaSigue');
           offerContinue();
         });
       } else {
-        pista.hidden = false;
-        pista.textContent = App.i18n.t(current.hintKey || 'pistaSigue');
+        hint.hidden = false;
+        hint.textContent = App.i18n.t(current.hintKey || 'pistaSigue');
         App.feedback.lockUntilAck(allBtns, feedback);
       }
     }
@@ -537,7 +537,7 @@
        con la response correcta visible y avanza. */
     function onKeypadAnswer(value, current) {
       if (answerLocked) return;
-      var pista = $('#hint');
+      var hint = $('#hint');
       var feedback = $('#feedback');
       var submitBtn = $('#wizSubmit');
       if (submitBtn) submitBtn.disabled = true;
@@ -560,17 +560,17 @@
       App.feedback.encourage(feedback, App.i18n.t('fallo'));
 
       if (attemptsOnCurrent >= 2) {
-        pista.hidden = false;
-        pista.textContent = current.hintKey ? App.i18n.t(current.hintKey) : (App.i18n.t('core.challenge.hint') || '');
+        hint.hidden = false;
+        hint.textContent = current.hintKey ? App.i18n.t(current.hintKey) : (App.i18n.t('core.challenge.hint') || '');
         App.feedback.lockUntilAck([], feedback, function () {
-          pista.textContent = typeof opts.explainAnswer === 'function'
+          hint.textContent = typeof opts.explainAnswer === 'function'
             ? opts.explainAnswer(current)
             : (App.i18n.t('core.challenge.hint') || '');
           offerContinue();
         });
       } else {
-        pista.hidden = false;
-        pista.textContent = current.hintKey
+        hint.hidden = false;
+        hint.textContent = current.hintKey
           ? App.i18n.t(current.hintKey)
           : (App.i18n.t('core.challenge.hintSubtract') || App.i18n.t('core.challenge.hint') || '');
         App.feedback.lockUntilAck($$('#options .keypad-key'), feedback, function () {
@@ -600,14 +600,14 @@
       var progress = $('#activityProgress');
       if (progress) progress.hidden = true;
       var escena = $('#scene');
-      var opciones = $('#options');
-      var pista = $('#hint');
+      var options = $('#options');
+      var hint = $('#hint');
       var feedback = $('#feedback');
       var btnReiniciar = $('#btnRestart');
       escena.innerHTML = '';
-      opciones.innerHTML = '';
+      options.innerHTML = '';
       setInstruction('objetivo');
-      pista.hidden = true;
+      hint.hidden = true;
       feedback.textContent = '';
       feedback.className = 'feedback';
       /* Si la actividad es de keypad, también vaciamos display/preview y
@@ -643,7 +643,7 @@
       if (back) {
         var returnLink = back.cloneNode(true);
         returnLink.className = 'btn';
-        opciones.appendChild(returnLink);
+        options.appendChild(returnLink);
       }
       btnReiniciar.hidden = false;
       focusScene();

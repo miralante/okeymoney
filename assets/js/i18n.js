@@ -22,8 +22,8 @@
   var BCP47 = { es: "es-ES", en: "en-US" };
   var TITLE_SUFFIX = " | Okeymoney";
   var TEXT_FIELDS = {
-    titulo: 1, texto: 1, aviso: 1, avisoSeguro: 1,
-    confirmacion: 1, regla: 1, contacto: 1, relacion: 1
+    title: 1, text: 1, notice: 1, safeNotice: 1,
+    confirmation: 1, rule: 1, contact: 1, relation: 1
   };
 
   /* Built-in shell strings. strings.<locale>.js may override any of them:

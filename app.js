@@ -139,7 +139,7 @@
 
     var balEl = $('#simulationBalanceValue');
     if (balEl) balEl.textContent = App.money.format(balanceCents());
-    renderMetasResumen();
+    renderGoalsSummary();
     renderMovementSummary();
     renderCommitments();
     renderInsights();
@@ -645,7 +645,7 @@
      muestra el mensaje empty + CTA "+ Nueva meta". Cuando hay,
      muestra la primera meta con su percentage y el sufijo "+N más"
      si hay más. */
-  function renderMetasResumen() {
+  function renderGoalsSummary() {
     var detalle = $('#simulationGoalsSummary');
     var cta = $('#simulationGoalsCta');
     if (!detalle || !cta) return;
@@ -711,7 +711,7 @@
   function renderGoals() {
     /* Deprecated en Fase 3: la pantalla Mis metas ya no existe como
        pestaña. La card grande del home (#tarjetaMetas) la pinta
-       renderMetasResumen(). Esta función se conserva vacía por si
+       renderGoalsSummary(). Esta función se conserva vacía por si
        alguien la llama por error desde código viejo; no hace nada. */
     var list = $('#goalList');
     if (!list) return;
