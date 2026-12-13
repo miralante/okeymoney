@@ -594,6 +594,51 @@
       }
       if (node.classList.contains('suite-chrome-flow-away') === shown) node.classList.toggle('suite-chrome-flow-away', !shown);
     }
+    sizeFlowButtons();
+  }
+
+  /* The row's buttons take the width of the screen's body buttons. The first visible button of
+     <main> (an option, a card, a table cell) sets --button-width on the row; the row's buttons
+     read it through the CSS (suite-chrome.css, 100% when it is not set). With no visible body
+     button the property is removed. Only the style changes, which the observer does not watch
+     (it follows class and hidden), so this cannot loop. Called on every change of the page and
+     on every resize. */
+  /* The body's width changes with the layout (a grid, a column). A ResizeObserver reports each
+     new size after the layout, so it watches <main> and the body button the row measures: a
+     card that the grid re-sizes is seen even when <main> itself did not change. A resize event
+     may come too early, so it is not the trigger. */
+  var sizeObserver = null;
+  var watchedMain = null;
+  function watchBodySize() {
+    if (!window.ResizeObserver) return;
+    if (!sizeObserver) sizeObserver = new ResizeObserver(sizeFlowButtons);
+    var main = document.querySelector('main');
+    if (main && main !== watchedMain) {
+      watchedMain = main;
+      sizeObserver.observe(main);
+      /* A body button may animate its width (a transition): the size is read again when it ends. */
+      main.addEventListener('transitionend', sizeFlowButtons);
+    }
+  }
+
+  function sizeFlowButtons() {
+    watchBodySize();
+    var mount = document.querySelector('[data-suite-flow-block]');
+    if (!mount || !mount.classList.contains('suite-chrome-flow')) return;
+    var body = document.querySelector('main');
+    var width = 0;
+    var chosen = null;
+    if (body) {
+      var buttons = body.querySelectorAll('button, .btn');
+      for (var i = 0; i < buttons.length && !width; i++) {
+        if (mount.contains(buttons[i])) continue;
+        width = buttons[i].getBoundingClientRect().width;
+        if (width > 0) chosen = buttons[i];
+      }
+    }
+    if (chosen && sizeObserver) sizeObserver.observe(chosen);
+    if (width > 0) mount.style.setProperty('--button-width', Math.round(width) + 'px');
+    else mount.style.removeProperty('--button-width');
   }
 
   /* The skip link: the first stop of the Tab key, hidden until it has the focus, that jumps
@@ -716,4 +761,6 @@
       syncFlowButtons();
     }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   }
+  /* A resize changes the width of the body's buttons (a grid, a column): the row follows it. */
+  window.addEventListener('resize', sizeFlowButtons);
 })();

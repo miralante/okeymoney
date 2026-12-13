@@ -2324,9 +2324,9 @@
 }
 
 /* The size and the paint of the row's buttons (the menu and the screen's) are the template's .btn
-   in suite-base.css, the same in every app. Their width is the suite's one button width,
-   --button-width (100% by default: the width of the body's option buttons, which fill their
-   column). An app sets --button-width in its tokens to change it for slides, games and the row. */
+   in suite-base.css, the same in every app. Their width is --button-width, which suite-chrome.js
+   sets on the row from the width of the screen's body buttons (the first visible one in <main>).
+   Without one, the width is 100%. */
 .suite-chrome-flow > .btn {
   width: var(--button-width, 100%);
 }
