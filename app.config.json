@@ -1,5 +1,6 @@
 {
   "name": "Okeymoney",
+  "shape": "shared-state",
   "domain": "okeymoney.apptonomia.uk",
   "title": "Okeymoney — Tu dinero en el día a día",
   "description": "Okeymoney es una aplicación web gratuita y sin registro para organizar tu dinero de cada día: saldo, gastos, metas de ahorro y decisiones antes de comprar. Pensada para autonomía diaria. Parte de la suite Apptonomia.",
