@@ -649,7 +649,7 @@
         feedback.textContent = App.i18n.t('completado') + ' +' +
           App.money.formatPractice(opts.rewardCents);
         feedback.className = 'feedback success';
-        App.feedback.celebrate(App.i18n.t('completado'));
+        App.feedback.celebrate(App.i18n.t('feedback.success'));
       } else {
         feedback.textContent = App.i18n.t('yaCompletada');
         feedback.className = 'feedback';
