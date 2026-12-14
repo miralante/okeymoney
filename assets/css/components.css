@@ -1069,6 +1069,9 @@
 }
 
 .card-tile { position: relative; } /* ancla para .card-tile__status */
+/* The simulation cards (Mi dinero, Mis metas) carry the same status badge: without an anchor the
+   badge is placed against the page and lands on the header. */
+.simulation-card { position: relative; }
 
 /* ---- Variantes de tarjeta ---- */
 
