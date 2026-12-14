@@ -54,7 +54,7 @@
     explAmbas: 'La compra cubre una necesidad. La marca o el color elegidos son un deseo.',
     shopTu: 'Tú', shopFamilia: 'Tu familia',
     completado: '¡Muy bien! Ya distingues necesidades de deseos.',
-    reiniciar: '↻ Volver a hacerlo',
+    reiniciar: 'Volver a hacerlo',
     fallo: 'Casi. Vuelve a pensarlo.',
     yaCompletada: 'Ya has hecho esta situación. Puedes volver a hacerla.'
   }, 'es');

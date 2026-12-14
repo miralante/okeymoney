@@ -55,7 +55,7 @@ App.i18n.register({
   "pistaSigue": "Piénsalo con calma.",
   "presupuesto": "Presupuesto:",
   "completado": "¡Muy bien! Has hecho una compra completa.",
-  "reiniciar": "↻ Volver a hacerlo",
+  "reiniciar": "Volver a hacerlo",
   "fallo": "Casi. Vuelve a pensarlo.",
   "yaCompletada": "Ya has hecho esta situación. Puedes volver a hacerla.",
   "reviewScene1": "🥖 2 €   🎮 30 €",

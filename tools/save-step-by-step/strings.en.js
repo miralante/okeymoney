@@ -11,7 +11,7 @@ App.i18n.register({
   "transfer": "When you receive money, check essentials before saving.",
   "actor": "You",
   "completado": "You practised six situations.",
-  "reiniciar": "↻ Practise again",
+  "reiniciar": "Practise again",
   "fallo": "Think about this hint.",
   "yaCompletada": "You can practise again at your own pace.",
   "cases": {

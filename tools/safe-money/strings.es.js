@@ -57,7 +57,7 @@
     /* Generic */
     pistaSigue: 'Vuelve a leer la situación con calma.',
     completado: '¡Muy bien! Ya sabes cuidar tu dinero.',
-    reiniciar: '↻ Volver a hacerlo',
+    reiniciar: 'Volver a hacerlo',
     fallo: 'Casi. Vuelve a leer la situación con calma.',
     yaCompletada: 'Ya has hecho esta situación. Puedes volver a hacerla.'
   }, 'es');

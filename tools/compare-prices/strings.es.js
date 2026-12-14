@@ -11,7 +11,7 @@ App.i18n.register({
   "transfer": "En tu próxima compra, comprueba cantidad, utilidad y precio final.",
   "actor": "Tú",
   "completado": "Has practicado seis situaciones.",
-  "reiniciar": "↻ Volver a practicar",
+  "reiniciar": "Volver a practicar",
   "fallo": "Piénsalo con esta pista.",
   "yaCompletada": "Puedes practicar de nuevo, a tu ritmo.",
   "cases": {

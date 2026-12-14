@@ -14,7 +14,7 @@
     pistaResta: 'Subtract: what you pay minus what the purchase costs.',
     pistaExplica: 'The change is: what you pay − what it costs.',
     completado: 'Well done! You can work out change.',
-    reiniciar: '↻ Try it again',
+    reiniciar: 'Try it again',
     fallo: 'Almost. Recalculate.',
     yaCompletada: 'You have already tried this situation. You can try it again.'
   }, 'en');

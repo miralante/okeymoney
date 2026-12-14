@@ -14,7 +14,7 @@
     pistaResta: 'Resta: lo que pagas menos lo que vale la compra.',
     pistaExplica: 'La vuelta es: lo que pagas − lo que vale.',
     completado: '¡Muy bien! Ya sabes calcular la vuelta.',
-    reiniciar: '↻ Volver a hacerlo',
+    reiniciar: 'Volver a hacerlo',
     fallo: 'Casi. Vuelve a calcular.',
     yaCompletada: 'Ya has hecho esta situación. Puedes volver a hacerla.'
   }, 'es');

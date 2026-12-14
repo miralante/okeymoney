@@ -18,6 +18,6 @@
     q2instr: '¿Qué haces si tuvieras que endeudarte?', q2hint: 'El presupuesto también incluye el dinero que has reservado.', q2expl: 'Esperar evita añadir una deuda o saltarte el dinero reservado.',
     q3instr: '¿Qué pregunta te ayuda a pagar un precio razonable?', q3hint: 'Una compra no tiene por qué ser inmediata.', q3expl: 'Comparar precios y alternativas puede evitar pagar de más.',
     q4instr: '¿Qué te ayuda a valorar la compra con perspectiva?', q4hint: 'Piensa más allá de los primeros minutos.', q4expl: 'Imaginar cómo te servirá después ayuda a decidir con calma.',
-    reiniciar: '↻ Volver a hacerlo', fallo: 'Casi. Piénsalo un momento más.', yaCompletada: 'Ya has hecho esta situación. Puedes volver a hacerla.', completado: '¡Muy bien! Has pensado antes de comprar.'
+    reiniciar: 'Volver a hacerlo', fallo: 'Casi. Piénsalo un momento más.', yaCompletada: 'Ya has hecho esta situación. Puedes volver a hacerla.', completado: '¡Muy bien! Has pensado antes de comprar.'
   }, 'es');
 })();

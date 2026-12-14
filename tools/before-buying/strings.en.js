@@ -18,6 +18,6 @@
     q2instr: 'What do you do if you would need to borrow?', q2hint: 'Your budget also includes money you have set aside.', q2expl: 'Waiting avoids adding debt or using money already reserved.',
     q3instr: 'Which question helps you pay a fair price?', q3hint: 'A purchase does not have to happen immediately.', q3expl: 'Comparing prices and alternatives can stop you paying too much.',
     q4instr: 'What helps you look at the purchase with perspective?', q4hint: 'Think beyond the first few minutes.', q4expl: 'Imagining how it will help later supports a calmer decision.',
-    reiniciar: '↻ Try it again', fallo: 'Almost. Think for a moment longer.', yaCompletada: 'You have already tried this situation. You can try it again.', completado: 'Well done! You paused before buying.'
+    reiniciar: 'Try it again', fallo: 'Almost. Think for a moment longer.', yaCompletada: 'You have already tried this situation. You can try it again.', completado: 'Well done! You paused before buying.'
   }, 'en');
 })();

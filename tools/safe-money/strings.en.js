@@ -52,7 +52,7 @@
 
     pistaSigue: 'Read the situation again, calmly.',
     completado: 'Well done! You know how to look after your money.',
-    reiniciar: '↻ Try it again',
+    reiniciar: 'Try it again',
     fallo: 'Almost. Read the situation again, calmly.',
     yaCompletada: 'You have already tried this situation. You can try it again.'
   }, 'en');

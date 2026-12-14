@@ -2486,3 +2486,13 @@
 .card-menu[data-level="4"] > .card-menu-title,
 .card-menu[data-level="5"] > .card-menu-title { font-size: var(--text-small, 1rem); font-weight: 700; }
 /* suite:screen-menu:end */
+
+/* The circular arrow of the "start again" button (the restart of each activity):
+   sized in the button's own type, like the exit sign of the menu. */
+.btn-restart-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.2em;
+  margin-inline-end: 0.4em;
+}

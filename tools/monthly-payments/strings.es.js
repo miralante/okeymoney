@@ -11,7 +11,7 @@ App.i18n.register({
   "transfer": "Antes de una compra, mira tus pagos pendientes.",
   "actor": "Tú",
   "completado": "Has practicado seis situaciones.",
-  "reiniciar": "↻ Volver a practicar",
+  "reiniciar": "Volver a practicar",
   "fallo": "Piénsalo con esta pista.",
   "yaCompletada": "Puedes practicar de nuevo, a tu ritmo.",
   "cases": {

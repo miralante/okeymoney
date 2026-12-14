@@ -60,7 +60,7 @@ App.i18n.register({
   "b8expl": "El juego puede esperar; primero cubre lo que necesitas.",
   "presupuesto": "Presupuesto:",
   "completado": "¡Muy bien! Sabes priorizar las compras.",
-  "reiniciar": "↻ Volver a hacerlo",
+  "reiniciar": "Volver a hacerlo",
   "fallo": "Casi. Vuelve a pensarlo.",
   "yaCompletada": "Ya has hecho esta situación. Puedes volver a hacerla.",
   "reviewScene1": "No queda pan para comer: 🍞 2 € · 🎮 30 € · 🎁 25 €",

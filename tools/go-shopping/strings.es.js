@@ -65,7 +65,7 @@ App.i18n.register({
   "shopBanco": "El banco",
   "shopTienda": "La tienda de ropa",
   "completado": "¡Muy bien! Ya sabes hacer una compra pequeña.",
-  "reiniciar": "↻ Volver a hacerlo",
+  "reiniciar": "Volver a hacerlo",
   "fallo": "Casi. Vuelve a pensarlo.",
   "yaCompletada": "Ya has hecho esta situación. Puedes volver a hacerla.",
   "reviewScene1": "Presupuesto: 3 €. 🥖 2 €   🍎 1 €   🧃 1,50 €   🎮 20 €",

@@ -60,7 +60,7 @@ App.i18n.register({
   "b8expl": "The game can wait; cover what you need first.",
   "presupuesto": "Budget:",
   "completado": "Well done! You know how to prioritise purchases.",
-  "reiniciar": "↻ Try it again",
+  "reiniciar": "Try it again",
   "fallo": "Almost. Think again.",
   "yaCompletada": "You have already tried this situation. You can try it again.",
   "reviewScene1": "There is no bread for your meal: 🍞 €2 · 🎮 €30 · 🎁 €25",

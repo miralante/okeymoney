@@ -54,7 +54,7 @@
     explAmbas: 'The purchase covers a need. The brand or colour you chose is a want.',
     shopTu: 'You', shopFamilia: 'Your family',
     completado: 'Well done! You can tell needs and wants apart.',
-    reiniciar: '↻ Try it again',
+    reiniciar: 'Try it again',
     fallo: 'Almost. Think again.',
     yaCompletada: 'You have already tried this situation. You can try it again.'
   }, 'en');

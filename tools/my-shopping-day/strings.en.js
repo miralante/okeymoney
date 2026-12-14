@@ -55,7 +55,7 @@ App.i18n.register({
   "pistaSigue": "Think calmly.",
   "presupuesto": "Budget:",
   "completado": "Well done! You did a full shop.",
-  "reiniciar": "↻ Try it again",
+  "reiniciar": "Try it again",
   "fallo": "Almost. Think again.",
   "yaCompletada": "You have already tried this situation. You can try it again.",
   "reviewScene1": "🥖 2 €   🎮 30 €",
