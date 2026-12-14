@@ -87,8 +87,8 @@ const EXTRA_HASH_ROUTES = {
   ],
   okeymoney: ['#block-didactico', '#block-practica', '#block-simulacion',
     '#block-planificacion', '#block-metas', '#settings'],
-  sinonimia: ['#/es/', '#/es/juego', '#/es/juego/palabra',
-    '#/es/juego/frase', '#/en/', '#/en/juego'],
+  sinonimia: ['#/es/', '#/es/game', '#/es/game/word',
+    '#/es/game/frase', '#/en/', '#/en/game'],
 };
 
 function walk(dir, relative) {
@@ -779,20 +779,28 @@ async function exerciseNativeSettings(browser, baseUrl) {
         await page.evaluate(() => JSON.parse(localStorage.getItem('sinonimia-idioma:accessibility'))),
         { textSize: 'large', textSizeSet: true, theme: 'light', contrast: true },
         'The reading settings must be saved under the shared drawer key');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      // The erase of the saved data lives in the gear drawer (the shared
+      // component's reset row), not in a page of its own: it asks twice and
+      // then clears the app's own keys, leaving the other apps' alone.
       await page.evaluate(() => {
-        localStorage.setItem('sinonimia-progreso', 'guardado');
+        localStorage.setItem('sinonimia-aprendidas-prueba', 'guardado');
         localStorage.setItem('calculia:progreso-prueba', 'conservar');
       });
-      await page.locator('#erase-iniciar:visible').first().click();
-      await page.locator('#erase-confirm').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      await page.locator('#erase-cancel:visible').first().click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), 'guardado',
+      const eraseDrawer = page.locator('#accessibility-settings');
+      if (!await eraseDrawer.isVisible().catch(() => false)) {
+        await page.locator('.locale-settings-trigger').first().click();
+        await eraseDrawer.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      }
+      await page.locator('[data-settings-reset]').click();
+      await page.locator('[data-settings-reset-no]').click();
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-aprendidas-prueba')), 'guardado',
         'Cancelling the erase must keep the data');
-      await page.locator('#erase-iniciar:visible').first().click();
-      await page.locator('#erase-confirm-btn:visible').first().click();
-      await page.locator('#erase-resultado').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), null,
+      await page.locator('[data-settings-reset]').click();
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
+        page.locator('[data-settings-reset-yes]').click(),
+      ]);
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-aprendidas-prueba')), null,
         'Confirming must erase the Sinonimia data');
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:progreso-prueba')), 'conservar',
         'Erasing the Sinonimia data must leave the other projects alone');
@@ -1013,7 +1021,7 @@ async function exerciseSinonimia(page, route) {
   await tapSetting('[data-settings-contrast]');
   await tapSetting('[data-settings-contrast]');
   await tapSetting('[data-settings-close]');
-  if (route.includes('/juego/')) {
+  if (route.includes('/game/')) {
     // The dictionary loads lazily, so the game renders after DOMContentLoaded.
     await page.waitForSelector(ANSWER_SELECTOR, { state: 'visible', timeout: NAV_TIMEOUT }).catch(() => {});
     actions += await answerVisibleQuestions(page, 10);
@@ -2532,7 +2540,7 @@ async function runRoute(browser, baseUrl, route) {
     /* The global search field stays in the header while a game is opened
        by hash route: filling it would leave the game before its own
        walk-through, so the forms are only exercised outside it. */
-    if (!(APP === 'sinonimia' && route.includes('/juego/'))) await exerciseForms(page);
+    if (!(APP === 'sinonimia' && route.includes('/game/'))) await exerciseForms(page);
     if (route.includes('#')) {
       await page.goto(baseUrl + route, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       await waitForApp(page);
