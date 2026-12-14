@@ -23,7 +23,7 @@
       "file": "assets/css/components.css",
       "block": "suite-chrome",
       "canonical": "suite-chrome.css",
-      "sha256": "ee819f522789dd9bbcd76ebc4746cc554cd2cdeadef88d8fc1d710492e3a75d4"
+      "sha256": "b40cf7c3437aafbe65ad858a392b1708cf24ebc2f424c928dba14e13f488973f"
     },
     {
       "file": "assets/css/suite-base.css",
@@ -77,7 +77,7 @@
       "file": "assets/js/suite-chrome.js",
       "block": null,
       "canonical": "suite-chrome.js",
-      "sha256": "c4c829292ee3aaef876a77ae5d93eddc84a4227e603aae18dd7c1f50055eea75"
+      "sha256": "0f564de5ef37860b956a559e9487c06711b66bde7f11026d0a1b0466dac9cf34"
     },
     {
       "file": "scripts/checks/check-suite-css.js",
