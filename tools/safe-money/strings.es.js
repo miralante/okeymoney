@@ -40,19 +40,19 @@
 
     /* Hints — first mistake */
     s1pista: 'Un dinero que no esperabas puede ser un error de otra persona. Lo primero es hablar con tu banco, no gastarlo.',
-    s2pista: 'Si has enviado dinero por error, el tiempo cuenta: avisa al banco cuanto antes.',
+    s2pista: 'Si has enviado dinero por error, actúa rápido. Avisa al banco cuanto antes.',
     s3pista: 'Los bancos nunca piden verificar nada por SMS con un enlace. Desconfía y comprueba por tu cuenta.',
     s4pista: 'Tu banco de verdad ya tiene tus datos. Nunca te pedirá las claves por teléfono.',
-    s5pista: 'Aunque parezca urgente, lo primero es comprobar que es quien dice ser, por otro camino.',
+    s5pista: 'Aunque parezca urgente, comprueba antes quién es. Hazlo por otro camino.',
     s6pista: 'Las gangas demasiado buenas suelen ser una trampa. Mejor quedar en persona y pagar seguro.',
 
     /* Explanations — second mistake */
-    s1expl: 'No gastes ese dinero. No lo devuelvas al número que te ha escrito. Avisa a tu banco. Si lo gastas, quizá tengas que devolverlo tú.',
+    s1expl: 'No gastes ese dinero ni lo devuelvas al número que te escribió. Avisa a tu banco. Si lo gastas, quizá tengas que devolverlo tú.',
     s2expl: 'Avisa a tu banco cuanto antes. Así será más fácil recuperar el dinero o parar el pago.',
     s3expl: 'Los bancos no envían enlaces por SMS para comprobar tus datos. Borra el mensaje. Si dudas, llama tú al banco con el número de tu tarjeta.',
     s4expl: 'Tu banco ya tiene tus datos. No necesita tus claves. Cuelga y llama tú al banco con su número oficial.',
-    s5expl: 'Puede que no sea tu familiar. Cuelga y llama tú a esa persona con el número que ya tenías.',
-    s6expl: 'En una compra a otra persona, queda en un lugar seguro y no envíes dinero por adelantado. Una oferta demasiado buena puede ser una estafa.',
+    s5expl: 'Puede que no sea tu familiar. Cuelga y llama tú con el número que ya tenías.',
+    s6expl: 'En una compra entre particulares, queda en un lugar seguro. No envíes dinero por adelantado. Una oferta demasiado buena puede ser una estafa.',
 
     /* Generic */
     pistaSigue: 'Vuelve a leer la situación con calma.',

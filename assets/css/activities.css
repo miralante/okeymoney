@@ -282,6 +282,10 @@
   }
 }
 
+/* The concrete instruction of the current case, inside the activity (above the scene). */
+.case-instruction { margin: 0 0 var(--espacio-3); font-size: var(--texto-400); text-align: left; }
+.case-instruction[hidden] { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .option-btn:active { transform: none; }
 }

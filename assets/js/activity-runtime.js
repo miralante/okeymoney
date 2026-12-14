@@ -99,6 +99,22 @@
       instruction.hidden = false;
     }
 
+    /* The concrete instruction of the current case, inside the activity: one line
+       above the scene. Created on first use; hidden when the case has none. */
+    function showCaseInstruction(key) {
+      var line = $('#caseInstruction');
+      if (!line) {
+        var scene = $('#scene');
+        if (!scene || !scene.parentNode) return;
+        line = document.createElement('p');
+        line.id = 'caseInstruction';
+        line.className = 'case-instruction';
+        scene.parentNode.insertBefore(line, scene);
+      }
+      line.textContent = key ? App.i18n.t(key) : '';
+      line.hidden = !key;
+    }
+
     function renderDidactic() {
       var escena = $('#scene');
       var options = $('#options');
@@ -322,7 +338,10 @@
       var sceneMode = current.sceneMode || opts.sceneMode || 'html';
       var sceneMarkup = current.sceneHtml || current.escenaHtml; /* backwards compat with pre-migration tools */
 
-      setInstruction(sceneMode !== 'keypad' && current.instructionKey ? current.instructionKey : 'instruccion');
+      /* The line under the header keeps the activity's general goal (objetivo); the
+         concrete instruction of this case goes inside the activity, above the scene. */
+      setInstruction('objetivo');
+      showCaseInstruction(current.instructionKey || null);
 
       if (sceneMode === 'money-token' && typeof current.cents === 'number') {
         var token = App.money.createToken(current.cents);

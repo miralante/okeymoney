@@ -37,18 +37,18 @@
     opComprarYa: '✅ I buy it now before someone else gets it',
 
     s1pista: 'Money you were not expecting may be someone else\'s mistake. The first step is to call your bank, not to spend it.',
-    s2pista: 'If you sent money by mistake, time matters: tell your bank as soon as you can.',
+    s2pista: 'If you sent money by mistake, act fast. Tell your bank as soon as you can.',
     s3pista: 'Banks never ask you to verify anything via SMS links. Be careful and check on your own.',
     s4pista: 'Your real bank already has your details. They will never ask for your passwords on the phone.',
-    s5pista: 'Even if it sounds urgent, first check it really is who they say, another way.',
+    s5pista: 'Even if it seems urgent, first check who it is. Do it through another channel.',
     s6pista: 'Deals that look too good are usually a trap. Better to meet in person and pay safely.',
 
-    s1expl: 'Do not spend the money. Do not send it back to the number that wrote to you. Tell your bank. If you spend it, you may have to pay it back yourself.',
+    s1expl: 'Do not spend that money or send it to that number. Tell your bank. If you spend it, you may have to pay it back yourself.',
     s2expl: 'Tell your bank as soon as you can. This makes it easier to get the money back or stop the payment.',
     s3expl: 'Banks do not send SMS links to check your details. Delete the message. If you are unsure, call your bank using the number on your card.',
     s4expl: 'Your bank already has your details. It does not need your passwords. Hang up and call the bank using its official number.',
-    s5expl: 'It may not be your family member. Hang up and call that person using the number you already had.',
-    s6expl: 'When buying from another person, meet in a safe place and do not pay in advance. An offer that is too good may be a scam.',
+    s5expl: 'It may not be your relative. Hang up and call them yourself on the number you already have.',
+    s6expl: 'When buying from a person, meet in a safe place. Do not send money in advance. A deal that is too good may be a scam.',
 
     pistaSigue: 'Read the situation again, calmly.',
     completado: 'Well done! You know how to look after your money.',

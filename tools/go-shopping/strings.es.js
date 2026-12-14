@@ -55,7 +55,7 @@ App.i18n.register({
   "s7expl": "Pan + agua: lo mínimo.",
   "s8instr": "Vas a comprar con 25 €. ¿Qué metes en el carro?",
   "s8pista": "Suma cada pareja y comprueba cuál cabe.",
-  "s8expl": "Tiritas + pan suma 4 € y es la única pareja que cabe.",
+  "s8expl": "Tiritas y pan suman 4 €. Es la única pareja que cabe.",
   "pistaSigue": "Piénsalo: ¿qué necesitas de verdad con ese dinero?",
   "presupuesto": "Presupuesto:",
   "shopFamilia": "Tu familia",

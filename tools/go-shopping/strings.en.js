@@ -55,7 +55,7 @@ App.i18n.register({
   "s7expl": "Bread + water: the minimum.",
   "s8instr": "You have 25 € to spend. What do you put in the basket?",
   "s8pista": "Add each pair and check which one fits.",
-  "s8expl": "Plasters + bread adds up to 4 € and is the only pair that fits.",
+  "s8expl": "Plasters and bread come to €4. It is the only pair that fits.",
   "pistaSigue": "Think: what do you really need with that money?",
   "presupuesto": "Budget:",
   "shopFamilia": "Your family",

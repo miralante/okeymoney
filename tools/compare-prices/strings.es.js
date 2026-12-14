@@ -6,7 +6,7 @@ App.i18n.register({
   "didacticTitle": "Compara antes de pagar",
   "didacticBody": "Compara productos que te sirvan igual. Mira el precio completo.",
   "didacticExampleLabel": "Ejemplo",
-  "didacticExample": "Una compra de 8 € con envío de 3 € cuesta 11 €.",
+  "didacticExample": "Compras algo de 8 € con 3 € de envío. Pagas 11 €.",
   "didacticContinue": "Probar situaciones",
   "transfer": "En tu próxima compra, comprueba cantidad, utilidad y precio final.",
   "actor": "Tú",
@@ -24,7 +24,7 @@ App.i18n.register({
       "explanation": "El pan de 2 € cuesta 1 € menos."
     },
     "c1": {
-      "scene": "Una botella cuesta 2 €. Dos iguales cuestan 3 €. Necesitas dos. ¿Qué cuesta menos?",
+      "scene": "Una botella cuesta 2 €. Dos iguales cuestan 3 €. ¿Qué cuesta menos si necesitas dos?",
       "o0": "Dos botellas por 3 €",
       "o1": "Dos sueltas por 4 €",
       "o2": "Cuestan igual",
@@ -40,7 +40,7 @@ App.i18n.register({
       "explanation": "Internet cuesta 11 €. En la tienda cuesta 10 €."
     },
     "c3": {
-      "scene": "Solo necesitas un yogur. Tres cuestan menos por unidad. Los otros caducarían. ¿Qué eliges?",
+      "scene": "Solo necesitas un yogur. Tres cuestan menos por unidad, pero caducarían. ¿Qué eliges?",
       "o0": "Uno que vas a consumir",
       "o1": "Tres aunque tires dos",
       "o2": "Seis para aprovechar más",

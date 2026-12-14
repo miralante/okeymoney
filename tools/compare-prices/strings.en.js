@@ -6,7 +6,7 @@ App.i18n.register({
   "didacticTitle": "Compare before paying",
   "didacticBody": "Compare products that meet the same need. Check the full price.",
   "didacticExampleLabel": "Example",
-  "didacticExample": "An €8 purchase with €3 delivery costs €11.",
+  "didacticExample": "You buy something for €8 with €3 shipping. You pay €11.",
   "didacticContinue": "Try situations",
   "transfer": "On your next shop, check quantity, usefulness and final price.",
   "actor": "You",
@@ -24,7 +24,7 @@ App.i18n.register({
       "explanation": "The €2 bread costs €1 less."
     },
     "c1": {
-      "scene": "One bottle costs €2. Two identical bottles cost €3. You need two. Which costs less?",
+      "scene": "One bottle costs €2. Two of the same cost €3. Which costs less if you need two?",
       "o0": "Two bottles for €3",
       "o1": "Two separate bottles for €4",
       "o2": "They cost the same",
@@ -40,7 +40,7 @@ App.i18n.register({
       "explanation": "Online costs €11. In the shop it costs €10."
     },
     "c3": {
-      "scene": "You need one yoghurt. Three cost less each. The others would expire. What do you choose?",
+      "scene": "You only need one yogurt. Three cost less per unit, but they would expire. What do you choose?",
       "o0": "One you will eat",
       "o1": "Three, even if two go to waste",
       "o2": "Six to save even more",
