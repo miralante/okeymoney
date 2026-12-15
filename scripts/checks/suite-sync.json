@@ -69,6 +69,12 @@
     },
     {
       "file": "assets/js/feedback.js",
+      "block": "feedback-messages",
+      "canonical": "feedback-messages.js",
+      "sha256": "713b0e55097dfe11e741a47af7b718be17f6c79ddfffe3ea05f1d624f5b6c4f4"
+    },
+    {
+      "file": "assets/js/feedback.js",
       "block": "reward-screen",
       "canonical": "reward-screen.js",
       "sha256": "ab00d7672bdc8bce125cfdfc857e8dfcdbac0c4fbfabc3027f27312f1cf360ca"
