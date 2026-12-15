@@ -6,7 +6,7 @@
 
 ## 1. Qué es Okeymoney
 
-Una aplicación web gratuita, estática y de propósito único que enseña
+Una aplicación web gratuita y estática que enseña
 **finanzas personales y autonomía cotidiana con el dinero** a personas
 con discapacidad intelectual o del desarrollo: saber cuánto dinero se
 tiene, gastarlo de forma consciente, ahorrar para algo que se quiere

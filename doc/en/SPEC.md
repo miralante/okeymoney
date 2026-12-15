@@ -5,7 +5,7 @@
 
 ## 1. What Okeymoney is
 
-A free, static, single-purpose web app that teaches **personal finance and
+A free, static web app that teaches **personal finance and
 everyday financial autonomy** to people with intellectual or developmental
 disabilities: knowing how much money you have, spending it consciously,
 saving towards something you want, and (in a future version) practising
