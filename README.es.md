@@ -52,9 +52,7 @@ Cada objetivo está respaldado por una sección de [`doc/es/SPEC.md`](doc/es/SPE
 
 ## 👥 Audiencia y roles
 
-Okeymoney está pensada para el usuario/persona tipo: quien quiera ensayar finanzas personales
-en su propio dispositivo, sin cuenta y sin riesgo con dinero real. Los tres roles están definidos
-una sola vez, en [`doc/es/roles.md`](doc/es/roles.md). Para este repositorio:
+Okeymoney está pensada para el usuario/persona tipo: quien quiera ensayar finanzas personales en su propio dispositivo, sin cuenta y sin riesgo con dinero real. Los tres roles están definidos una sola vez, en [`doc/es/roles.md`](doc/es/roles.md). Para este repositorio:
 
 | Rol | Qué hace aquí |
 |---|---|
