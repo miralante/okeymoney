@@ -119,8 +119,8 @@ una máquina de estados interna, y no existe la separación `site/` +
 
 ```
 okeymoney/
-├── index.html          # La app en sí: 3 pantallas de pestaña + 1 de asistente
-├── app.js              # Toda la lógica: estado, pestañas y cada flujo
+├── index.html          # La app en sí: una home (tres bloques) + 1 de asistente
+├── app.js              # Toda la lógica: estado, bloques de la home y cada flujo
 ├── data.js             # Datos neutros de idioma: categorías, iconos de metas
 ├── strings.es.js        # Textos en español (idioma por defecto, fuente de verdad)
 ├── strings.en.js        # Textos en inglés (mismas claves, comprobado por CI)
@@ -143,19 +143,19 @@ okeymoney/
 └── _headers             # Cabeceras de caché y seguridad de Cloudflare Pages
 ```
 
-### 2.1 Pantallas (nivel 0 — pestañas)
+### 2.1 Pantallas (nivel 0 — una home, tres bloques)
 
-`app.js` mantiene un `currentTab` en `{'home', 'goals', 'learn'}`, que
-activa o desactiva la clase `.hidden` en la `<section id="screen-*">`
-correspondiente. La barra de pestañas (`.tabbar`, fija abajo) es la única
-navegación: tres `.tab-button` más un `.fab-button` central que siempre
-abre "Registrar un gasto", sin importar qué pestaña esté activa.
+La home es una sola pantalla con scroll en `index.html` (`<body data-suite-kind="home">`)
+con tres bloques anclados, en este orden: `#block-didactico`, `#block-simulacion`
+y `#block-cuidado`. Cada bloque fija su propio `--accent` y `--accent-soft` en
+línea, así que el color pertenece al bloque, no al `<body>`. No hay barra de
+pestañas ni `currentTab`. La única otra pantalla es `#screen-wizard`:
+`openWizard()` la muestra sobre la home y añade `wizard-open` al `<body>`.
 
 ### 2.2 Asistentes (nivel 1 — flujos paso a paso)
 
 Una única variable `wizard` (`null` cuando no hay ningún asistente
-abierto) guarda `{ type, step, ...campos-en-curso }`. `openWizard()`
-oculta todas las pantallas de pestaña y muestra `#screen-wizard`;
+abierto) guarda `{ type, step, ...campos-en-curso }`. `openWizard()` muestra `#screen-wizard` sobre la página de inicio;
 `renderWizard()` despacha según `wizard.type` a la función que dibuja el
 paso actual. Cada función de paso vuelve a generar el `innerHTML` de
 `#screen-wizard` desde cero — más simple de razonar que un parcheado
@@ -166,15 +166,28 @@ Hoy existen varios tipos de asistente, todos construidos sobre el mismo
 componente reutilizable de entrada de importe (`renderAmountStep`,
 SPEC.md §6):
 
-| `wizard.type` | Pasos | Desde dónde se abre |
-|---|---|---|
-| `expense` | categoría → importe → confirmar | El botón "+", desde cualquier pestaña |
-| `setBalance` | solo importe | Tocar el saldo en Mi dinero |
-| `goalNew` | icono+nombre → importe objetivo | "+ Nueva meta" en Mis metas |
-| `goalAdd` | solo importe | "+ Añadir dinero" en una tarjeta de meta |
-| `income` | origen → importe | Tarjeta "Recibir dinero" |
-| `commitment` | nombre → importe | Tarjeta "Pagos previstos" |
-| `settings` | preferencias y datos | Enlace "Ajustes y datos" |
+| `wizard.type` | Qué hace |
+|---|---|
+| `expense` | Registrar un gasto: categoría → importe → confirmar |
+| `setBalance` | Recontar el dinero que la persona tiene ahora |
+| `goalNew` | Crear una meta: icono y nombre → importe objetivo |
+| `goalAdd` | Añadir dinero a una meta |
+| `planBudget` | Planificar el presupuesto |
+| `income` | Registrar dinero recibido: origen → importe |
+| `commitment` | Pago previsto: nombre → importe |
+| `purchaseLifecycle` | Ensayo de compra, o registrar un gasto |
+| `settings` | Preferencias y datos |
+| `changeSimulation`, `<acción>Simulation` | Uno por cada entrada de `DATA.simulations`, abierto desde su tarjeta |
+
+### 2.3 Bloques de la home y temas de actividad
+
+`DATA.learnThemes` en `data.js` enumera los tres temas de actividad en orden
+pedagógico: `concepts` (acento `acento`), `daily` (`acento-2`) y `safety`
+(`acento-3`, al final a propósito: es la habilidad práctica de mayor riesgo).
+Cada entrada de `DATA.activities` apunta a uno de ellos mediante su clave
+`theme`. El comentario encima de `DATA.activities` en `data.js` recoge el
+razonamiento. Añade un tema solo si ningún acento existente encaja, y toma su
+color de `assets/css/tokens.css`.
 
 ---
 
@@ -515,7 +528,7 @@ reutilizan el bucle socrático compartido de
 `change-back` es la única que usa una mecánica propia con teclado
 numérico.
 
-Según [`PRODUCT-DESIGN.md`](PRODUCT-DESIGN.md), cada unidad de la
+Cada unidad de la
 **página de inicio** combina la explicación con una invitación integrada al
 test correspondiente. `renderDidacticLessons()` construye esas unidades desde
 `DATA.didacticLessons` + `DATA.learningIndex`, y

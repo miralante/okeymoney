@@ -3,9 +3,7 @@
 > 🌐 **Other language:** [Español](../es/CONTENIDOS.md)
 
 This document is a **detailed didactic index** of Okeymoney. It
-expands on [`activities.md`](activities.md),
-[`LEARNING-INDEX.md`](LEARNING-INDEX.md),
-[`PRODUCT-DESIGN.md`](PRODUCT-DESIGN.md) and
+expands on [`activities.md`](activities.md) and
 [`creating-elements-guide.md`](creating-elements-guide.md) by
 giving, for every activity, theme and pedagogical concept shipped
 with the app:
@@ -133,7 +131,7 @@ The integrated `my-shopping-day` activity comes after the partial
 skills and adds saving as its fifth round. `safe-money` stays last
 because it is the protection skill.
 
-The full reference is in [`LEARNING-INDEX.md`](LEARNING-INDEX.md).
+The full reference is in [`activities.md`](activities.md).
 
 ---
 
@@ -201,8 +199,8 @@ These rules apply to **every** activity and are **never** broken
 ## 7. See also
 
 - Product: [`SPEC.md`](SPEC.md).
-- Learning journey: [`LEARNING-INDEX.md`](LEARNING-INDEX.md).
-- Product design rationale: [`PRODUCT-DESIGN.md`](PRODUCT-DESIGN.md).
+- Learning journey: [`activities.md`](activities.md).
+- Navigation and home blocks: [`SPEC.md`](SPEC.md) §6 and [`technical.md`](technical.md) §2.1–2.3.
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue (short): [`activities.md`](activities.md).
 - Pedagogical guide (long):

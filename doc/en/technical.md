@@ -105,8 +105,8 @@ split.
 
 ```
 okeymoney/
-├── index.html          # The app itself: 3 tab screens + 1 wizard screen
-├── app.js              # All logic: state, tabs, and every wizard flow
+├── index.html          # The app itself: one home (three blocks) + 1 wizard screen
+├── app.js              # All logic: state, home blocks and every wizard flow
 ├── data.js             # Locale-neutral data: categories, goal icons
 ├── strings.es.js        # Spanish UI text (default, source of truth)
 ├── strings.en.js        # English UI text (same keys, checked by CI)
@@ -129,19 +129,19 @@ okeymoney/
 └── _headers             # Cloudflare Pages cache and security headers
 ```
 
-### 2.1 Screens (level 0 — tabs)
+### 2.1 Screens (level 0 — one home, three blocks)
 
-`app.js` keeps a `currentTab` in `{'home', 'goals', 'learn'}`, toggling
-the `.hidden` class on the matching `<section id="screen-*">`. The tab
-bar (`.tabbar`, fixed to the bottom) is the only navigation: three
-`.tab-button`s plus a center `.fab-button` that always opens "Register
-an expense", regardless of which tab is active.
+The home is one scrolling screen in `index.html` (`<body data-suite-kind="home">`)
+with three anchored blocks, in this order: `#block-didactico`, `#block-simulacion`
+and `#block-cuidado`. Each block sets its own `--accent` and `--accent-soft`
+inline, so the colour belongs to the block, not to the body. There is no tab bar
+and no `currentTab`. The only other screen is `#screen-wizard`: `openWizard()`
+shows it over the home and adds `wizard-open` to `<body>`.
 
 ### 2.2 Wizards (level 1 — step-by-step flows)
 
 A single `wizard` variable (`null` when no wizard is open) holds
-`{ type, step, ...fields-being-entered }`. `openWizard()` hides every tab
-screen and shows `#screen-wizard`; `renderWizard()` dispatches on
+`{ type, step, ...fields-being-entered }`. `openWizard()` shows `#screen-wizard` over the home; `renderWizard()` dispatches on
 `wizard.type` to the function that draws the current step. Every step
 function re-renders `#screen-wizard`'s `innerHTML` from scratch — simpler
 to reason about than incremental DOM patching, and cheap enough at this
@@ -150,15 +150,28 @@ scale (a handful of buttons and one input per step).
 Several wizard types exist today, all built from the same reusable
 amount-entry component (`renderAmountStep`, SPEC.md §6):
 
-| `wizard.type` | Steps | Where it's opened from |
-|---|---|---|
-| `expense` | category → amount → confirm | The "+" button, any tab |
-| `setBalance` | amount only | Tapping the balance on Mi dinero |
-| `goalNew` | icon+name → target amount | "+ Nueva meta" on Mis metas |
-| `goalAdd` | amount only | "+ Añadir dinero" on a goal card |
-| `income` | source → amount | "Receive money" card |
-| `commitment` | name → amount | "Planned payments" card |
-| `settings` | preferences and data | "Settings and data" link |
+| `wizard.type` | What it does |
+|---|---|
+| `expense` | Register an expense: category → amount → confirm |
+| `setBalance` | Recount the money the person has now |
+| `goalNew` | Create a goal: icon and name → target amount |
+| `goalAdd` | Add money to a goal |
+| `planBudget` | Plan the budget |
+| `income` | Record money received: source → amount |
+| `commitment` | Planned payment: name → amount |
+| `purchaseLifecycle` | Purchase rehearsal, or recording an expense |
+| `settings` | Preferences and data |
+| `changeSimulation`, `<action>Simulation` | One per entry in `DATA.simulations`, opened from its card |
+
+### 2.3 Home blocks and activity themes
+
+`DATA.learnThemes` in `data.js` lists the three activity themes in pedagogical
+order: `concepts` (accent `acento`), `daily` (`acento-2`) and `safety`
+(`acento-3`, kept last on purpose: the most practical skill and the highest
+stakes). Each entry in `DATA.activities` points to one of them through its
+`theme` key. The comment above `DATA.activities` in `data.js` records the
+reasoning. Add a theme only when no existing accent fits, and take its colour
+from `assets/css/tokens.css`.
 
 ---
 
@@ -480,7 +493,7 @@ shared Socratic loop in `assets/js/activity-runtime.js`
 (`App.activity.run(opts)`); `change-back` is the only one that uses a
 custom keypad mechanic instead.
 
-Per [`PRODUCT-DESIGN.md`](PRODUCT-DESIGN.md), each **home** unit combines
+Each **home** unit combines
 the didactic explanation with an integrated invitation to its corresponding
 test. `renderDidacticLessons()` builds these units from
 `DATA.didacticLessons` + `DATA.learningIndex`, and links each available

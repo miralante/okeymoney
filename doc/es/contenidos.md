@@ -3,9 +3,7 @@
 > 🌐 **Otro idioma:** [English](../en/CONTENTS.md)
 
 Este documento es un **índice didáctico detallado** de Okeymoney.
-Amplía [`actividades.md`](actividades.md),
-[`INDICE-APRENDIZAJE.md`](INDICE-APRENDIZAJE.md),
-[`PRODUCT-DESIGN.md`](PRODUCT-DESIGN.md) y
+Amplía [`actividades.md`](actividades.md) y
 [`guia-crear-elementos.md`](guia-crear-elementos.md) dando,
 para cada actividad, tema y concepto pedagógico que se distribuye
 con la app:
@@ -136,7 +134,7 @@ habilidades parciales y añade el ahorro como su quinta ronda.
 `safe-money` queda al final porque es la habilidad de protección.
 
 La referencia completa está en
-[`INDICE-APRENDIZAJE.md`](INDICE-APRENDIZAJE.md).
+[`actividades.md`](actividades.md).
 
 ---
 
@@ -203,9 +201,9 @@ Estas reglas se aplican a **toda** actividad y **nunca** se rompen
 ## 7. Ver también
 
 - Producto: [`SPEC.md`](SPEC.md).
-- Recorrido de aprendizaje: [`INDICE-APRENDIZAJE.md`](INDICE-APRENDIZAJE.md).
-- Razonamiento de diseño de producto:
-  [`PRODUCT-DESIGN.md`](PRODUCT-DESIGN.md).
+- Recorrido de aprendizaje: [`actividades.md`](actividades.md).
+- Navegación y bloques de la home:
+  [`SPEC.md`](SPEC.md) §6 y [`tecnico.md`](tecnico.md) §2.1–2.3.
 - Arquitectura: [`tecnico.md`](tecnico.md).
 - Catálogo de actividades (resumen): [`actividades.md`](actividades.md).
 - Guía pedagógica (larga):
