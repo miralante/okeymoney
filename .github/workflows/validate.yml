@@ -121,3 +121,6 @@ jobs:
 
       - name: Compare all shared suite components with the template
         run: node .suite-template/scripts/suite/check-drift.js --app . --project okeymoney
+
+      - name: Check the shared README sections against the template
+        run: node .suite-template/scripts/suite/readme-sections.js --check --app . --app-id okeymoney
