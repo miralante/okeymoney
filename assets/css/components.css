@@ -791,7 +791,7 @@
 .footer-app .legal-link + .legal-link { margin-left: var(--espacio-3); }
 
 /* ==========================================================================
-   Achievements (about-app/). Locked badges keep full text contrast:
+   Achievements grid (no page renders it yet). Locked badges keep full text contrast:
    the state is told by the lock icon, the dashed border and the
    status text, never by color or transparency alone.
    ========================================================================== */

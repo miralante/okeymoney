@@ -141,7 +141,7 @@ function startServer() {
 
     let filePath = path.resolve(ROOT, pathname.replace(/^\/+/, '') || 'index.html');
     if (pathname === '/') filePath = path.join(ROOT, 'index.html');
-    // Cloudflare Pages also serves .html pages without the extension. That route
+    // Cloudflare also serves .html pages without the extension. That route
     // is replicated here so the internal-link check validates the same URLs as production.
     if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) {
       filePath += '.html';

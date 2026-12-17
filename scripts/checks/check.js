@@ -295,7 +295,7 @@ common.checkCspQuoting(report, ROOT);
   });
 })();
 
-/* 9 and 10. Cloudflare Pages limits for _redirects and _headers */
+/* 9 and 10. Cloudflare limits for _redirects and _headers */
 common.checkRedirects(report, ROOT);
 common.checkHeaders(report, ROOT);
 
