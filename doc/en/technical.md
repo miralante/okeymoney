@@ -6,7 +6,7 @@
 > | Document | What it contains | When to read it |
 > |---|---|---|
 > | `CLAUDE.md` | Operational workflow for AI agents | Only when an AI agent performs the change |
-> | `doc/<en\|es>/technical.md` (this) | Architecture, data schema, core APIs, recipes | When developing or modifying the app || `doc/<en\|es>/I18N.md` | Multilingual architecture + recipe to add a language | When adding a new locale or touching the i18n system |> | `doc/<en\|es>/spec.md` | Product, audience, non-negotiable principles | Before any product or UI change |
+> | `doc/<en\|es>/technical.md` (this) | Architecture, data schema, core APIs, recipes | When developing or modifying the app || `doc/<en\|es>/i18n.md` | Multilingual architecture + recipe to add a language | When adding a new locale or touching the i18n system |> | `doc/<en\|es>/spec.md` | Product, audience, non-negotiable principles | Before any product or UI change |
 > | Project history | Lives in Git (`git log`); no external roadmap is kept | To understand why something is the way it is |
 > | `README.md` | Brief intro, how to run and deploy | First contact with the repo |
 
@@ -29,8 +29,8 @@ three sibling apps (Apptonomia, Calculia, Teclatlon):
   leave the device (see §3 below — the whole ledger is a few kilobytes of
   JSON, per person, on their own phone).
 - **Zero cost, zero maintenance hosting.** A static site on Cloudflare
-  Pages has no server to patch, scale or pay for, and no dependency
-  supply chain to keep updated (no `npm install` at all — see §1.1).
+  has no server to patch, scale or pay for, and no runtime dependency
+  supply chain to keep updated (see §1.1).
   A Flutter/RN app would need store accounts, review cycles, and a CI
   pipeline per platform for a product with no backend logic to justify it.
 - **Consistency with the family of apps this person (or their family)
@@ -69,13 +69,15 @@ separately-scoped addition — not a reason to change the baseline today.
   UI copy itself (`strings.es.js`, `strings.en.js`, `data.js` labels)
   stays in the language it represents.
 
-### 1.2 Hosting and deployment — Cloudflare Pages
+### 1.2 Hosting and deployment — Cloudflare Workers (static assets)
 
-Same setup as the sibling apps: **Cloudflare Pages** via the Git
-connector, no build step (the repo root is the build output), cache
-policy in `_headers` (every asset is served `no-cache, must-revalidate`). `manifest.json` and `sw.js`
-use relative paths so the app works on any host unmodified. A one-off
-preview deploy without pushing: `npx wrangler pages deploy . --project-name okeymoney`.
+Same setup as the sibling apps: a **Cloudflare Worker with static assets**.
+A push to `main` is the deploy, published automatically by Workers Builds
+through the Git connector. No build step (the repo root is the build output).
+`wrangler.toml` defines the Worker and its assets. The cache policy lives in
+`_headers` (every asset is served `no-cache, must-revalidate`).
+`manifest.json` and `sw.js` use relative paths so the app works on any host
+unmodified. The runbook is [`CI-CD.md`](../../CI-CD.md).
 
 ### 1.3 Cross-browser support — Safari is a first-class target
 
@@ -126,7 +128,7 @@ okeymoney/
 ├── legal/index.html     # Data-protection page (linked from every screen)
 ├── manifest.json        # PWA
 ├── sw.js                # Service worker: cache list + VERSION (§7)
-└── _headers             # Cloudflare Pages cache and security headers
+└── _headers             # Cloudflare cache and security headers
 ```
 
 ### 2.1 Screens (level 0 — one home, three blocks)
@@ -354,7 +356,7 @@ only where the activity design calls for it").
 
 ## 5. Internationalization
 
-Full reference: [`doc/en/i18n.md`](I18N.md) (and its [`doc/es/i18n.md`](../es/I18N.md)
+Full reference: [`doc/en/i18n.md`](i18n.md) (and its [`doc/es/i18n.md`](../es/i18n.md)
 mirror). The short version: one file per language
 (`strings.es.js` / `strings.en.js`), both loaded synchronously (no
 `document.write`, so `App.i18n.register` always runs before `data.js` /
@@ -362,7 +364,7 @@ mirror). The short version: one file per language
 `scripts/checks/check.js` fails if any two `strings.<locale>.js` files in the same
 scope (root, `legal/`) have different key sets. Adding a UI string: add
 the key to **every** `strings.<locale>.js` in the same shape; adding a
-new supported language: follow the 9-step recipe in `I18N.md` §5
+new supported language: follow the 9-step recipe in `i18n.md` §5
 (extending `SUPPORTED`, `BCP47`, `LABEL`, `FLAG` in `i18n.js`, the
 `core`/`feedback` block, `DECIMAL_SEP` in `money.js`, the new
 `strings.<locale>.js`, `sw.js` `FILES`, and the `<script>` tag list).
@@ -467,7 +469,7 @@ Completing an activity for the first time calls `App.wallet.credit(rewardCents, 
 do not re-credit (the `activityStatus.done` check is idempotent) but
 stay available if the person wants to repeat the activity.
 
-### 10.2.1 Achievements ("About the app")
+### 10.2.1 Achievements
 
 `assets/js/achievements.js` (`App.achievements`) holds six achievements:
 `firstActivity`, `fiveActivities`, `streak3`, `allActivities`,
@@ -478,11 +480,10 @@ stay available if the person wants to repeat the activity.
 All six are derived from data that is already saved (`activity:<slug>`
 records and the `okeymoney:data` ledger), never from mistakes, attempts
 or time. `App.achievements.sync()` re-reads that data and unlocks what is
-earned. It runs on home boot, after every ledger `save()` in `app.js`,
-and on the `about-app/` page. Activities in `tools/<slug>/` do not load
+earned. It runs on home boot, after every ledger `save()` in `app.js`. Activities in `tools/<slug>/` do not load
 it (they stay isolated); their completion is credited when the person
-returns to the home. The badges are shown on `about-app/`, linked from
-the home footer right before Settings.
+returns to the home. There is no badge grid yet: a newly earned achievement is
+announced once, in the `#achievement-notice` paragraph, and no page lists the unlocked ones.
 
 ### 10.3 Test activities inside each unit
 
@@ -558,7 +559,7 @@ in this file is project-specific and stays there.
 
 > **Source of truth for product rules** in this repo:
 > [`spec.md`](spec.md).
-> **Source of truth for i18n**: [`I18N.md`](I18N.md).
+> **Source of truth for i18n**: [`i18n.md`](i18n.md).
 > This section does **not** redefine those; it codifies the
 > pattern they all share.
 
@@ -904,7 +905,7 @@ incomplete until **every** file in this list is updated:
    the script still passes after the locale is added.
 
 The full step-by-step recipe (with example code) is in
-[`I18N.md`](I18N.md).
+[`i18n.md`](i18n.md).
 
 ### 12.5 What is **forbidden** (across the suite)
 
@@ -997,7 +998,7 @@ in one repo, mirror it across the others in the same PR.
 
 - §2 above — Teclatlon-specific recipes and contracts that
   build on this pattern.
-- [`I18N.md`](I18N.md) — how to add a new language while keeping
+- [`i18n.md`](i18n.md) — how to add a new language while keeping
   the i18n invariants intact.
 - [`CI-CD.md`](../../CI-CD.md) — deploy and SW/header
   contracts at the Cloudflare Workers level.

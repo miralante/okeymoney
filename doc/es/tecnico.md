@@ -5,7 +5,7 @@
 > | Documento | Qué contiene | Cuándo leerlo |
 > |---|---|---|
 > | `CLAUDE.md` | Flujo operativo para agentes de IA | Solo cuando un agente de IA hace el cambio |
-> | `doc/<en\|es>/tecnico.md` (este) | Arquitectura, esquema de datos, APIs, recetas | Al desarrollar o modificar la app || `doc/<en\|es>/I18N.md` | Arquitectura multiidioma + receta para añadir un idioma | Al añadir un idioma o tocar el sistema i18n |> | `doc/<en\|es>/spec.md` | Producto, público, principios innegociables | Antes de cualquier cambio de producto o interfaz |
+> | `doc/<en\|es>/tecnico.md` (este) | Arquitectura, esquema de datos, APIs, recetas | Al desarrollar o modificar la app || `doc/<en\|es>/i18n.md` | Arquitectura multiidioma + receta para añadir un idioma | Al añadir un idioma o tocar el sistema i18n |> | `doc/<en\|es>/spec.md` | Producto, público, principios innegociables | Antes de cualquier cambio de producto o interfaz |
 > | Historial del proyecto | Vive en Git (`git log`); no se mantiene una hoja de ruta externa | Para entender por qué algo es como es |
 > | `README.md` | Introducción breve, cómo ejecutar y desplegar | Primer contacto con el repositorio |
 
@@ -30,9 +30,9 @@ tres apps hermanas (Apptonomia, Calculia, Teclatlon):
   (ver §3 más abajo — todo el libro de movimientos son unos pocos
   kilobytes de JSON, por persona, en su propio teléfono).
 - **Alojamiento a coste y mantenimiento cero.** Un sitio estático en
-  Cloudflare Pages no tiene servidor que parchear, escalar ni pagar, ni
-  una cadena de dependencias que mantener actualizada (no hay ni un
-  `npm install` — ver §1.1). Una app Flutter/RN necesitaría cuentas de
+  Cloudflare no tiene servidor que parchear, escalar ni pagar, ni
+  una cadena de dependencias de ejecución que mantener actualizada
+  (ver §1.1). Una app Flutter/RN necesitaría cuentas de
   tienda, ciclos de revisión y una canalización de CI por plataforma para
   un producto sin lógica de backend que lo justifique.
 - **Coherencia con la familia de apps que esta persona (o su familia) ya
@@ -60,9 +60,8 @@ alcance — no un motivo para cambiar la base de hoy.
 
 - **HTML5 + CSS3 + JavaScript sin frameworks.** Sin frameworks, sin
   empaquetadores, sin paso de compilación, sin backend, sin ninguna
-  dependencia npm. No hay `package.json` en el repositorio, así que
-  Cloudflare Pages no ejecuta `npm install` durante el despliegue y no
-  hay nada que empaquetar.
+  dependencia npm de ejecución. El `package.json` solo contiene
+  herramientas de desarrollo y de CI; el despliegue no empaqueta nada.
 - **Scripts clásicos**, no módulos ES (compatibilidad con `file://` y
   navegadores antiguos). Todo el código compartido se expone en
   `window.App.*`.
@@ -80,14 +79,16 @@ alcance — no un motivo para cambiar la base de hoy.
   `strings.en.js`, las etiquetas de `data.js`) se mantiene en el idioma
   que representa.
 
-### 1.2 Alojamiento y despliegue — Cloudflare Pages
+### 1.2 Alojamiento y despliegue — Cloudflare Workers (static assets)
 
-Misma configuración que las apps hermanas: **Cloudflare Pages** mediante
-el conector de Git, sin paso de compilación (la raíz del repositorio es
-el resultado del despliegue), política de caché en `_headers` (todos los recursos: `no-cache, must-revalidate`). `manifest.json` y `sw.js`
-usan rutas relativas para que la app funcione en cualquier alojamiento
-sin cambios. Un despliegue de previsualización puntual sin hacer push:
-`npx wrangler pages deploy . --project-name okeymoney`.
+Misma configuración que las apps hermanas: un **Worker de Cloudflare con
+static assets**. Un push a `main` es el despliegue, publicado automáticamente
+por Workers Builds mediante el conector de Git. Sin paso de compilación (la
+raíz del repositorio es el resultado del despliegue). `wrangler.toml` define
+el Worker y sus assets. La política de caché está en `_headers` (todos los
+recursos: `no-cache, must-revalidate`). `manifest.json` y `sw.js` usan rutas
+relativas para que la app funcione en cualquier alojamiento sin cambios. El
+runbook es [`CI-CD.md`](../../CI-CD.md).
 
 ### 1.3 Compatibilidad entre navegadores — Safari como objetivo de primera clase
 
@@ -140,7 +141,7 @@ okeymoney/
 ├── legal/index.html     # Página de protección de datos (enlazada desde cada pantalla)
 ├── manifest.json        # PWA
 ├── sw.js                # Service worker: lista de caché + VERSION (§7)
-└── _headers             # Cabeceras de caché y seguridad de Cloudflare Pages
+└── _headers             # Cabeceras de caché y seguridad de Cloudflare
 ```
 
 ### 2.1 Pantallas (nivel 0 — una home, tres bloques)
@@ -377,8 +378,8 @@ bastante cortos como para no necesitarlo, según la regla 4 de spec.md
 
 ## 5. Internacionalización
 
-Referencia completa: [`doc/es/i18n.md`](I18N.md) (y su espejo
-[`doc/en/i18n.md`](../en/I18N.md)). La versión corta: un archivo por
+Referencia completa: [`doc/es/i18n.md`](i18n.md) (y su espejo
+[`doc/en/i18n.md`](../en/i18n.md)). La versión corta: un archivo por
 idioma (`strings.es.js` / `strings.en.js`), ambos cargados de forma
 síncrona (sin `document.write`, así `App.i18n.register` siempre corre antes
 de que `data.js`/`app.js` lean texto). `es` es el idioma por defecto y la
@@ -386,7 +387,7 @@ fuente de verdad. `scripts/checks/check.js` falla si dos `strings.<locale>.js`
 del mismo scope (raíz, `legal/`) tienen conjuntos de claves distintos.
 Añadir un texto UI: añadir la clave en **todos** los `strings.<locale>.js`
 con la misma forma; añadir un idioma soportado: seguir la receta de 9
-pasos en `I18N.md` §5 (ampliar `SUPPORTED`, `BCP47`, `LABEL`, `FLAG` en
+pasos en `i18n.md` §5 (ampliar `SUPPORTED`, `BCP47`, `LABEL`, `FLAG` en
 `i18n.js`, el bloque `core`/`feedback`, `DECIMAL_SEP` en `money.js`, el
 nuevo `strings.<locale>.js`, el `FILES` de `sw.js`, y la lista de
 `<script>`).
@@ -500,7 +501,7 @@ vuelven a acreditar (la comprobación `activityStatus.done` es
 idempotente), pero la actividad sigue disponible si la persona quiere
 repetirla.
 
-### 10.2.1 Logros («Sobre la app»)
+### 10.2.1 Logros
 
 `assets/js/achievements.js` (`App.achievements`) define seis logros:
 `firstActivity`, `fiveActivities`, `streak3`, `allActivities`,
@@ -512,11 +513,11 @@ Los seis se derivan de datos que ya se guardan (registros
 `activity:<slug>` y el libro `okeymoney:data`), nunca de fallos, intentos
 ni tiempos. `App.achievements.sync()` relee esos datos y desbloquea lo
 conseguido. Se ejecuta al arrancar la página de inicio, tras cada
-`save()` del libro en `app.js` y en la página `about-app/`. Las
+`save()` del libro en `app.js`. Las
 actividades de `tools/<slug>/` no lo cargan (siguen aisladas); su
-finalización se cuenta al volver a la página de inicio. Las insignias se
-muestran en `about-app/`, enlazada desde el pie de la página de inicio
-justo antes de Configuración.
+finalización se cuenta al volver a la página de inicio. Todavía no hay una rejilla de insignias: un logro nuevo
+se anuncia una vez, en el párrafo `#achievement-notice`, y ninguna página
+lista los conseguidos.
 
 ### 10.3 Actividades de test dentro de las unidades
 
@@ -600,7 +601,7 @@ se queda ahí.
 
 > **Fuente de verdad de las reglas de producto** en este
 > repo: [`spec.md`](spec.md).
-> **Fuente de verdad del i18n**: [`I18N.md`](I18N.md).
+> **Fuente de verdad del i18n**: [`i18n.md`](i18n.md).
 > Esta sección **no** redefine esas; codifica el patrón que
 > todas comparten.
 
@@ -624,7 +625,9 @@ esqueleto mínimo:
 4. Un **service worker** (`sw.js`, network-first) cachea el
    shell (lista `FILES`, `VERSION` bumped) para que la app
    funcione offline.
-5. **Sin paso de build**, sin `package.json`, sin frameworks,
+5. **Sin paso de build**, sin dependencias de ejecución (el
+   `package.json` solo contiene herramientas de desarrollo y CI),
+   sin frameworks,
    sin bundlers, sin CDNs de JS. La raíz del repo es el
    output de deploy.
 
@@ -955,7 +958,7 @@ esta lista estén actualizados:
    tras añadir el locale.
 
 La receta paso a paso completa (con código de ejemplo) está
-en [`I18N.md`](I18N.md).
+en [`i18n.md`](i18n.md).
 
 ### 12.5 Lo que está **prohibido** (en toda la suite)
 
@@ -985,10 +988,10 @@ de usar uno de estos, para y vuelve a leer esta sección".
   lo dividas en un `.js` aparte (CSP `script-src 'self'`
   lo permitiría, pero la garantía de timing síncrono solo
   se cumple con scripts inline en la cabeza).
-- **Sin `package.json`, sin `node_modules`.** El repo es
-  el output de build. Un package manifest forzaría a
-  Cloudflare a ejecutar `npm install` en cada build,
-  sobrepasando el límite de 25 MiB de assets.
+- **Sin dependencias de ejecución, sin `node_modules` en el
+  despliegue.** El repo es el output de build: la raíz se sirve
+  tal cual. El `package.json` solo contiene herramientas de
+  desarrollo y CI; no hay nada que empaquetar para producción.
 - **Sin CDNs de JS.** Todas las fuentes, iconos y JS
   vienen en `assets/`.
 - **Sin imports de ES modules** (`<script type="module">`).
@@ -1055,7 +1058,7 @@ demás en el mismo PR.
 
 - §2 arriba — Recetas y contratos específicos de Teclatlon
   que se construyen sobre este patrón.
-- [`I18N.md`](I18N.md) — Cómo añadir un idioma manteniendo
+- [`i18n.md`](i18n.md) — Cómo añadir un idioma manteniendo
   las invariantes de i18n intactas.
 - [`CI-CD.md`](../../CI-CD.md) — Contratos de
   deploy y SW/headers a nivel de Cloudflare Workers.
