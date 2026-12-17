@@ -14,7 +14,7 @@
    3. sw.js FILES paths exist on disk.
    4. manifest.json icons exist on disk.
    5. Zero-mention rule: no user-facing page names disability, occupational
-      therapy or minors (doc/<locale>/SPEC.md §4).
+      therapy or minors (doc/<locale>/spec.md §4).
    6. _headers: CSP source expressions are quoted correctly.
    7. Usage vs. registration: every data-i18n* attribute and every literal
       App.i18n.t('key') reachable from a page must be registered, per locale,

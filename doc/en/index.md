@@ -15,7 +15,7 @@ doc/
 ├── es/
 │   ├── indice.md                ← Entry point (ES)
 │   ├── roles.md                 ← Project roles
-│   ├── SPEC.md
+│   ├── spec.md
 │   ├── tecnico.md
 │   ├── I18N.md
 │   ├── actividades.md           ← Activity catalogue
@@ -25,7 +25,7 @@ doc/
 └── en/
     ├── index.md                 ← This file (entry point, EN)
     ├── roles.md                 ← Project roles
-    ├── SPEC.md
+    ├── spec.md
     ├── README.md                ← Easy-read intro (audience-first)
     ├── technical.md
     ├── I18N.md
@@ -47,7 +47,7 @@ license…) live in the root [`README.md`](../../README.md) and
 
 | If you want to… | Start with |
 |---|---|
-| Understand what Okeymoney is and who it is for | [`SPEC.md`](SPEC.md) |
+| Understand what Okeymoney is and who it is for | [`spec.md`](spec.md) |
 | 👤 End user or family member | [`README.md`](README.md) |
 | **Open the app and use it (4 methods: internet, ZIP, Python, Node)** | [`quick-guide.md`](quick-guide.md) |
 | Browse the available activities and practice | [`activities.md`](activities.md) |

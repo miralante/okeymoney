@@ -356,7 +356,7 @@ var DATA = {
 
   goalIcons: ['🎮', '⚽', '🚲', '📱', '🎧', '👟', '📚', '🎁'],
 
-  /* Activities shown in the home catalogue (SPEC.md §7.4) and
+  /* Activities shown in the home catalogue (spec.md §7.4) and
      the "Aprender" tab (same renderer), grouped by `theme` and, within a
      theme, ordered from most educational to most practical. Each entry:
      { slug, unitId, href, icon, theme }. `available: false` activities render
@@ -384,7 +384,7 @@ var DATA = {
   ],
 
   /* Section headers painted above each theme's activity cards, in fixed
-     pedagogical display order (SPEC.md §7.4). `accent` names
+     pedagogical display order (spec.md §7.4). `accent` names
      the tokens.css pair (--<accent> / --<accent>-suave) the section sets
      locally so its heading and cards re-color without extra CSS. */
   learnThemes: [

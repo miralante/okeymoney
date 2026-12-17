@@ -1,7 +1,7 @@
 # Guía para crear actividades
 
 > **Cómo diseñar y construir una actividad nueva en Okeymoney,
-> aplicando las reglas de producto de [`SPEC.md`](SPEC.md) §3, las
+> aplicando las reglas de producto de [`spec.md`](spec.md) §3, las
 > reglas de accesibilidad de [`tecnico.md`](tecnico.md) §5, la receta
 > técnica de §9, y un conjunto de técnicas **didácticas**, de
 > **gamificación**, de **persuasión** y de **neuromarketing**
@@ -71,7 +71,7 @@ está haciendo la transacción.
 
 Esta es la regla más importante del producto. **No existe ningún
 escenario en el que una entrada incorrecta reste saldo, estrellas,
-progreso o consecución de objetivo** (ver [`SPEC.md`](SPEC.md) §3.1).
+progreso o consecución de objetivo** (ver [`spec.md`](spec.md) §3.1).
 Cualquier actividad nueva que introduzca un "castigo monetario por
 equivocarse" rompe el proyecto y debe rediseñarse.
 
@@ -111,7 +111,7 @@ esa sección antes de escribir ningún código.**
 - [ ] Importes introducidos como céntimos internamente; formateados
       con `I18N.formatCurrency`.
 - [ ] Ningún error resta saldo, estrellas ni objetivo — ver
-      [`SPEC.md`](SPEC.md) §3.1.
+      [`spec.md`](spec.md) §3.1.
 - [ ] Cadenas añadidas en AMBOS `tools/<slug>/strings.es.js` **y**
       `tools/<slug>/strings.en.js` con las mismas claves.
 - [ ] Niveles (1, 2, 3) configurados con dificultad progresiva.
@@ -129,7 +129,7 @@ esa sección antes de escribir ningún código.**
 - Guía pedagógica canónica (Apptonomia):
   [guia-crear-elementos.md](https://github.com/miralante/apptonomia/blob/main/doc/es/guia-crear-elementos.md).
 - Referencia del recorrido de aprendizaje y del diseño de producto:
-  [`SPEC.md`](SPEC.md) §7.4 y §11–12.
+  [`spec.md`](spec.md) §7.4 y §11–12.
 - Receta técnica: [`tecnico.md`](tecnico.md) §9.
-- Reglas innegociables del producto: [`SPEC.md`](SPEC.md) §3.
+- Reglas innegociables del producto: [`spec.md`](spec.md) §3.
 - Catálogo de actividades: [`actividades.md`](actividades.md).

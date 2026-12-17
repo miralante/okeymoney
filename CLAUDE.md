@@ -41,7 +41,7 @@ Use this repository's configured test commands. See the
 for the full test matrix, release steps, and Cloudflare deployment process.
 
 ## About this project
-Okeymoney is a static, dependency-free web app that teaches personal finance and everyday autonomy to people with intellectual or developmental disabilities. The full product definition (audience, accessibility rules, non-negotiable principles) is in [`doc/en/SPEC.md`](doc/en/SPEC.md) (or [`doc/es/SPEC.md`](doc/es/SPEC.md)), and the architecture and data schema are in [`doc/en/technical.md`](doc/en/technical.md) (or [`doc/es/tecnico.md`](doc/es/tecnico.md)).
+Okeymoney is a static, dependency-free web app that teaches personal finance and everyday autonomy to people with intellectual or developmental disabilities. The full product definition (audience, accessibility rules, non-negotiable principles) is in [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)), and the architecture and data schema are in [`doc/en/technical.md`](doc/en/technical.md) (or [`doc/es/tecnico.md`](doc/es/tecnico.md)).
 
 ## Other projects in the Apptonomia suite
 
@@ -80,7 +80,7 @@ location.
 
 | Topic | Canonical source |
 |---|---|
-| Product, audience, accessibility rules, non-negotiable principles | [`doc/en/SPEC.md`](doc/en/SPEC.md) ↔ [`doc/es/SPEC.md`](doc/es/SPEC.md) |
+| Product, audience, accessibility rules, non-negotiable principles | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
 | Project roles (user, support, build) and who reads what first | [`doc/en/roles.md`](doc/en/roles.md) ↔ [`doc/es/roles.md`](doc/es/roles.md) |
 | Architecture, structure, APIs, tests, deploy | *(structure, data schema, APIs, tests, deploy)* [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Internationalization | *(App.i18n core, formatting, adding a language)* [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) |
@@ -90,7 +90,7 @@ location.
 
 #### What this is
 
-Okeymoney is a static, dependency-free web app that teaches personal finance and everyday autonomy: a shared-state dashboard (balance), a savings-goals tracker, and a step-by-step "register an expense" wizard. See [`doc/en/SPEC.md`](doc/en/SPEC.md) (or [`doc/es/SPEC.md`](doc/es/SPEC.md)) for the full product definition — audience, accessibility rules and the non-negotiable principles. It is the source of truth, not this file.
+Okeymoney is a sibling of Apptonomia, Calculia and Teclatlon and inherits the suite's accessibility-first, no-pressure, easy-read design language. Its one non-obvious constraint is the shared data ledger (see Project-specific rules). The full product definition, audience and principles are in [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)), which is the source of truth, not this file.
 
 ## Scripts layout (suite-wide)
 
@@ -153,7 +153,7 @@ belongs to the in-flight work before adding new changes.
 
 1. Classify the task with the canonical-sources table in §A.1.
 2. Read the relevant sections and the affected code files.
-3. For UI, content, or activities, always check `SPEC.md` §3–§4 and
+3. For UI, content, or activities, always check `spec.md` §3–§4 and
    `technical.md` §5.
 4. Closed project plan lives in `git log`. The canonical doc to use
    depends on the topic, not on an external roadmap.
@@ -359,7 +359,7 @@ Every app follows the same general rewards policy; only what is rewarded and the
 | Contents / TOC | [`doc/en/contents.md`](doc/en/contents.md) ↔ [`doc/es/contenidos.md`](doc/es/contenidos.md) |
 
 - **Data layer (one shared ledger).** Okeymoney follows Teclatlon's data layer: one shared `localStorage` ledger (`okeymoney:data` + `okeymoney:practiceWallet`) read and written by Mi dinero, Mis metas and Registrar un gasto in lock-step, so the balance, the goals and the practice wallet always stay coherent. Do not split that ledger, do not introduce a `site/` + `tools/<slug>/` shell like Apptonomia/Calculia, and do not let activities in `tools/<slug>/` read each other's storage — see `technical.md` §2 for why.
-- **Navigation model.** The navigation model follows Apptonomia in v2: the home screen is stratified into three large blocks — didactic learning, tests that reward Tokens, and euro simulations. The test block exposes the practice activities as a catalogue (three themed sections: Conceptos básicos / Vida cotidiana / Seguridad), while Mi dinero and Mis metas live as simulation cards on the same screen instead of separate tabs. This inversion of the v1 "one single-purpose app, not a catalog" rule is intentional and scoped to the navigation model — the data-layer rule above is untouched. The navigation model is defined in [`doc/en/SPEC.md`](doc/en/SPEC.md) §6 (mirror [`doc/es/SPEC.md`](doc/es/SPEC.md)), and the home blocks and themes in [`doc/en/technical.md`](doc/en/technical.md) §2.1–2.3. Read them before touching `index.html` or `app.js`.
+- **Navigation model.** The navigation model follows Apptonomia in v2: the home screen is stratified into three large blocks — didactic learning, tests that reward Tokens, and euro simulations. The test block exposes the practice activities as a catalogue (three themed sections: Conceptos básicos / Vida cotidiana / Seguridad), while Mi dinero and Mis metas live as simulation cards on the same screen instead of separate tabs. This inversion of the v1 "one single-purpose app, not a catalog" rule is intentional and scoped to the navigation model — the data-layer rule above is untouched. The navigation model is defined in [`doc/en/spec.md`](doc/en/spec.md) §6 (mirror [`doc/es/spec.md`](doc/es/spec.md)), and the home blocks and themes in [`doc/en/technical.md`](doc/en/technical.md) §2.1–2.3. Read them before touching `index.html` or `app.js`.
 
 
 ### Shared components (this app)
@@ -372,7 +372,7 @@ This app has no folders outside the standard set.
 
 ### Working rules specific to Okeymoney
 
-Read the affected source files before editing. Update the canonical doc for the topic (`doc/en/SPEC.md` for product and accessibility rules, `doc/en/technical.md` for architecture and the data schema, plus their `doc/es/` mirrors), not a copy in this file. Note deliberate v1 simplifications (SPEC.md §9) before "fixing" something that was cut on purpose.
+Read the affected source files before editing. Update the canonical doc for the topic (`doc/en/spec.md` for product and accessibility rules, `doc/en/technical.md` for architecture and the data schema, plus their `doc/es/` mirrors), not a copy in this file. Note deliberate v1 simplifications (spec.md §9) before "fixing" something that was cut on purpose.
 
 Before finishing:
 
@@ -402,9 +402,9 @@ This project is the suite's reference for WCAG contrast: its single light-theme 
 - **1.4.6 Contrast (Enhanced)**: already met by the main text pairs above. When adding new tokens to `assets/css/tokens.css`, follow the same floor.
 - **1.4.1 Use of Color**: every feedback state (success / hint / error / lock) also uses shape, icon, text or sound.
 
-The product-facing wording in `doc/en/SPEC.md` §3.5 / §5 (and the Spanish mirror in `doc/es/SPEC.md`) uses the literal phrase **"WCAG AA minimum, AAA whenever possible"**.
+The product-facing wording in `doc/en/spec.md` §3.5 / §5 (and the Spanish mirror in `doc/es/spec.md`) uses the literal phrase **"WCAG AA minimum, AAA whenever possible"**.
 
-The rule for public surfaces (where each term may appear, what the euphemism covers, and the rationale) is in [`doc/en/SPEC.md` §5.1](doc/en/SPEC.md) (mirror [`doc/es/SPEC.md` §5.1](doc/es/SPEC.md)). Read it before writing any text the public can read.
+The rule for public surfaces (where each term may appear, what the euphemism covers, and the rationale) is in [`doc/en/spec.md` §5.1](doc/en/spec.md) (mirror [`doc/es/spec.md` §5.1](doc/es/spec.md)). Read it before writing any text the public can read.
 
 ### GEO, AEO and LLMO (this app)
 

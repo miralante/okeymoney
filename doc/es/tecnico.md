@@ -5,7 +5,7 @@
 > | Documento | Qué contiene | Cuándo leerlo |
 > |---|---|---|
 > | `CLAUDE.md` | Flujo operativo para agentes de IA | Solo cuando un agente de IA hace el cambio |
-> | `doc/<en\|es>/tecnico.md` (este) | Arquitectura, esquema de datos, APIs, recetas | Al desarrollar o modificar la app || `doc/<en\|es>/I18N.md` | Arquitectura multiidioma + receta para añadir un idioma | Al añadir un idioma o tocar el sistema i18n |> | `doc/<en\|es>/SPEC.md` | Producto, público, principios innegociables | Antes de cualquier cambio de producto o interfaz |
+> | `doc/<en\|es>/tecnico.md` (este) | Arquitectura, esquema de datos, APIs, recetas | Al desarrollar o modificar la app || `doc/<en\|es>/I18N.md` | Arquitectura multiidioma + receta para añadir un idioma | Al añadir un idioma o tocar el sistema i18n |> | `doc/<en\|es>/spec.md` | Producto, público, principios innegociables | Antes de cualquier cambio de producto o interfaz |
 > | Historial del proyecto | Vive en Git (`git log`); no se mantiene una hoja de ruta externa | Para entender por qué algo es como es |
 > | `README.md` | Introducción breve, cómo ejecutar y desplegar | Primer contacto con el repositorio |
 
@@ -22,7 +22,7 @@ tres apps hermanas (Apptonomia, Calculia, Teclatlon):
   como PWA si se quiere y no necesita cuenta, encaja mejor con esa
   realidad que un binario de tienda de apps atado a una identidad con
   sesión iniciada.
-- **El principio de privacidad (§3.3 de SPEC.md) descarta un backend por
+- **El principio de privacidad (§3.3 de spec.md) descarta un backend por
   diseño.** No hay datos de usuario que proteger en un servidor si no hay
   servidor: Firebase/Supabase implicaría gestionar autenticación, una
   base de datos y una política de privacidad para unos datos que, en este
@@ -164,7 +164,7 @@ de botones y un campo por paso).
 
 Hoy existen varios tipos de asistente, todos construidos sobre el mismo
 componente reutilizable de entrada de importe (`renderAmountStep`,
-SPEC.md §6):
+spec.md §6):
 
 | `wizard.type` | Qué hace |
 |---|---|
@@ -239,7 +239,7 @@ puede permitirse ese tipo de error. `App.money.format(350)` muestra
   // Metas de ahorro ("Mi hucha"). No se borran nunca automáticamente,
   // ni siquiera al conseguirlas — la persona decide si quiere borrar
   // alguna y cuándo (todavía no hay interfaz para borrar en la v1; ver
-  // SPEC.md §8).
+  // spec.md §8).
   "goals": [
     {
       "id": "g8f7e6xyz",
@@ -322,7 +322,7 @@ compilación si las claves de los dos archivos no coinciden.
 
 ### 4.3 `window.App.money` (`money.js`)
 
-El sistema visual del euro (principio 5 de SPEC.md). Los importes son
+El sistema visual del euro (principio 5 de spec.md). Los importes son
 siempre céntimos enteros.
 
 | Miembro | Descripción |
@@ -370,7 +370,7 @@ excepciones.
 Trasladado desde las apps hermanas por coherencia y para uso futuro (por
 ejemplo, leer en voz alta una pantalla de confirmación). Todavía no está
 conectado a ninguna pantalla de Okeymoney — los flujos de la v1 son lo
-bastante cortos como para no necesitarlo, según la regla 4 de SPEC.md
+bastante cortos como para no necesitarlo, según la regla 4 de spec.md
 ("audio solo donde el diseño de la actividad lo pida").
 
 ---
@@ -396,7 +396,7 @@ nuevo `strings.<locale>.js`, el `FILES` de `sw.js`, y la lista de
 ## 6. El componente de entrada de importe, en términos de código
 
 `renderAmountStep(opts)` en `app.js` es la implementación literal del
-paso 2 del §6 de SPEC.md, extraída para que `expense` (paso 2),
+paso 2 del §6 de spec.md, extraída para que `expense` (paso 2),
 `setBalance`, `goalNew` (paso 2) y `goalAdd` la llamen con distintos
 textos y un `onConfirm` distinto:
 
@@ -599,7 +599,7 @@ otras secciones de este archivo es específico del proyecto y
 se queda ahí.
 
 > **Fuente de verdad de las reglas de producto** en este
-> repo: [`SPEC.md`](SPEC.md).
+> repo: [`spec.md`](spec.md).
 > **Fuente de verdad del i18n**: [`I18N.md`](I18N.md).
 > Esta sección **no** redefine esas; codifica el patrón que
 > todas comparten.
@@ -1059,7 +1059,7 @@ demás en el mismo PR.
   las invariantes de i18n intactas.
 - [`CI-CD.md`](../../CI-CD.md) — Contratos de
   deploy y SW/headers a nivel de Cloudflare Workers.
-- [`SPEC.md`](SPEC.md) §"Mandatory rule" — Las invariantes
+- [`spec.md`](spec.md) §"Mandatory rule" — Las invariantes
   de accesibilidad y "ninguna mención clínica" que cada
   página debe respetar.
 

@@ -21,7 +21,7 @@ Use this document as the **workbook for Okeymoney**: when a new
 activity is proposed, when content is reviewed, or when the
 catalog is rebalanced, this is the document to read first.
 
-> **Source of truth for product rules**: [`SPEC.md`](SPEC.md).
+> **Source of truth for product rules**: [`spec.md`](spec.md).
 > **Source of truth for pedagogy**:
 > [`creating-elements-guide.md`](creating-elements-guide.md).
 > This document does **not** redefine rules; it indexes the content
@@ -171,7 +171,7 @@ The full reference is in [`activities.md`](activities.md).
 ## 6. Restrictions and forbidden content
 
 These rules apply to **every** activity and are **never** broken
-(full rationale in [`SPEC.md`](SPEC.md) §3 and
+(full rationale in [`spec.md`](spec.md) §3 and
 [`creating-elements-guide.md`](creating-elements-guide.md)
 §2):
 
@@ -198,9 +198,9 @@ These rules apply to **every** activity and are **never** broken
 
 ## 7. See also
 
-- Product: [`SPEC.md`](SPEC.md).
+- Product: [`spec.md`](spec.md).
 - Learning journey: [`activities.md`](activities.md).
-- Navigation and home blocks: [`SPEC.md`](SPEC.md) §6 and [`technical.md`](technical.md) §2.1–2.3.
+- Navigation and home blocks: [`spec.md`](spec.md) §6 and [`technical.md`](technical.md) §2.1–2.3.
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue (short): [`activities.md`](activities.md).
 - Pedagogical guide (long):

@@ -54,7 +54,7 @@ El orden recomendado es **explicar → practicar → aplicar**:
 3. **Aplicar** — la fase de simulación (5 actividades de vida
    cotidiana) permite ensayar situaciones reales.
 
-La referencia completa está en [`SPEC.md`](SPEC.md) §7.4 y
+La referencia completa está en [`spec.md`](spec.md) §7.4 y
 [`actividades.md`](actividades.md).
 
 ### Selección de actividades (ejemplos)
@@ -118,7 +118,7 @@ Cada actividad recompensa con **okeys** (🔑) al completarse:
 - 🔑 30,00 — práctica de vueltas.
 - 🔑 60,00 — mi compra del día (la más compleja).
 
-**Las fichas nunca bajan** — ver [`SPEC.md`](SPEC.md) §3.1.
+**Las fichas nunca bajan** — ver [`spec.md`](spec.md) §3.1.
 
 ### Cómo ver el progreso
 
@@ -142,7 +142,7 @@ peticiones sospechosas). Buena práctica:
 - Recorre la actividad junto a la persona la primera vez.
 - Úsala como conversación, no como examen.
 - Refuerza la regla "pregunta a una persona de confianza antes de
-  enviar dinero" (ver [`SPEC.md`](SPEC.md) §3 sobre los principios
+  enviar dinero" (ver [`spec.md`](spec.md) §3 sobre los principios
   de sin presión y autonomía).
 
 ---
@@ -150,7 +150,7 @@ peticiones sospechosas). Buena práctica:
 ## Más recursos
 
 - Catálogo de actividades: [`actividades.md`](actividades.md).
-- Recorrido de aprendizaje: [`SPEC.md`](SPEC.md) §7.4 y
+- Recorrido de aprendizaje: [`spec.md`](spec.md) §7.4 y
   [`actividades.md`](actividades.md).
 - Notas pedagógicas y de diseño para profesionales:
   [`guia-crear-elementos.md`](guia-crear-elementos.md).

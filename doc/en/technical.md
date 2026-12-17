@@ -6,7 +6,7 @@
 > | Document | What it contains | When to read it |
 > |---|---|---|
 > | `CLAUDE.md` | Operational workflow for AI agents | Only when an AI agent performs the change |
-> | `doc/<en\|es>/technical.md` (this) | Architecture, data schema, core APIs, recipes | When developing or modifying the app || `doc/<en\|es>/I18N.md` | Multilingual architecture + recipe to add a language | When adding a new locale or touching the i18n system |> | `doc/<en\|es>/SPEC.md` | Product, audience, non-negotiable principles | Before any product or UI change |
+> | `doc/<en\|es>/technical.md` (this) | Architecture, data schema, core APIs, recipes | When developing or modifying the app || `doc/<en\|es>/I18N.md` | Multilingual architecture + recipe to add a language | When adding a new locale or touching the i18n system |> | `doc/<en\|es>/spec.md` | Product, audience, non-negotiable principles | Before any product or UI change |
 > | Project history | Lives in Git (`git log`); no external roadmap is kept | To understand why something is the way it is |
 > | `README.md` | Brief intro, how to run and deploy | First contact with the repo |
 
@@ -22,7 +22,7 @@ three sibling apps (Apptonomia, Calculia, Teclatlon):
   own. A URL that works instantly, installs as a PWA if wanted, and needs
   no account, matches that reality better than an app-store binary tied
   to a signed-in identity.
-- **Privacy principle (§3.3 of SPEC.md) rules out a backend by design.**
+- **Privacy principle (§3.3 of spec.md) rules out a backend by design.**
   There is no user data to protect on a server if there is no server:
   Firebase/Supabase would mean handling authentication, a database, and a
   privacy policy for data that, for this product, has no reason to ever
@@ -148,7 +148,7 @@ to reason about than incremental DOM patching, and cheap enough at this
 scale (a handful of buttons and one input per step).
 
 Several wizard types exist today, all built from the same reusable
-amount-entry component (`renderAmountStep`, SPEC.md §6):
+amount-entry component (`renderAmountStep`, spec.md §6):
 
 | `wizard.type` | What it does |
 |---|---|
@@ -220,7 +220,7 @@ class of bug. `App.money.format(350)` renders `"3,50 €"` / `"3.50 €"`.
 
   // Savings goals ("Mi hucha"). Never deleted automatically, including
   // after being achieved — the person decides if/when to remove one
-  // (no delete UI yet in v1; see SPEC.md §8).
+  // (no delete UI yet in v1; see spec.md §8).
   "goals": [
     {
       "id": "g8f7e6xyz",
@@ -301,7 +301,7 @@ Each `strings.<locale>.js` calls `App.i18n.register(dict, 'es'|'en')`;
 
 ### 4.3 `window.App.money` (`money.js`)
 
-The euro visual system (SPEC.md principle 5). Amounts are always integer
+The euro visual system (spec.md principle 5). Amounts are always integer
 cents.
 
 | Member | Description |
@@ -347,7 +347,7 @@ Internal key prefix: `okeymoney:<key>`. Every function is failure-tolerant
 
 Ported from the sibling apps for consistency and future use (e.g. reading
 a confirmation screen aloud). Not yet wired into any Okeymoney screen —
-v1's flows are short enough to not need it, per SPEC.md rule 4 ("audio
+v1's flows are short enough to not need it, per spec.md rule 4 ("audio
 only where the activity design calls for it").
 
 ---
@@ -372,7 +372,7 @@ new supported language: follow the 9-step recipe in `I18N.md` §5
 ## 6. The amount-entry component, in code terms
 
 `renderAmountStep(opts)` in `app.js` is the literal implementation of
-SPEC.md §6 step 2, factored out so `expense` (step 2), `setBalance`,
+spec.md §6 step 2, factored out so `expense` (step 2), `setBalance`,
 `goalNew` (step 2) and `goalAdd` all call it with different copy and a
 different `onConfirm`:
 
@@ -557,7 +557,7 @@ applied to every repo. A change to a project's other sections
 in this file is project-specific and stays there.
 
 > **Source of truth for product rules** in this repo:
-> [`SPEC.md`](SPEC.md).
+> [`spec.md`](spec.md).
 > **Source of truth for i18n**: [`I18N.md`](I18N.md).
 > This section does **not** redefine those; it codifies the
 > pattern they all share.
@@ -1001,7 +1001,7 @@ in one repo, mirror it across the others in the same PR.
   the i18n invariants intact.
 - [`CI-CD.md`](../../CI-CD.md) — deploy and SW/header
   contracts at the Cloudflare Workers level.
-- [`SPEC.md`](SPEC.md) §"Mandatory rule" — the accessibility and
+- [`spec.md`](spec.md) §"Mandatory rule" — the accessibility and
   no-clinical-mention invariants every page must respect.
 
 ---

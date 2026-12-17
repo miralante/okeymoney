@@ -23,7 +23,7 @@ se reequilibre el catálogo, este es el documento que hay que leer
 primero.
 
 > **Fuente de verdad para las reglas de producto**:
-> [`SPEC.md`](SPEC.md). **Fuente de verdad para la pedagogía**:
+> [`spec.md`](spec.md). **Fuente de verdad para la pedagogía**:
 > [`guia-crear-elementos.md`](guia-crear-elementos.md). Este
 > documento **no** redefine reglas; indexa el contenido que esas
 > reglas producen.
@@ -173,7 +173,7 @@ La referencia completa está en
 ## 6. Restricciones y contenido prohibido
 
 Estas reglas se aplican a **toda** actividad y **nunca** se rompen
-(justificación completa en [`SPEC.md`](SPEC.md) §3 y en
+(justificación completa en [`spec.md`](spec.md) §3 y en
 [`guia-crear-elementos.md`](guia-crear-elementos.md) §2):
 
 - **Sin penalización de saldo por errores** — ninguna entrada
@@ -200,10 +200,10 @@ Estas reglas se aplican a **toda** actividad y **nunca** se rompen
 
 ## 7. Ver también
 
-- Producto: [`SPEC.md`](SPEC.md).
+- Producto: [`spec.md`](spec.md).
 - Recorrido de aprendizaje: [`actividades.md`](actividades.md).
 - Navegación y bloques de la home:
-  [`SPEC.md`](SPEC.md) §6 y [`tecnico.md`](tecnico.md) §2.1–2.3.
+  [`spec.md`](spec.md) §6 y [`tecnico.md`](tecnico.md) §2.1–2.3.
 - Arquitectura: [`tecnico.md`](tecnico.md).
 - Catálogo de actividades (resumen): [`actividades.md`](actividades.md).
 - Guía pedagógica (larga):

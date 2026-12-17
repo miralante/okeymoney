@@ -53,7 +53,7 @@ The recommended order is **explain → practise → apply**:
 3. **Apply** — the simulation phase (5 everyday-life activities)
    lets the learner rehearse real-life situations.
 
-The full reference is in [`SPEC.md`](SPEC.md) §7.4 and
+The full reference is in [`spec.md`](spec.md) §7.4 and
 [`activities.md`](activities.md).
 
 ### Activity selection (examples)
@@ -115,7 +115,7 @@ Each activity rewards **okeys** (🔑) when completed:
 - 🔑 30,00 — change practice.
 - 🔑 60,00 — my shopping day (the most complex).
 
-**Tokens never decrease** — see [`SPEC.md`](SPEC.md) §3.1.
+**Tokens never decrease** — see [`spec.md`](spec.md) §3.1.
 
 ### How to view progress
 
@@ -140,7 +140,7 @@ rejecting suspicious requests). Recommended practice:
   time.
 - Use it as a conversation starter, not a test.
 - Reinforce the "ask a trusted person before sending money" rule
-  (see [`SPEC.md`](SPEC.md) §3 on the no-pressure and autonomy
+  (see [`spec.md`](spec.md) §3 on the no-pressure and autonomy
   principles).
 
 ---
@@ -148,7 +148,7 @@ rejecting suspicious requests). Recommended practice:
 ## More resources
 
 - Activity catalogue: [`activities.md`](activities.md).
-- Learning journey: [`SPEC.md`](SPEC.md) §7.4 and
+- Learning journey: [`spec.md`](spec.md) §7.4 and
   [`activities.md`](activities.md).
 - Pedagogical and design notes for professionals:
   [`creating-elements-guide.md`](creating-elements-guide.md).
