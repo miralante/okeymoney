@@ -81,7 +81,7 @@ hermano coherente.
   para la receta completa (paridad de catálogo, integridad del
   ledger compartido en `localStorage`, bump de SW, reglas de
   didáctica y lectura fácil).
-- **Nuevo idioma** — consulta el `doc/es/I18N.md` para la receta
+- **Nuevo idioma** — consulta el `doc/es/i18n.md` para la receta
   completa.
 - **Accesibilidad** — contraste, orden de foco, visibilidad de foco,
   `prefers-reduced-motion`, etiquetas ARIA, copy en lectura fácil
@@ -105,7 +105,7 @@ hermano coherente.
 
 ### Nuevo idioma
 
-Consulta el `doc/es/I18N.md` para el paso a paso completo. Añadir un
+Consulta el `doc/es/i18n.md` para el paso a paso completo. Añadir un
 idioma **no requiere cambios** en el bootstrap ni en el código de la
 app.
 

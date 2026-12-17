@@ -82,7 +82,7 @@ Start from this index and open the document that answers your question.
 | Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
 | See the architecture and the data schema | [`doc/en/technical.md`](doc/en/technical.md) |
 | See every practice activity | [`doc/en/activities.md`](doc/en/activities.md) |
-| Add or change a language | [`doc/en/I18N.md`](doc/en/I18N.md) |
+| Add or change a language | [`doc/en/i18n.md`](doc/en/i18n.md) |
 | Know how it is deployed | [`CI-CD.md`](CI-CD.md) |
 | Browse every document | [`doc/en/index.md`](doc/en/index.md) |
 

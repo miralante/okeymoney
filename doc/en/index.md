@@ -17,7 +17,7 @@ doc/
 │   ├── roles.md                 ← Project roles
 │   ├── spec.md
 │   ├── tecnico.md
-│   ├── I18N.md
+│   ├── i18n.md
 │   ├── actividades.md           ← Activity catalogue
 │   ├── equipo.md                ← Guide for families / therapists
 │   ├── guia-crear-elementos.md
@@ -28,7 +28,7 @@ doc/
     ├── spec.md
     ├── README.md                ← Easy-read intro (audience-first)
     ├── technical.md
-    ├── I18N.md
+    ├── i18n.md
     ├── activities.md            ← Activity catalogue
     ├── team.md                  ← Guide for families / therapists
     ├── creating-elements-guide.md
@@ -55,5 +55,5 @@ license…) live in the root [`README.md`](../../README.md) and
 | **Create a new activity (design + didactic, gamification and neuromarketing techniques)** | [`creating-elements-guide.md`](creating-elements-guide.md) |
 | Browse the activity catalogue | [`activities.md`](activities.md) |
 | Support an end user (family/therapist) | [`team.md`](team.md) |
-| Add a language | [`I18N.md`](I18N.md) |
+| Add a language | [`i18n.md`](i18n.md) |
 | Understand project roles and how decisions are made | [`roles.md`](roles.md) |

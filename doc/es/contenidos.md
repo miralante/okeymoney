@@ -208,5 +208,5 @@ Estas reglas se aplican a **toda** actividad y **nunca** se rompen
 - Catálogo de actividades (resumen): [`actividades.md`](actividades.md).
 - Guía pedagógica (larga):
   [`guia-crear-elementos.md`](guia-crear-elementos.md).
-- Idiomas: [`I18N.md`](I18N.md).
+- Idiomas: [`i18n.md`](i18n.md).
 - Para familias y terapeutas: [`equipo.md`](equipo.md).

@@ -77,7 +77,7 @@ set of recipes that keep every sibling consistent.
   [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md)
   for the full recipe (catalog parity, shared `localStorage` ledger
   integrity, SW bump, didactics + easy-read rules).
-- **New language** — see `doc/en/I18N.md` for the full recipe.
+- **New language** — see `doc/en/i18n.md` for the full recipe.
 - **Accessibility** — contrast, focus order, focus visibility, reduced
   motion, ARIA labels, easy-read copy (UNE 153101).
 - **Bug fixes** — anything that breaks in any supported browser.
@@ -96,7 +96,7 @@ set of recipes that keep every sibling consistent.
 
 ### New language
 
-See `doc/en/I18N.md` for the full step-by-step. Adding a language
+See `doc/en/i18n.md` for the full step-by-step. Adding a language
 requires **no changes** to the bootstrap or app code.
 
 ### Accessibility fix

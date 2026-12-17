@@ -19,7 +19,7 @@ doc/
 │   ├── spec.md
 │   ├── README.md                ← Introducción en lectura fácil (orientada a la audiencia)
 │   ├── tecnico.md
-│   ├── I18N.md
+│   ├── i18n.md
 │   ├── actividades.md           ← Catálogo de actividades
 │   ├── equipo.md                ← Guía para familias / terapeutas
 │   ├── guia-crear-elementos.md
@@ -29,7 +29,7 @@ doc/
     ├── roles.md
     ├── spec.md
     ├── technical.md
-    ├── I18N.md
+    ├── i18n.md
     ├── activities.md
     ├── team.md
     ├── creating-elements-guide.md
@@ -56,5 +56,5 @@ la raíz y en [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 | **Crear una actividad nueva (diseño + técnicas didácticas, de gamificación y neuromarketing)** | [`guia-crear-elementos.md`](guia-crear-elementos.md) |
 | Recorrer el catálogo de actividades | [`actividades.md`](actividades.md) |
 | Apoyar a una persona usuaria (familia/terapeuta) | [`equipo.md`](equipo.md) |
-| Añadir un idioma | [`I18N.md`](I18N.md) |
+| Añadir un idioma | [`i18n.md`](i18n.md) |
 | Entender los roles del proyecto y cómo se decide | [`roles.md`](roles.md) |
