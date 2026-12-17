@@ -1,76 +1,39 @@
 # CLAUDE.md — AI agent workflow
 
-## File index
-This file has the same structure in every app of the suite. Sections marked
-*fixed* keep their title, number and order, so an agent finds the same rule in
-the same place everywhere. Only the product slots (About this project, the A.1 source table, What this is, Commands and Architecture) and the last section, **Project-specific rules**, hold this app's own content. Every other section has the same text in every app of the suite.
-
-| Order | Section | Kind |
-|---|---|---|
-| 1 | CI/CD and browser tests | fixed |
-| 2 | About this project | product slot: identity in one sentence, pointers to SPEC and technical |
-| 3 | Other projects in the Apptonomia suite | fixed |
-| 4 | Responsive design contract | fixed |
-| 5 | Shared components: one definition (suite-wide) | fixed |
-| 6 | Block A — Workflow: A.1 canonical sources, Scripts layout (suite-wide), A.2 mandatory workflow, A.3 external operations, A.4 out of scope, A.5 after every change; the A.1 table is a product slot | fixed |
-| 7 | Block B — Suite-wide policies: B.1 to B.7 | fixed; the app adds only its own rules |
-| 8 | Project-specific rules | app only, always last |
-
-This file is the operational handbook for AI agents working in this
-repository. It is intentionally short and stable; anything that grows
-beyond a short rule belongs in the canonical sources listed in §A.1.
-
-The document is split in two blocks:
-
-- **Block A — Workflow** (§A.1 … §A.5): rules that govern *how* an
-  agent edits this repo (canonical sources, mandatory workflow,
-  external/destructive operations, scope of the file, triggers after every change).
-- **Block B — Suite-wide policies** (§B.1 … §B.7): inherited rules
-  from the Miralante metaproject that also apply here (service worker
-  cache, language policy, accessibility pointer to `spec.md`,
-  graphify, GEO/AEO/LLMO).
-
-If two sections disagree, the more specific one wins: per-project
-rules in Block A override the suite-wide rules in Block B for the
-project at hand, and a rule about a specific topic wins over a
-general one on the same block.
-
-## CI/CD and browser tests
-Use this repository's configured test commands. See the
-[project CI/CD guide](CI-CD.md)
-for the full test matrix, release steps, and Cloudflare deployment process.
-
 ## About this project
 Okeymoney is a static, dependency-free web app that teaches personal finance and everyday autonomy to people with intellectual or developmental disabilities. The full product definition (audience, accessibility rules, non-negotiable principles) is in [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)), and the architecture and data schema are in [`doc/en/technical.md`](doc/en/technical.md) (or [`doc/es/tecnico.md`](doc/es/tecnico.md)).
 
-## Other projects in the Apptonomia suite
+## File index
+This file is the working handbook for AI agents in this repository. Every app
+of the suite has the same sections in the same order, so an agent finds the
+same rule in the same place everywhere. Sections marked *fixed* have the same
+text in every app. The product slots (About this project, the source table in
+How to work here, What this is, Commands and Architecture) and the last
+section, **Project-specific rules**, hold this app's own content.
 
-This project is one of seven siblings. The rest of the suite (paths relative to this folder, all under `Miralante/`):
+| # | Section | What it holds | Kind |
+|---|---|---|---|
+| 1 | About this project | what the app is, in one sentence | product slot |
+| 2 | File index | this table and how the file is organised | fixed |
+| 3 | How to work here | canonical sources (A.1), mandatory steps (A.2), external and destructive operations (A.3), scope of this file (A.4) | fixed; the A.1 table is a product slot |
+| 4 | Scripts layout (suite-wide) | the scripts folder; Commands and Architecture | fixed; the content is a product slot |
+| 5 | CI/CD and browser tests | test commands and the release process | fixed |
+| 6 | After every change | the triggers to run before a change is reported as done, and development practices | fixed |
+| 7 | Suite-wide rules | inherited policies B.1 to B.7 (service worker, languages, accessibility, graphify, search visibility, stars, rewards) | fixed; the app adds only its own rules |
+| 8 | Responsive design contract | the layout standard | fixed |
+| 9 | Shared components: one definition (suite-wide) | where each shared component is defined | fixed |
+| 10 | Other projects in the Apptonomia suite | the seven siblings and their CLAUDE.md files | fixed |
+| 11 | Project-specific rules | this app's own rules | app only, always last |
 
-- **Apptonomia** — the metaproject root and the public landing at https://apptonomia.uk/, linking out to each sibling app. Folder: [`../apptonomia/`](../apptonomia/) · CLAUDE.md: [`../apptonomia/CLAUDE.md`](../apptonomia/CLAUDE.md)
-- **Calculia** — math and logical reasoning with short, visual activities. Folder: [`../calculia/`](../calculia/) · CLAUDE.md: [`../calculia/CLAUDE.md`](../calculia/CLAUDE.md)
-- **Ludia** — an extensible catalogue of eight games with rules, exercises and matches. Folder: [`../ludia/`](../ludia/) · CLAUDE.md: [`../ludia/CLAUDE.md`](../ludia/CLAUDE.md)
-- **Memofun** — study flashcards for autonomous review, one idea per card. Folder: [`../memofun/`](../memofun/) · CLAUDE.md: [`../memofun/CLAUDE.md`](../memofun/CLAUDE.md)
-- **Okeymoney** *(this project)* — personal finance and everyday financial autonomy, with a personal-finance simulator. Folder: [`../okeymoney/`](../okeymoney/) · CLAUDE.md: [`../okeymoney/CLAUDE.md`](../okeymoney/CLAUDE.md)
-- **Routime** — everyday activities to train mind and daily-life skills between sessions. Folder: [`../routime/`](../routime/) · CLAUDE.md: [`../routime/CLAUDE.md`](../routime/CLAUDE.md)
-- **Sinonimia** — easy-read dictionary of difficult words, with synonyms and ARASAAC pictograms. Folder: [`../sinonimia/`](../sinonimia/) · CLAUDE.md: [`../sinonimia/CLAUDE.md`](../sinonimia/CLAUDE.md)
-- **Teclatlon** — touch typing on the physical computer keyboard, finger by finger. Folder: [`../teclatlon/`](../teclatlon/) · CLAUDE.md: [`../teclatlon/CLAUDE.md`](../teclatlon/CLAUDE.md)
+The numbers A.1 to A.4 and B.1 to B.7 are kept, so existing references such as
+"§B.1" stay valid. This file is intentionally short and stable; anything that
+grows beyond a short rule belongs in the canonical sources listed in A.1.
 
-## Responsive design contract
-Follow the Apptonomia suite standard: real mobile viewport, fluid container
-padding, no horizontal overflow, and flexible grids that collapse to one
-column when cards no longer have comfortable reading width. Controls must
-fit the viewport, preserve usable touch targets, and avoid fixed heights or
-large empty vertical zones. Check 320px, 375px, 768px and desktop before
-shipping a layout change.
+If two rules disagree, the more specific one wins: a rule in Project-specific
+rules overrides a suite-wide rule for this app only, and a rule about one
+topic wins over a general one.
 
-## Shared components: one definition (suite-wide)
-The rule is defined once in [the Shared components section of the Apptonomia CLAUDE.md](../apptonomia/CLAUDE.md#shared-components-one-definition-suite-wide):
-a component used by two pages is defined once, in the app's shared stylesheet, and never copied into a page's own stylesheet.
-Each app names its own shared stylesheet, if it has one, in its Project-specific rules.
-
-## Block A — Workflow
-
+## How to work here
 ### A.1 Canonical sources
 
 The canonical source for each topic prevails on that topic. If two
@@ -91,41 +54,6 @@ location.
 #### What this is
 
 Okeymoney is a sibling of Apptonomia, Calculia and Teclatlon and inherits the suite's accessibility-first, no-pressure, easy-read design language. Its one non-obvious constraint is the shared data ledger (see Project-specific rules). The full product definition, audience and principles are in [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)), which is the source of truth, not this file.
-
-## Scripts layout (suite-wide)
-
-The layout of `scripts/` is defined once, in the [Scripts layout section of the Apptonomia CLAUDE.md](../apptonomia/CLAUDE.md#scripts-layout-suite-wide):
-the standard folders, the npm script names, what may stay at the root of `scripts/`, and how the canonical kit is synced.
-Change that section, not a copy here.
-
-#### Commands
-
-There is no app build step or runtime dependency. The root `package.json`
-contains development and CI test tooling only; the app remains static
-HTML/CSS/JS.
-
-- **Preview**: open `index.html` directly in a browser, or serve the
-  folder with any static server (e.g. `npx serve .`). Everything runs
-  client-side.
-- **Validate everything** (this repo's only "test" step, and what CI
-  runs on every PR via `.github/workflows/validate.yml`):
-  ```
-  node scripts/checks/check.js
-  ```
-  It checks JS syntax, es/en key parity between `strings.es.js` and
-  `strings.en.js` (root app and `legal/`), that every `sw.js` `FILES`
-  path exists on disk, and that `manifest.json` icons exist. Read the
-  script before changing the file layout — it encodes the invariants
-  that layout relies on.
-
-#### Architecture
-
-**See [`doc/en/technical.md`](doc/en/technical.md) for the full
-technical reference** — file-by-file breakdown, the `localStorage` data
-schema (one shared `okeymoney:data` ledger: `initialBalanceCents`,
-`movements[]`, `goals[]`, all amounts in integer cents), and the
-reusable amount-entry wizard component (`renderAmountStep` in `app.js`)
-that every flow asking for a price is built from.
 
 ### A.2 Mandatory workflow
 This repo may receive changes from the user and from several parallel
@@ -160,7 +88,7 @@ belongs to the in-flight work before adding new changes.
 
 #### A.2.3 Before finishing
 
-1. Always run `npm run lint` (and `npm run lint:markup`). The full list of triggers is in §A.5.1.
+1. Always run `npm run lint` (and `npm run lint:markup`). The full list of triggers is in the *After every change* section.
 2. If this project ships a service worker (see §B.1): bump `VERSION`
    in `sw.js` whenever a cached file changes, and add any new file to
    `FILES`. Run `node scripts/checks/check-version-bump.js` to verify the
@@ -176,9 +104,7 @@ belongs to the in-flight work before adding new changes.
    check).
 
 ### A.3 External and destructive operations
-- A deploy (even to a temporary Cloudflare Pages preview) is a
-  network operation: request explicit approval before running it.
-  Deploy commands are in the project's technical guide.
+- A push to `main` is a production deploy: Cloudflare Workers Builds publishes it automatically (see `CI-CD.md`). Ask for explicit approval before pushing. Never run `wrangler deploy` by hand.
 - Never publish, push, or open/close external resources without an
   explicit request or authorization.
 - Never delete or revert changes from the user or another session to
@@ -194,25 +120,64 @@ and stable.
 ---
 **Size and placement.** This file holds what an agent must know on every task: the project's identity, its commands, its non-negotiable rules and pointers to the canonical sources. A procedure, a content ruleset or a reference table longer than about 40 lines does not belong here. It moves to the project's technical or internal guide, in both languages, and this file keeps a pointer plus only the rules that must be seen before every action (for example a hard prohibition). Review the file when a section grows past that size.
 
-### A.5 After every change: triggers and development practices
+## Scripts layout (suite-wide)
+The layout of `scripts/` is defined once, in the [Scripts layout section of the Apptonomia CLAUDE.md](../apptonomia/CLAUDE.md#scripts-layout-suite-wide):
+the standard folders, the npm script names, what may stay at the root of `scripts/`, and how the canonical kit is synced.
+Change that section, not a copy here.
+
+#### Commands
+
+There is no app build step or runtime dependency. The root `package.json`
+contains development and CI test tooling only; the app remains static
+HTML/CSS/JS.
+
+- **Preview**: open `index.html` directly in a browser, or serve the
+  folder with any static server (e.g. `npx serve .`). Everything runs
+  client-side.
+- **Validate everything** (this repo's only "test" step, and what CI
+  runs on every PR via `.github/workflows/validate.yml`):
+  ```
+  node scripts/checks/check.js
+  ```
+  It checks JS syntax, es/en key parity between `strings.es.js` and
+  `strings.en.js` (root app and `legal/`), that every `sw.js` `FILES`
+  path exists on disk, and that `manifest.json` icons exist. Read the
+  script before changing the file layout — it encodes the invariants
+  that layout relies on.
+
+#### Architecture
+
+**See [`doc/en/technical.md`](doc/en/technical.md) for the full
+technical reference** — file-by-file breakdown, the `localStorage` data
+schema (one shared `okeymoney:data` ledger: `initialBalanceCents`,
+`movements[]`, `goals[]`, all amounts in integer cents), and the
+reusable amount-entry wizard component (`renderAmountStep` in `app.js`)
+that every flow asking for a price is built from.
+
+## CI/CD and browser tests
+Use this repository's configured test commands. See the
+[project CI/CD guide](CI-CD.md)
+for the full test matrix, release steps, and Cloudflare deployment process.
+
+## After every change
 Every change, however small, runs the triggers that match it before it is
 reported as done. Report only the checks you actually ran (§A.2.3).
 
-#### A.5.1 Triggers
+### Triggers
 
 | If the change… | Then, before reporting it done |
 |---|---|
 | touches any source file | run `npm run lint` and the tests that cover that file; read the diff once more |
 | changes a file listed in `sw.js` `FILES`, or adds one | bump `VERSION`, add the new shipped file to `FILES`, run `node scripts/checks/check-version-bump.js` (§B.1) |
 | changes user-visible text | change every supported locale in the same change and run the i18n check (§B.2); keep the easy-read and public-wording rules (§B.3) |
-| changes behaviour, a rule or the data format | update the canonical doc first (SPEC or technical, both languages), then the code; never write the rule into this file |
+| changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
 | adds, moves or renames a file, folder or script | update the links that point to it and the Scripts layout if a script moved |
 | changes a shared file copied from elsewhere (engines, shared components, checks) | edit the canonical source and run its sync script; never edit the copy by hand |
 | changes the data a derived file is built from | rebuild the derived files with their script and run the manifest check |
 | changes dependencies or server config (`package.json`, `wrangler`, `_headers`, `_redirects`) | run the lint and ask before any deploy (§A.3) |
 | is documentation only | check the links; no code gate is needed |
 
-#### A.5.2 Development practices
+### Development practices
 
 - **Naming.** Identifiers, comments and commit messages are in English
   (§B.2). Files and folders are lowercase kebab-case. A translated mirror keeps
@@ -234,7 +199,7 @@ reported as done. Report only the checks you actually ran (§A.2.3).
   variables and check `.gitignore` before adding a file.
 - **Push and deploy.** Push and deploy only with explicit approval (§A.3).
 
-## Block B — Suite-wide policies
+## Suite-wide rules
 > These rules apply to every app of the Miralante suite. The full
 > canonical version lives in the metaproject's
 > [`apptonomia/CLAUDE.md`](../apptonomia/CLAUDE.md) and
@@ -350,8 +315,32 @@ Every app follows the same general rewards policy; only what is rewarded and the
 - Saved only on the device, with the date of the first time.
 - Shared engine: `assets/js/achievements-engine.js` (`window.ApptonomiaAchievements`), a byte-identical copy of `apptonomia/scripts/suite/achievements-engine.js`. Keep the copies in sync with `node apptonomia/scripts/suite/sync-achievements-engine.js --apply`.
 
-## Project-specific rules
+## Responsive design contract
+Follow the Apptonomia suite standard: real mobile viewport, fluid container
+padding, no horizontal overflow, and flexible grids that collapse to one
+column when cards no longer have comfortable reading width. Controls must
+fit the viewport, preserve usable touch targets, and avoid fixed heights or
+large empty vertical zones. Check 320px, 375px, 768px and desktop before
+shipping a layout change.
 
+## Shared components: one definition (suite-wide)
+The rule is defined once in [the Shared components section of the Apptonomia CLAUDE.md](../apptonomia/CLAUDE.md#shared-components-one-definition-suite-wide):
+a component used by two pages is defined once, in the app's shared stylesheet, and never copied into a page's own stylesheet.
+Each app names its own shared stylesheet, if it has one, in its Project-specific rules.
+
+## Other projects in the Apptonomia suite
+This project is one of seven siblings. The rest of the suite (paths relative to this folder, all under `Miralante/`):
+
+- **Apptonomia** — the metaproject root and the public landing at https://apptonomia.uk/, linking out to each sibling app. Folder: [`../apptonomia/`](../apptonomia/) · CLAUDE.md: [`../apptonomia/CLAUDE.md`](../apptonomia/CLAUDE.md)
+- **Calculia** — math and logical reasoning with short, visual activities. Folder: [`../calculia/`](../calculia/) · CLAUDE.md: [`../calculia/CLAUDE.md`](../calculia/CLAUDE.md)
+- **Ludia** — an extensible catalogue of eight games with rules, exercises and matches. Folder: [`../ludia/`](../ludia/) · CLAUDE.md: [`../ludia/CLAUDE.md`](../ludia/CLAUDE.md)
+- **Memofun** — study flashcards for autonomous review, one idea per card. Folder: [`../memofun/`](../memofun/) · CLAUDE.md: [`../memofun/CLAUDE.md`](../memofun/CLAUDE.md)
+- **Okeymoney** *(this project)* — personal finance and everyday financial autonomy, with a personal-finance simulator. Folder: [`../okeymoney/`](../okeymoney/) · CLAUDE.md: [`../okeymoney/CLAUDE.md`](../okeymoney/CLAUDE.md)
+- **Routime** — everyday activities to train mind and daily-life skills between sessions. Folder: [`../routime/`](../routime/) · CLAUDE.md: [`../routime/CLAUDE.md`](../routime/CLAUDE.md)
+- **Sinonimia** — easy-read dictionary of difficult words, with synonyms and ARASAAC pictograms. Folder: [`../sinonimia/`](../sinonimia/) · CLAUDE.md: [`../sinonimia/CLAUDE.md`](../sinonimia/CLAUDE.md)
+- **Teclatlon** — touch typing on the physical computer keyboard, finger by finger. Folder: [`../teclatlon/`](../teclatlon/) · CLAUDE.md: [`../teclatlon/CLAUDE.md`](../teclatlon/CLAUDE.md)
+
+## Project-specific rules
 ### Other canonical sources (this app)
 
 | Topic | Canonical source |
@@ -360,7 +349,6 @@ Every app follows the same general rewards policy; only what is rewarded and the
 
 - **Data layer (one shared ledger).** Okeymoney follows Teclatlon's data layer: one shared `localStorage` ledger (`okeymoney:data` + `okeymoney:practiceWallet`) read and written by Mi dinero, Mis metas and Registrar un gasto in lock-step, so the balance, the goals and the practice wallet always stay coherent. Do not split that ledger, do not introduce a `site/` + `tools/<slug>/` shell like Apptonomia/Calculia, and do not let activities in `tools/<slug>/` read each other's storage — see `technical.md` §2 for why.
 - **Navigation model.** The navigation model follows Apptonomia in v2: the home screen is stratified into three large blocks — didactic learning, tests that reward Tokens, and euro simulations. The test block exposes the practice activities as a catalogue (three themed sections: Conceptos básicos / Vida cotidiana / Seguridad), while Mi dinero and Mis metas live as simulation cards on the same screen instead of separate tabs. This inversion of the v1 "one single-purpose app, not a catalog" rule is intentional and scoped to the navigation model — the data-layer rule above is untouched. The navigation model is defined in [`doc/en/spec.md`](doc/en/spec.md) §6 (mirror [`doc/es/spec.md`](doc/es/spec.md)), and the home blocks and themes in [`doc/en/technical.md`](doc/en/technical.md) §2.1–2.3. Read them before touching `index.html` or `app.js`.
-
 
 ### Shared components (this app)
 
