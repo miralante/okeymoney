@@ -1,4 +1,4 @@
-# Okeymoney 💰
+# <img src="assets/img/logo.svg" alt="" height="40"> Okeymoney
 
 > 🌐 **Otros idiomas:** [English](README.md)
 >

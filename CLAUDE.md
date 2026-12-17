@@ -41,37 +41,7 @@ Use this repository's configured test commands. See the
 for the full test matrix, release steps, and Cloudflare deployment process.
 
 ## About this project
-Okeymoney is a static, dependency-free web app that teaches personal
-finance and everyday autonomy to people with intellectual or
-developmental disabilities: a shared-state dashboard (balance), a
-savings-goals tracker, and a step-by-step "register an expense" wizard.
-See [`doc/en/SPEC.md`](doc/en/SPEC.md) (or [`doc/es/SPEC.md`](doc/es/SPEC.md))
-for the full product definition — audience, accessibility rules and
-non-negotiable principles — and
-[`doc/en/technical.md`](doc/en/technical.md) (or
-[`doc/es/tecnico.md`](doc/es/tecnico.md)) for architecture and the data
-schema.
-
-Okeymoney is a sibling of Apptonomia, Calculia and Teclatlon (same
-author, same accessibility-first static-PWA stack). The **data layer**
-follows Teclatlon: one shared `localStorage` ledger
-(`okeymoney:data` + `okeymoney:practiceWallet`) read and written by
-Mi dinero, Mis metas and Registrar un gasto in lock-step, so the
-balance, the goals and the practice wallet always stay coherent. Do
-not split that ledger, do not introduce a `site/` + `tools/<slug>/`
-shell like Apptonomia/Calculia, and do not let activities in
-`tools/<slug>/` read each other's storage — see `technical.md` §2 for
-why.
-
-The **navigation model**, however, follows Apptonomia in v2: the home
-screen is stratified into three large blocks — didactic learning, tests
-that reward Tokens, and euro simulations. The test block exposes the
-practice activities as a catalogue (three themed sections: Conceptos
-básicos / Vida cotidiana / Seguridad), while Mi dinero and Mis metas live
-as simulation cards on the same screen instead of separate tabs. This inversion of the v1
-"one single-purpose app, not a catalog" rule is intentional and
-scoped to the navigation model — the data-model rule above is
-untouched. The navigation model is defined in [`doc/en/SPEC.md`](doc/en/SPEC.md) §6 (mirror [`doc/es/SPEC.md`](doc/es/SPEC.md)), and the home blocks and themes in [`doc/en/technical.md`](doc/en/technical.md) §2.1–2.3. Read them before touching `index.html` or `app.js`.
+Okeymoney is a static, dependency-free web app that teaches personal finance and everyday autonomy to people with intellectual or developmental disabilities. The full product definition (audience, accessibility rules, non-negotiable principles) is in [`doc/en/SPEC.md`](doc/en/SPEC.md) (or [`doc/es/SPEC.md`](doc/es/SPEC.md)), and the architecture and data schema are in [`doc/en/technical.md`](doc/en/technical.md) (or [`doc/es/tecnico.md`](doc/es/tecnico.md)).
 
 ## Other projects in the Apptonomia suite
 
@@ -388,7 +358,9 @@ Every app follows the same general rewards policy; only what is rewarded and the
 |---|---|
 | Contents / TOC | [`doc/en/contents.md`](doc/en/contents.md) ↔ [`doc/es/contenidos.md`](doc/es/contenidos.md) |
 
-Rules that only this app has. Keep them short: a long procedure or ruleset moves to the technical or internal guide, in both languages (§A.4).
+- **Data layer (one shared ledger).** Okeymoney follows Teclatlon's data layer: one shared `localStorage` ledger (`okeymoney:data` + `okeymoney:practiceWallet`) read and written by Mi dinero, Mis metas and Registrar un gasto in lock-step, so the balance, the goals and the practice wallet always stay coherent. Do not split that ledger, do not introduce a `site/` + `tools/<slug>/` shell like Apptonomia/Calculia, and do not let activities in `tools/<slug>/` read each other's storage — see `technical.md` §2 for why.
+- **Navigation model.** The navigation model follows Apptonomia in v2: the home screen is stratified into three large blocks — didactic learning, tests that reward Tokens, and euro simulations. The test block exposes the practice activities as a catalogue (three themed sections: Conceptos básicos / Vida cotidiana / Seguridad), while Mi dinero and Mis metas live as simulation cards on the same screen instead of separate tabs. This inversion of the v1 "one single-purpose app, not a catalog" rule is intentional and scoped to the navigation model — the data-layer rule above is untouched. The navigation model is defined in [`doc/en/SPEC.md`](doc/en/SPEC.md) §6 (mirror [`doc/es/SPEC.md`](doc/es/SPEC.md)), and the home blocks and themes in [`doc/en/technical.md`](doc/en/technical.md) §2.1–2.3. Read them before touching `index.html` or `app.js`.
+
 
 ### Shared components (this app)
 

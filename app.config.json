@@ -16,7 +16,7 @@
   "themeColor": "#FAF7F2",
   "colorScheme": "light",
   "ogImageAsset": "og-image.svg",
-  "iconAsset": "assets/img/icono-euro.svg",
+  "iconAsset": "assets/img/logo.svg",
   "manifest": "manifest.json",
   "hasItemList": false,
   "dcCreator": "Okeymoney (parte de la suite Apptonomia)",

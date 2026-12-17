@@ -6,7 +6,7 @@
    When adding new files: add them to FILES and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'okeymoney-v297';
+var VERSION = 'okeymoney-v300';
 
 var FILES = [
   './tools/monthly-payments/',
@@ -67,7 +67,7 @@ var FILES = [
   './assets/js/locale-picker-config.js',
   './assets/js/sw-register.js',
   './assets/css/activities.css',
-  './assets/img/icono-euro.svg',
+  './assets/img/logo.svg',
 
   /* Activities live in tools/<slug>/. When adding a new activity, append
      its files here AND bump VERSION so installed PWAs get the new shell. */

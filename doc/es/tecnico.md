@@ -136,7 +136,7 @@ okeymoney/
 │   ├── js/feedback.js   #   window.App.feedback
 │   ├── js/money.js      #   window.App.money (monedas y billetes)
 │   ├── fonts/           #   woff2 alojados localmente (Atkinson Hyperlegible, Nunito)
-│   └── img/icono.svg    #   icono de la app
+│   └── img/logo.svg    #   icono de la app
 ├── legal/index.html     # Página de protección de datos (enlazada desde cada pantalla)
 ├── manifest.json        # PWA
 ├── sw.js                # Service worker: lista de caché + VERSION (§7)
@@ -717,7 +717,7 @@ la **plantilla**; las desviaciones se indican donde apliquen.
       <div class="suite-controls">
         <div id="locale-picker"></div>
       </div>
-      <img src="../assets/img/icono.svg" alt="" width="80" height="80"
+      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
       <p class="tagline" data-i18n="tagline">…</p>
@@ -901,7 +901,7 @@ var FILES = [
   './assets/js/tts.js',
   './assets/js/storage.js',
   './assets/js/feedback.js',
-  './assets/img/icono.svg'
+  './assets/img/logo.svg'
 ];
 ```
 

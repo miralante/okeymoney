@@ -1664,37 +1664,8 @@
     }
   }
 
-  /* ---------- Language selector ----------
-     Built from App.i18n.SUPPORTED so adding a locale (see doc/I18N.md §5)
-     only requires extending SUPPORTED + LABEL + FLAG in i18n.js and
-     creating the new strings.<locale>.js — no HTML edit. */
-  function renderLanguageSelector() {
-    var row = $('#langRow');
-    if (!row) return;
-    var active = App.i18n.locale();
-    row.innerHTML = '';
-    App.i18n.SUPPORTED.forEach(function (loc) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn-language';
-      btn.id = 'btnLang' + loc.toUpperCase();
-      btn.setAttribute('data-locale', loc);
-      btn.setAttribute('aria-pressed', String(active === loc));
-      btn.setAttribute('aria-label', App.i18n.LABEL[loc] || loc);
-      var fullLabel = document.createElement('span');
-      fullLabel.className = 'locale-full';
-      fullLabel.setAttribute('aria-hidden', 'true');
-      fullLabel.textContent = (App.i18n.FLAG[loc] || '') + ' ' + (App.i18n.LABEL[loc] || loc);
-      var shortLabel = document.createElement('span');
-      shortLabel.className = 'locale-short';
-      shortLabel.setAttribute('aria-hidden', 'true');
-      shortLabel.textContent = loc.toUpperCase();
-      btn.append(fullLabel, shortLabel);
-      btn.addEventListener('click', function () { App.i18n.setLocale(loc); });
-      row.appendChild(btn);
-    });
-  }
-  renderLanguageSelector();
+  /* The language selector is the shared locale-picker (assets/js/locale-picker.js),
+     mounted by the component itself. No app code renders language buttons. */
 
   /* ---------- Boot ---------- */
   App.i18n.apply();

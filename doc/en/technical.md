@@ -122,7 +122,7 @@ okeymoney/
 │   ├── js/feedback.js   #   window.App.feedback
 │   ├── js/money.js      #   window.App.money (coins/banknotes)
 │   ├── fonts/           #   self-hosted woff2 (Atkinson Hyperlegible, Nunito)
-│   └── img/icono.svg    #   app icon
+│   └── img/logo.svg    #   app icon
 ├── legal/index.html     # Data-protection page (linked from every screen)
 ├── manifest.json        # PWA
 ├── sw.js                # Service worker: cache list + VERSION (§7)
@@ -673,7 +673,7 @@ the **template**; deviations are called out where they apply.
       <div class="suite-controls">
         <div id="locale-picker"></div>
       </div>
-      <img src="../assets/img/icono.svg" alt="" width="80" height="80"
+      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
       <p class="tagline" data-i18n="tagline">…</p>
@@ -852,7 +852,7 @@ var FILES = [
   './assets/js/tts.js',
   './assets/js/storage.js',
   './assets/js/feedback.js',
-  './assets/img/icono.svg'
+  './assets/img/logo.svg'
 ];
 ```
 
