@@ -14,7 +14,7 @@
  * Another deploy: PROD_URL=https://... node scripts/checks/smoke-prod.js
  */
 
-const PROD_URL = (process.env.PROD_URL || 'https://okeymoney.miralante.workers.dev').replace(/\/$/, '');
+const PROD_URL = (process.env.PROD_URL || 'https://okeymoney.apptonomia.uk').replace(/\/$/, '');
 
 let failed = false;
 function ok(message) { console.log('✓ ' + message); }
