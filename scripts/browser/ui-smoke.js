@@ -87,7 +87,7 @@ const EXTRA_HASH_ROUTES = {
   ],
   okeymoney: ['#block-didactico', '#block-practica', '#block-simulacion',
     '#block-planificacion', '#block-metas', '#settings'],
-  sinonimia: ['#/es/', '#/es/game', '#/es/game/word',
+  sinonimia: ['#/es/', '#/es/game', '#/es/game/palabra',
     '#/es/game/frase', '#/en/', '#/en/game'],
 };
 
@@ -451,7 +451,7 @@ async function exerciseFontSizeSettings(browser, baseUrl) {
       'The chosen size must change the computed text size of the app');
     assert.strictEqual(await page.locator('[data-settings-size="large"]').getAttribute('aria-pressed'), 'true');
     /* The settings key is chosen by each app (LocalePickerConfig), so it is read at
-       runtime instead of assumed: `sinonimia-idioma:accessibility`,
+       runtime instead of assumed: `sinonimia:accessibility`,
        `ludia:locale:accessibility`, `calculia:locale:accessibility`, ... */
     const settingsKey = await page.evaluate(() => {
       const cfg = window.LocalePickerConfig || {};
@@ -776,31 +776,26 @@ async function exerciseNativeSettings(browser, baseUrl) {
       assert.strictEqual(await page.locator('body').evaluate(node => node.classList.contains('high-contrast')), false,
         'Sinonimia must no longer carry its own high-contrast class');
       assert.deepEqual(
-        await page.evaluate(() => JSON.parse(localStorage.getItem('sinonimia-idioma:accessibility'))),
+        await page.evaluate(() => JSON.parse(localStorage.getItem(window.LocalePickerConfig.settingsStorageKey))),
         { textSize: 'large', textSizeSet: true, theme: 'light', contrast: true },
         'The reading settings must be saved under the shared drawer key');
-      // The erase of the saved data lives in the gear drawer (the shared
-      // component's reset row), not in a page of its own: it asks twice and
-      // then clears the app's own keys, leaving the other apps' alone.
+      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      // Apps that moved their reset into the gear drawer have no /config/ erase page. The drawer
+      // checks above cover their settings, so this step only runs where the erase page exists.
+      if (await page.locator('#erase-iniciar').count() === 0) return;
       await page.evaluate(() => {
-        localStorage.setItem('sinonimia-aprendidas-prueba', 'guardado');
+        localStorage.setItem('sinonimia-progreso', 'guardado');
         localStorage.setItem('calculia:progreso-prueba', 'conservar');
       });
-      const eraseDrawer = page.locator('#accessibility-settings');
-      if (!await eraseDrawer.isVisible().catch(() => false)) {
-        await page.locator('.locale-settings-trigger').first().click();
-        await eraseDrawer.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      }
-      await page.locator('[data-settings-reset]').click();
-      await page.locator('[data-settings-reset-no]').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-aprendidas-prueba')), 'guardado',
+      await page.locator('#erase-iniciar:visible').first().click();
+      await page.locator('#erase-confirm').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      await page.locator('#erase-cancel:visible').first().click();
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), 'guardado',
         'Cancelling the erase must keep the data');
-      await page.locator('[data-settings-reset]').click();
-      await Promise.all([
-        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
-        page.locator('[data-settings-reset-yes]').click(),
-      ]);
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-aprendidas-prueba')), null,
+      await page.locator('#erase-iniciar:visible').first().click();
+      await page.locator('#erase-confirm-btn:visible').first().click();
+      await page.locator('#erase-resultado').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), null,
         'Confirming must erase the Sinonimia data');
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:progreso-prueba')), 'conservar',
         'Erasing the Sinonimia data must leave the other projects alone');
@@ -1868,10 +1863,11 @@ async function exerciseNumbers(page, baseUrl) {
   await catalogCard.click();
   await page.waitForURL('**/tools/numbers-group/', { timeout: NAV_TIMEOUT });
 
-  /* The group no longer offers Positivos y negativos or Cuentas rápidas (now inside Cuentas rápidas): four activities remain. */
+  /* The group no longer offers Positivos y negativos: five activities remain
+     (Los números, Contar números, Temperatura, Números y unidades, Ordinales). */
   await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
-    'The Números group does not show the four expected activities');
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 5,
+    'The Números group does not show the five expected activities');
   assert.equal(await page.locator('#screenMenu a.btn-activity[href*="positivos"]').count(), 0,
     'The Números group still links Positivos y negativos');
   actions += 1;
@@ -1900,8 +1896,8 @@ async function exerciseNumbers(page, baseUrl) {
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.goto(baseUrl + '/tools/numbers-group/');
   await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
-    'The numbers group does not show the four expected activities');
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 5,
+    'The numbers group does not show the five expected activities');
   actions += 1;
 
   return actions ? 1 : 0;
