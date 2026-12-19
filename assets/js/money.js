@@ -23,34 +23,28 @@
 
   App.i18n.register({
     money: {
-      major: 'euro',
-      majorPlural: 'euros',
-      minor: 'céntimos',
-      minorSingular: 'céntimo',
+      major: { one: 'euro', other: 'euros' },
+      minor: { one: 'céntimo', other: 'céntimos' },
       minorSymbol: 'c',
       and: 'y',
       symbol: '€'
     },
     practice: {
-      name: 'token',
-      plural: 'tokens',
+      name: { one: 'token', other: 'tokens' },
       sub: 'subtokens',
       symbol: '🔑'
     }
   }, 'es');
   App.i18n.register({
     money: {
-      major: 'euro',
-      majorPlural: 'euros',
-      minor: 'cents',
-      minorSingular: 'cent',
+      major: { one: 'euro', other: 'euros' },
+      minor: { one: 'cent', other: 'cents' },
       minorSymbol: '¢',
       and: 'and',
       symbol: '€'
     },
     practice: {
-      name: 'token',
-      plural: 'tokens',
+      name: { one: 'token', other: 'tokens' },
       sub: 'subtokens',
       symbol: '🔑'
     }
@@ -109,8 +103,7 @@
   function spokenPractice(cents) {
     var n = Math.floor(cents / 100);
     var c = cents % 100;
-    var nameKey = n === 1 ? 'practice.name' : 'practice.plural';
-    var nameText = n + ' ' + App.i18n.t(nameKey);
+    var nameText = n + ' ' + App.i18n.t('practice.name', { count: n });
     if (n && c) return nameText + ' ' + App.i18n.t('money.and') + ' ' + c + ' ' + App.i18n.t('practice.sub');
     if (n) return nameText;
     return c + ' ' + App.i18n.t('practice.sub');
@@ -119,10 +112,8 @@
   function spoken(cents) {
     var e = Math.floor(cents / 100);
     var c = cents % 100;
-    var majorKey = e === 1 ? 'money.major' : 'money.majorPlural';
-    var majorText = e + ' ' + App.i18n.t(majorKey);
-    var minorKey = c === 1 ? 'money.minorSingular' : 'money.minor';
-    var minorText = c + ' ' + App.i18n.t(minorKey);
+    var majorText = e + ' ' + App.i18n.t('money.major', { count: e });
+    var minorText = c + ' ' + App.i18n.t('money.minor', { count: c });
     if (e && c) return majorText + ' ' + App.i18n.t('money.and') + ' ' + minorText;
     if (e) return majorText;
     return minorText;
