@@ -27,10 +27,8 @@
   function describeDenomination(cents, count) {
     var info = App.money.info(cents);
     var isBanknote = info && /^money-n/.test(info.css);
-    var unitKey = isBanknote
-      ? (count === 1 ? 'banknote' : 'banknotes')
-      : (count === 1 ? 'coin' : 'coins');
-    return count + ' ' + App.i18n.t(unitKey) + ' ' +
+    var unitKey = isBanknote ? 'banknote' : 'coin';
+    return count + ' ' + App.i18n.t(unitKey, { count: count }) + ' ' +
       App.i18n.t(isBanknote ? 'banknoteOfValue' : 'coinOfValue') + ' ' +
       App.money.spoken(cents);
   }

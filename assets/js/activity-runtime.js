@@ -156,7 +156,7 @@
           var info = App.money.info(cents);
           var isBanknote = info && /^money-n/.test(info.css);
           var unitKey = isBanknote ? 'banknote' : 'coin';
-          label.textContent = '1 ' + App.i18n.t(unitKey) + ' ' +
+          label.textContent = '1 ' + App.i18n.t(unitKey, { count: 1 }) + ' ' +
             App.i18n.t(isBanknote ? 'banknoteOfValue' : 'coinOfValue') + ' ' +
             App.money.spoken(cents);
           item.appendChild(label);
