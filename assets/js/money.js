@@ -84,9 +84,9 @@
   }
 
   function label(cents) {
-    var sym = App.i18n.t('money.symbol') || '€';
+    var sym = App.i18n.has('money.symbol') ? App.i18n.t('money.symbol') : '€';
     if (cents >= 100) return sym + ' ' + (cents / 100);
-    return String(cents) + ' ' + (App.i18n.t('money.minorSymbol') || 'c');
+    return String(cents) + ' ' + (App.i18n.has('money.minorSymbol') ? App.i18n.t('money.minorSymbol') : 'c');
   }
 
   var DECIMAL_SEP = { es: ',', en: '.' };
@@ -94,7 +94,7 @@
   function format(cents) {
     var loc = App.i18n.locale();
     var sep = DECIMAL_SEP[loc] || DECIMAL_SEP[App.i18n.DEFAULT_LOCALE] || ',';
-    var sym = App.i18n.t('money.symbol') || '€';
+    var sym = App.i18n.has('money.symbol') ? App.i18n.t('money.symbol') : '€';
     var num = (cents / 100).toFixed(2).replace('.', sep);
     return num + ' ' + sym;
   }
@@ -102,7 +102,7 @@
   function formatPractice(cents) {
     var loc = App.i18n.locale();
     var sep = DECIMAL_SEP[loc] || DECIMAL_SEP[App.i18n.DEFAULT_LOCALE] || ',';
-    var symbol = (App.i18n.t('practice.symbol') || '🔑') + ' ';
+    var symbol = (App.i18n.has('practice.symbol') ? App.i18n.t('practice.symbol') : '🔑') + ' ';
     return symbol + (cents / 100).toFixed(2).replace('.', sep);
   }
 

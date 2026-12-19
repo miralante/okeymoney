@@ -580,18 +580,19 @@
 
       if (attemptsOnCurrent >= 2) {
         hint.hidden = false;
-        hint.textContent = current.hintKey ? App.i18n.t(current.hintKey) : (App.i18n.t('core.challenge.hint') || '');
+        hint.textContent = current.hintKey ? App.i18n.t(current.hintKey) : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : '');
         App.feedback.lockUntilAck([], feedback, function () {
           hint.textContent = typeof opts.explainAnswer === 'function'
             ? opts.explainAnswer(current)
-            : (App.i18n.t('core.challenge.hint') || '');
+            : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : '');
           offerContinue();
         });
       } else {
         hint.hidden = false;
         hint.textContent = current.hintKey
           ? App.i18n.t(current.hintKey)
-          : (App.i18n.t('core.challenge.hintSubtract') || App.i18n.t('core.challenge.hint') || '');
+          : (App.i18n.has('core.challenge.hintSubtract') ? App.i18n.t('core.challenge.hintSubtract')
+            : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : ''));
         App.feedback.lockUntilAck($$('#options .keypad-key'), feedback, function () {
           if (submitBtn) submitBtn.disabled = false;
         });
