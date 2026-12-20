@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -212,7 +212,11 @@ async function languageLocator(page, language) {
       await drawer.waitFor({ state: 'visible', timeout: 5000 });
     }
     const panel = page.locator('#locale-picker .locale-picker-panel');
-    if (!await panel.isVisible().catch(() => false)) await btn.click();
+    /* aria-expanded is the picker's own state (set on open and on close). A panel that is still
+       fading out reads as visible, so the button is pressed only when the picker is closed, and
+       the panel is awaited before its option is read. */
+    if (await btn.getAttribute('aria-expanded') !== 'true') await btn.click();
+    await panel.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
     return panel.locator('li[data-locale="' + language + '"]');
   }
   return page.locator([
@@ -244,6 +248,44 @@ async function languageIsActive(page, button, language) {
     (await button.getAttribute('class')) || '');
 }
 
+/* Waits up to 5 seconds for the picker to show the language: the page language, or the
+   option the picker marks as active. A click that changes the language may take effect a
+   little after it returns (the page reloads or repaints), so reading the state at once
+   can miss it. Returns whether the language was reached. */
+async function waitForLanguage(page, language) {
+  const deadline = Date.now() + 5000;
+  do {
+    const reached = await page.evaluate((loc) => {
+      if ((document.documentElement.lang || '').toLowerCase().startsWith(loc)) return true;
+      const option = document.querySelector('.locale-picker-panel li[data-locale="' + loc + '"]');
+      return !!option && option.getAttribute('aria-selected') === 'true';
+    }, language).catch(() => false);
+    if (reached) return true;
+    await page.waitForTimeout(100);
+  } while (Date.now() < deadline);
+  return false;
+}
+
+/* What the picker shows and what sits under the option, for the failure message: a click
+   can land on another element when the layout differs. */
+async function pickerState(page, language) {
+  return page.evaluate((loc) => {
+    const option = document.querySelector('.locale-picker-panel li[data-locale="' + loc + '"]');
+    let under = null;
+    if (option) {
+      const box = option.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      under = hit ? hit.tagName + (hit.id ? '#' + hit.id : '') + (typeof hit.className === 'string' && hit.className ? '.' + hit.className.trim().split(/\s+/).join('.') : '') : null;
+    }
+    return {
+      lang: document.documentElement.lang || '',
+      option: !!option,
+      selected: option ? option.getAttribute('aria-selected') : null,
+      under: under,
+    };
+  }, language).catch(error => ({ error: error.message.split('\n')[0] }));
+}
+
 /* Clicks a language option and waits for the app to settle. Returns
    false when the click could not be completed: some apps rebuild the
    picker while it is clicked (Sinonimia repaints live when the language changes:
@@ -251,7 +293,9 @@ async function languageIsActive(page, button, language) {
    element may never become stable. */
 async function clickLanguageOption(page, language) {
   const option = await languageLocator(page, language);
-  if (!await option.count() || !await option.isVisible().catch(() => false)) return false;
+  if (!await option.count()) return false;
+  await option.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+  if (!await option.isVisible().catch(() => false)) return false;
   try {
     await option.click({ timeout: 5000 });
   } catch (error) {
@@ -300,10 +344,14 @@ async function exerciseLanguages(page) {
         process.stdout.write('\n[sinonimia] NOTICE: the picker could not be clicked back to Español');
         return;
       }
-      const esAgain = await languageLocator(page, 'es');
-      const backToEs = await languageIsActive(page, esAgain, 'es');
+      /* The language may land a moment after the click (see waitForLanguage). */
+      const backToEs = await waitForLanguage(page, 'es')
+        || await languageIsActive(page, await languageLocator(page, 'es'), 'es');
       if (!backToEs) {
-        if (APP !== 'sinonimia') assert.ok(backToEs, 'The picker does not switch back to Español');
+        if (APP !== 'sinonimia') {
+          assert.fail('The picker does not switch back to Español: ' + JSON.stringify(await pickerState(page, 'es')));
+        }
+
         process.stdout.write('\n[sinonimia] NOTICE: the picker did not switch back to Español');
       }
     }
@@ -1177,11 +1225,10 @@ async function exerciseActivityApp(page) {
    check is the thing that was broken — that the start screen leaves a way in
    and that the round really produces questions. The Socratic hint of these
    three is not checked here: a wrong answer is not guaranteed to happen. */
-const SIMPLE_STARTS = {
-  '/tools/patterns/': { options: '#options .option-btn', accepted: 'correct' },
-  '/tools/odd-one-out/': { options: '#group .option-btn', accepted: 'correct' },
-  '/tools/stories/': { options: '#available .vineta', accepted: 'colocada' },
-};
+/* Patterns, odd-one-out and stories moved to the activity flow (a flow page has no
+   #screenStart, #btnStart or #screenTest), so the generic flow exercise covers them.
+   The map stays empty: exerciseSimpleStart() below only runs for a route listed here. */
+const SIMPLE_STARTS = {};
 
 async function exerciseSimpleStart(page, baseUrl, route) {
   const path = Object.keys(SIMPLE_STARTS).find(key => route.includes(key));
@@ -1322,8 +1369,10 @@ async function exerciseShapesOnce(page, baseUrl) {
     (await partCards.nth(1).innerText()).includes('juntan dos lados') &&
     (await partCards.nth(1).innerText()).includes('esquina'),
   'The second slide does not explain side, vertex and perimeter');
+  /* The perimeter is explained as the outline ("contorno") of the shape, or as going
+     round it ("dar la vuelta"): the copy was shortened, and the concept is the same. */
   assert.match((await partCards.nth(2).innerText()).toLowerCase(),
-    /dar la vuelta/,
+    /dar la vuelta|contorno/,
   'The perimeter definition does not explain that it is going round the edge');
   assert.ok(await partCards.nth(0).locator('.intro-side-mark').count() &&
     await partCards.nth(1).locator('.intro-corner-mark').count() &&
@@ -1386,7 +1435,8 @@ async function exerciseShapesOnce(page, baseUrl) {
   assert.deepEqual(await countCards.locator('h2').allInnerTexts(),
     ['Cuadrado', 'Rectángulo', 'Triángulo'],
   'The counting-squares slide does not present square, rectangle and triangle');
-  assert.match(await countCards.nth(2).innerText(), /mitad del cuadrado/,
+  /* The triangle is half the square cut by its diagonal: the copy says the two halves make a whole. */
+  assert.match(await countCards.nth(2).innerText(), /mitad del cuadrado|medios/,
     'The triangle does not say it covers half the square');
   await page.locator('#introNext').click();
   /* Areas by formula: each figure carries the words of its formula, and the
