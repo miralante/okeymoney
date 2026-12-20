@@ -1,6 +1,8 @@
 {
   "note": "Written by apptonomia/scripts/suite/lock-suite-docs.js --lock. Records the protected documents as reviewed. Do not edit by hand.",
   "docs": {
+    "404.html": "1b7cd64530ba8ba0c356b5ae9a364ab2bf0049de840df2b0ad6debf39155cf60",
+    "CI-CD.app.md": "fda40441b1126a5a4c6be2d9d74e6e30da292f5de0155bf0e3ed809af7b5553c",
     "CI-CD.md": "67212ae854d8d04ce27e2b8c8b51e93de193196282c4bb8b32743c9d10c72319",
     "CLAUDE.md": "cfab7a082e924af5040308313af7d6b87072b0c2569fc9ad1af749df933dfe4f",
     "CODE_OF_CONDUCT.es.md": "65c8fa18922d848470f6d77d4f089996c1bd81601252daa0a719702ffa2081ba",
