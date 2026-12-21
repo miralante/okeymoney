@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -369,6 +369,10 @@ async function exerciseUnsupportedBrowserLanguage(browser, baseUrl) {
     await page.addInitScript(() => localStorage.clear());
     await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
     await page.waitForSelector('#locale-picker', { state: 'attached', timeout: NAV_TIMEOUT });
+    /* The picker's button is built after the locale probes and the settings module load,
+       so the element can be attached while its text is still empty. Wait for the text. */
+    await page.waitForFunction(() => (document.querySelector('.locale-picker-current')?.textContent || '').trim() !== '',
+      null, { timeout: NAV_TIMEOUT });
     const result = await page.evaluate(() => ({
       htmlLocale: (document.documentElement.lang || '').slice(0, 2).toLowerCase(),
       pickerLocale: (document.querySelector('.locale-picker-current')?.textContent || '').trim(),
