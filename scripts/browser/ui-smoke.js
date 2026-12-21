@@ -509,6 +509,11 @@ async function exerciseFontSizeSettings(browser, baseUrl) {
     assert.strictEqual(saved.textSize, 'large', 'The chosen size must be saved');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
+    /* The saved choice is applied by the settings module, which loads after the first
+       paint (the picker discovers the locales and then loads the drawer). The trigger
+       is built right after that application, so waiting for it avoids reading the
+       size the page had before the saved choice was applied. */
+    await page.locator('.locale-settings-trigger').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     assert.strictEqual(await readScale(), 1.15,
       'The chosen size must stay applied after reloading the app');
     assert.strictEqual(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize)), fontSizeAfter,
