@@ -1081,7 +1081,7 @@ async function exerciseSinonimia(page, route) {
     await search.fill('a');
     // The app debounces the search, so wait for the result state instead of
     // sleeping a fixed time.
-    await page.waitForSelector('#word-list .card, #no-results:not([hidden])',
+    await page.waitForSelector('#word-list .card, #word-list .card-item, #no-results:not([hidden])',
       { state: 'attached', timeout: NAV_TIMEOUT })
       .catch(() => assert.fail('The Sinonimia search does not produce a visible state'));
     // A search with no match offers to look the text up elsewhere: two links
@@ -1109,7 +1109,7 @@ async function exerciseSinonimia(page, route) {
         'External links must be https, open in a new tab and carry noopener: ' + link.href);
     });
     await search.fill('a');
-    await page.waitForSelector('#word-list .card', { state: 'attached', timeout: NAV_TIMEOUT });
+    await page.waitForSelector('#word-list .card, #word-list .card-item', { state: 'attached', timeout: NAV_TIMEOUT });
     actions += 1;
     const filter = page.locator('.filter-btn').nth(1);
     if (await filter.isVisible().catch(() => false)) { await filter.click(); actions += 1; }
