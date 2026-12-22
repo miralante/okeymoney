@@ -1669,13 +1669,13 @@
 
   /* Language change without a reload: the picker has saved the new language. Repaint the
      static text, the home and the open wizard from the same state. */
-  window.LocalePicker = window.LocalePicker || {};
-  window.LocalePicker.onChange = function (locale) {
-    document.documentElement.lang = locale;
-    App.i18n.apply();
-    renderHome();
-    if (wizard) { syncActivityBlock(); renderWizard(); }
-  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(function () {
+      renderHome();
+      if (wizard) { syncActivityBlock(); renderWizard(); }
+    });
+  });
 
   /* ---------- Boot ---------- */
   App.i18n.apply();

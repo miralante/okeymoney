@@ -740,13 +740,13 @@
 
     /* Language change without a reload: the picker has saved the new language. Repaint the
        static text and redraw the view on screen from the same state (the case index is kept). */
-    window.LocalePicker = window.LocalePicker || {};
-    window.LocalePicker.onChange = function (locale) {
-      document.documentElement.lang = locale;
-      App.i18n.apply();
-      refreshWalletChip();
-      if (lastRender) lastRender();
-    };
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+      window.LocalePicker.repaint(function () {
+        refreshWalletChip();
+        if (lastRender) lastRender();
+      });
+    });
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', init);
