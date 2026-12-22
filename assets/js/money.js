@@ -83,21 +83,22 @@
     return String(cents) + ' ' + (App.i18n.has('money.minorSymbol') ? App.i18n.t('money.minorSymbol') : 'c');
   }
 
-  var DECIMAL_SEP = { es: ',', en: '.' };
+  /* The decimal separator of the active language, read from Intl: ',' in Spanish, '.' in English. */
+  function decimalSeparator() {
+    var parts = new Intl.NumberFormat(App.i18n.lang()).formatToParts(1.5);
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === 'decimal') return parts[i].value;
+    return ',';
+  }
 
   function format(cents) {
-    var loc = App.i18n.locale();
-    var sep = DECIMAL_SEP[loc] || DECIMAL_SEP[App.i18n.DEFAULT_LOCALE] || ',';
     var sym = App.i18n.has('money.symbol') ? App.i18n.t('money.symbol') : '€';
-    var num = (cents / 100).toFixed(2).replace('.', sep);
+    var num = (cents / 100).toFixed(2).replace('.', decimalSeparator());
     return num + ' ' + sym;
   }
 
   function formatPractice(cents) {
-    var loc = App.i18n.locale();
-    var sep = DECIMAL_SEP[loc] || DECIMAL_SEP[App.i18n.DEFAULT_LOCALE] || ',';
     var symbol = (App.i18n.has('practice.symbol') ? App.i18n.t('practice.symbol') : '🔑') + ' ';
-    return symbol + (cents / 100).toFixed(2).replace('.', sep);
+    return symbol + (cents / 100).toFixed(2).replace('.', decimalSeparator());
   }
 
   function spokenPractice(cents) {
