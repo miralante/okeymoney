@@ -70,6 +70,8 @@
     var totalAttempts = 0;
     var resolved = false;
     var answerLocked = false;
+    /* The view on screen (renderDidactic or renderCurrentCase), so a language change can redraw it. */
+    var lastRender = null;
 
     function focusScene() {
       var scene = $('#scene');
@@ -116,6 +118,7 @@
     }
 
     function renderDidactic() {
+      lastRender = renderDidactic;
       var escena = $('#scene');
       var options = $('#options');
       var btnReiniciar = $('#btnRestart');
@@ -312,6 +315,7 @@
     }
 
     function renderCurrentCase() {
+      lastRender = renderCurrentCase;
       answerLocked = false;
       var current = cases[currentIndex];
       var progress = $('#activityProgress');
@@ -616,6 +620,7 @@
     }
 
     function finishActivity() {
+      lastRender = null; /* the finish screen is built once; a language change only repaints the static text */
       resolved = true;
       var progress = $('#activityProgress');
       if (progress) progress.hidden = true;
@@ -732,6 +737,16 @@
       App.i18n.apply();
       renderDidactic();
     }
+
+    /* Language change without a reload: the picker has saved the new language. Repaint the
+       static text and redraw the view on screen from the same state (the case index is kept). */
+    window.LocalePicker = window.LocalePicker || {};
+    window.LocalePicker.onChange = function (locale) {
+      document.documentElement.lang = locale;
+      App.i18n.apply();
+      refreshWalletChip();
+      if (lastRender) lastRender();
+    };
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', init);

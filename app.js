@@ -1667,6 +1667,16 @@
   /* The language selector is the shared locale-picker (assets/js/locale-picker.js),
      mounted by the component itself. No app code renders language buttons. */
 
+  /* Language change without a reload: the picker has saved the new language. Repaint the
+     static text, the home and the open wizard from the same state. */
+  window.LocalePicker = window.LocalePicker || {};
+  window.LocalePicker.onChange = function (locale) {
+    document.documentElement.lang = locale;
+    App.i18n.apply();
+    renderHome();
+    if (wizard) { syncActivityBlock(); renderWizard(); }
+  };
+
   /* ---------- Boot ---------- */
   App.i18n.apply();
   renderHome();
