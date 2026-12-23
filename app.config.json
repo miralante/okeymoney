@@ -15,7 +15,7 @@
   "ogTagline": "Tu dinero en el día a día",
   "themeColor": "#FAF7F2",
   "colorScheme": "light",
-  "ogImageAsset": "og-image.svg",
+  "ogImageAsset": "og-image.png",
   "iconAsset": "assets/img/logo.svg",
   "manifest": "manifest.json",
   "hasItemList": false,
