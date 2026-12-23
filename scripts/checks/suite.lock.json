@@ -159,7 +159,7 @@
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",
       "from": "scripts/suite/i18n-core.js",
-      "id": "42efd7b90e65b34b7c531847c14ef5978f651b7e"
+      "id": "8be7326f4174965ecaf0a4229f541bcec55d82a7"
     },
     "assets/js/locale-picker.js": {
       "type": "copy",
@@ -192,7 +192,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "de0b0c4bc51e8a9d515db2e0515859686dc26463"
+      "id": "7b605be2a794ddb5300f2d1537f35dae19fe4689"
     },
     "doc/en/roles.md": {
       "type": "copy",
@@ -201,7 +201,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "672f6d1e9829d2de471c455c6b5cb2bd8066f841"
+      "id": "cf2415e4fe5284cbc380827a18fecec7c37f2697"
     },
     "doc/es/roles.md": {
       "type": "copy",
@@ -286,7 +286,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "8889c8e2a3938204c5c271511ad9452d4922fe71"
+      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
     },
     "scripts/checks/smoke-prod.js": {
       "type": "rendered",
