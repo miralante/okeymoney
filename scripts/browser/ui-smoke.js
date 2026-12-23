@@ -975,14 +975,28 @@ const APP_CONFIG = (function () {
   const file = path.join(__dirname, 'ui-smoke.app.js');
   return fs.existsSync(file) ? require(file)(HELPERS) : {};
 })();
+/* UI_SMOKE_SHARD="2/4" walks one part of the routes, so CI can run the parts at the same time. The routes are
+   dealt one by one: neighbours (the views of one page) take a similar time, so the parts come out even. The
+   settings checks are not tied to a route and run in the first part only. */
+function shardOf(text) {
+  if (!text) return { index: 1, total: 1 };
+  const match = /^(\d+)\/(\d+)$/.exec(text);
+  const shard = match && { index: Number(match[1]), total: Number(match[2]) };
+  assert.ok(shard && shard.index >= 1 && shard.index <= shard.total, 'UI_SMOKE_SHARD must be like 2/4, not ' + text);
+  return shard;
+}
+
 async function main() {
+  const shard = shardOf(process.env.UI_SMOKE_SHARD);
   const allRoutes = publicRoutes();
   const requestedRoutes = process.argv.slice(2);
-  const routes = requestedRoutes.length
+  const selected = requestedRoutes.length
     ? allRoutes.filter(route => requestedRoutes.includes(route) || requestedRoutes.some(request =>
       request !== '/' && route.includes(request)))
     : allRoutes;
-  assert.ok(routes.length, 'No public HTML routes were discovered');
+  assert.ok(selected.length, 'No public HTML routes were discovered');
+  const routes = selected.filter((route, i) => i % shard.total === shard.index - 1);
+  const withSettings = shard.index === 1;
   const server = await startServer();
   const address = server.address();
   const baseUrl = 'http://127.0.0.1:' + address.port;
@@ -990,23 +1004,27 @@ async function main() {
   const failures = [];
   let tested = 0, controls = 0, journeys = 0;
   try {
-    if (APP_CONFIG.ownSoundSettings) {
+    if (!withSettings) {
+      process.stdout.write('\n[' + APP + '] settings covered by part 1');
+    } else if (APP_CONFIG.ownSoundSettings) {
       process.stdout.write('\n[' + APP + '] app-specific sound settings covered below');
     } else {
       await exerciseSoundSettings(browser, baseUrl);
       process.stdout.write('\n[' + APP + '] sound settings OK');
     }
-    await exerciseFontSizeSettings(browser, baseUrl);
-    process.stdout.write('\n[' + APP + '] font-size settings OK');
-    await exerciseAppearanceSettings(browser, baseUrl);
-    process.stdout.write('\n[' + APP + '] theme/contrast/language settings OK');
-    await exerciseNativeSettings(browser, baseUrl);
-    process.stdout.write('\n[' + APP + '] native settings OK');
-    if (process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
+    if (withSettings) {
+      await exerciseFontSizeSettings(browser, baseUrl);
+      process.stdout.write('\n[' + APP + '] font-size settings OK');
+      await exerciseAppearanceSettings(browser, baseUrl);
+      process.stdout.write('\n[' + APP + '] theme/contrast/language settings OK');
+      await exerciseNativeSettings(browser, baseUrl);
+      process.stdout.write('\n[' + APP + '] native settings OK');
+    }
+    if (withSettings && process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
       await exerciseUnsupportedBrowserLanguage(browser, baseUrl);
       process.stdout.write('\n[' + APP + '] fr-FR fallback OK');
     }
-    if (APP_CONFIG.aboutPage && process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
+    if (withSettings && APP_CONFIG.aboutPage && process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
       await APP_CONFIG.aboutPage(browser, baseUrl);
       process.stdout.write('\n[' + APP + '] ' + (APP_CONFIG.aboutLabel || 'about page') + ' OK');
     }
