@@ -25,3 +25,4 @@ directory = "."
 # minimal (meta refresh + a single "Volver al inicio" link) because
 # the SPA's real entry point is index.html and any branded shell would
 # be duplicate chrome.
+not_found_handling = "404-page"
