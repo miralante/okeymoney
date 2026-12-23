@@ -11,10 +11,11 @@
     "test:crawl": "node scripts/browser/ui-smoke.js",
     "test:sw": "node scripts/checks/smoke-sw.js",
     "test:sw-redirects": "node scripts/browser/check-sw-redirects.js",
-    "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
+    "test:contrast": "node scripts/browser/contrast/measure.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "wrangler": "4.177.0",
     "playwright": "^1.63.0"
   }
 }
