@@ -653,7 +653,15 @@ async function clickFirstVisible(page, selector) {
     const locator = locators.nth(i);
     if (!await locator.isVisible().catch(() => false)) continue;
     if (!await locator.isEnabled().catch(() => true)) continue;
-    await locator.click({ timeout: 3000, force: true });
+    // The page may still be animating (see waitInsideViewport): let it stop, and try again before
+    // the control is reported.
+    await waitForMotion(page);
+    await waitInsideViewport(page, locator);
+    try {
+      await locator.click({ timeout: 3000, force: true });
+    } catch (error) {
+      if (!await clickControl(page, locator)) throw error;
+    }
     await page.waitForTimeout(SETTLE_MS);
     return true;
   }
