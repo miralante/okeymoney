@@ -387,7 +387,7 @@ fuente de verdad. `scripts/checks/check.js` falla si dos `strings.<locale>.js`
 del mismo scope (raíz, `legal/`) tienen conjuntos de claves distintos.
 Añadir un texto UI: añadir la clave en **todos** los `strings.<locale>.js`
 con la misma forma; añadir un idioma soportado: seguir la receta de 9
-pasos en `i18n.md` §5 (ampliar `SUPPORTED`, `BCP47`, `LABEL`, `FLAG` en
+pasos en `i18n.md` §9 (ampliar `SUPPORTED`, `BCP47`, `LABEL`, `FLAG` en
 `i18n.js`, el bloque `core`/`feedback`, `DECIMAL_SEP` en `money.js`, el
 nuevo `strings.<locale>.js`, el `FILES` de `sw.js`, y la lista de
 `<script>`).

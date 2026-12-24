@@ -364,7 +364,7 @@ mirror). The short version: one file per language
 `scripts/checks/check.js` fails if any two `strings.<locale>.js` files in the same
 scope (root, `legal/`) have different key sets. Adding a UI string: add
 the key to **every** `strings.<locale>.js` in the same shape; adding a
-new supported language: follow the 9-step recipe in `i18n.md` §5
+new supported language: follow the 9-step recipe in `i18n.md` §9
 (extending `SUPPORTED`, `BCP47`, `LABEL`, `FLAG` in `i18n.js`, the
 `core`/`feedback` block, `DECIMAL_SEP` in `money.js`, the new
 `strings.<locale>.js`, `sw.js` `FILES`, and the `<script>` tag list).
