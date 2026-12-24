@@ -74,7 +74,7 @@ Every app organises `scripts/` the same way, so a script that lives in one app c
 | `scripts/dev/` | local servers, git hooks and housekeeping |
 | `scripts/one-off/` | one-shot scripts, kept for the record |
 
-The npm script names are the contract (`npm run lint`, `npm run test:sw`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
+The npm script names are the contract (`npm run lint`, `npm run test:ui`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
 <!-- /fixed -->
 
 ### 4.3 File structure
@@ -123,14 +123,14 @@ The npm script names are the contract (`npm run lint`, `npm run test:sw`, and so
 <!-- fixed: suite-policies -->
 Each policy is summarised here. Its canonical text is in the source named. A rule in §5.6 overrides a policy here for this app only.
 
-- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to `FILES`. A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache contract". Check: `node scripts/checks/check-version-bump.js`.
+- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to its file list (`FILES`; `ARCHIVOS` in Routime). A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache and service worker". Check: `node scripts/checks/check-version-bump.js`.
 - **B.2 Language.** Code, comments and commit messages are in English. Every visible string exists in every supported locale (at least `es` and `en`), and no product change ships in one language only. Policy: `doc/en/i18n.md`.
-- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/spec.md` §3, and `apptonomia/doc/en/guia-de-cumplimiento.md`.
-- **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `doc/en/technical.md`.
+- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/spec.md`, and `apptonomia/doc/en/guia-de-cumplimiento.md` §1, §2 and §3.
+- **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `apptonomia/doc/en/technical.md` §3.
 - **B.5 GEO, AEO and LLMO.** Dublin Core meta tags, FAQPage JSON-LD and `llms.txt`, built from `app.config.json` by the apptonomia build scripts, with the AI-crawler allowlist in `robots.txt`. Canon: `apptonomia/doc/en/guia-de-cumplimiento.md` §7.
-- **B.6 Stars.** If the app shows stars, use the shared stars engine and never copy its logic. Canon: `apptonomia/CLAUDE.md`, §B.6.
+- **B.6 Stars.** If the app shows stars, use the shared stars engine and never copy its logic. Canon: `apptonomia/doc/en/spec.md` §2.6 (policy) and `apptonomia/doc/en/shared-blocks.md` (engine).
 - **B.7 Rewards.** One common policy: stars for completed activities and never subtracted; no timers, streaks, lives or comparison between people; each achievement announced once, neutrally. Canon: `apptonomia/doc/en/spec.md` §2.6.
-- **B.8 Layout.** Fluid containers, no horizontal overflow, controls usable at 320, 375 and 768 px and on desktop. Canon: `apptonomia/CLAUDE.md`, "Responsive design contract".
+- **B.8 Layout.** Fluid containers, no horizontal overflow, controls usable at 320, 375 and 768 px and on desktop. Canon: `apptonomia/CLAUDE.md` §5.7.
 - **B.9 Shared components.** A component used by two pages is defined once, in the app's shared stylesheet, and never copied into a page's own stylesheet.
 - **B.10 Settings and data reset.** Settings and the data reset live in the header gear drawer, not on a separate page. Canon: `apptonomia/doc/en/crear-app.md`.
 <!-- /fixed -->
@@ -140,7 +140,7 @@ Each policy is summarised here. Its canonical text is in the source named. A rul
 - **Navigation model v2.** The home screen follows the v2 navigation model defined in [`doc/en/spec.md`](doc/en/spec.md) §6 and [`doc/en/technical.md`](doc/en/technical.md) §2.1–2.3. Read both before changing `index.html` or `app.js`.
 - **Contrast reference.** Okeymoney is the suite's WCAG contrast reference: `#F2F4F8` on `#161A21` is 14.6:1, and `#B7BDC9` on `#161A21` is 8.4:1. Measure new colour tokens the same way.
 - **Public wording.** Which audience terms may appear where is set by B.3 and the canonical spec. The literal phrase "WCAG AA minimum, AAA whenever possible" is also in the spec.
-- **Languages.** Every product string exists in `es` and `en`. Mirror a change in both before the PR; `check.js` enforces key parity, not translation quality.
+- **Languages.** Every product string exists in `es` and `en`. Mirror a change in both in the same change; `check.js` enforces key parity, not translation quality.
 - **Deploy.** A push to `main` only, published by Cloudflare Workers Builds, with approval first (§5.2).
 
 ## 6. Workflows
