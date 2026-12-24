@@ -45,9 +45,13 @@
 }
 
 /* The activity block is centred by the shared suite header (suite-chrome block).
-   This app only sets the space under the header row. */
-.activity .suite-chrome-header:has(> .suite-chrome-activity) {
-  margin-bottom: var(--espacio-7);
+   This app only sets the skin's variables for this part of the page: the space under the header
+   row and, since .activity changes --accent, the title and the bar painted with it. (A variable
+   of the skin takes the --accent of the whole page unless it is set again here.) */
+.activity {
+  --suite-header-space: var(--espacio-7);
+  --suite-title-color: var(--accent);
+  --suite-progress-fill: var(--accent);
 }
 
 
