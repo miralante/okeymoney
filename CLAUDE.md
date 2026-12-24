@@ -5,12 +5,20 @@ This is the working handbook for AI agents in this repository. It holds what eve
 Blocks marked `fixed` have the same text in every app of the suite and are checked against the template. Everything else (the sections marked `slot`) holds this app's own content.
 
 ## 1. Overview
-Okeymoney is a static, dependency-free web app that teaches personal finance and everyday financial autonomy to people with intellectual or developmental disabilities, with a personal-finance simulator. It is one of the seven siblings of the Apptonomia suite. The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+Okeymoney is a static, dependency-free web app that teaches personal finance and everyday financial autonomy to people with intellectual or developmental disabilities, with a personal-finance simulator. It is one of the seven siblings of the Apptonomia suite.
+
+<!-- fixed: product-source -->
+The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+<!-- /fixed -->
 
 ## 2. Context
 
 ### 2.1 Stack
-Static HTML, CSS and vanilla JavaScript, with no build step and no runtime dependency. A service worker (`sw.js`) serves the app. Languages: Spanish (`es`), the source of the content, and English (`en`). Tests: the `npm run test:*` scripts in §7. Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- fixed: stack -->
+- Static HTML, CSS and vanilla JavaScript, with no build step and no runtime dependency. The root `package.json` holds development and test tooling only.
+- Languages: Spanish (`es`), the source of the content, and English (`en`), the default and the fallback.
+- Tests: Node checks and Playwright (§7). Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- /fixed -->
 
 ### 2.2 Sibling apps
 <!-- fixed: sibling-apps -->
@@ -54,12 +62,8 @@ The Miralante suite has eight apps. Paths are relative to this folder.
 Interface (`index.html`, `app.js`, including `renderAmountStep`, the amount-entry step) → one shared ledger in `localStorage` (`okeymoney:data` and `okeymoney:practiceWallet`, amounts in integer cents) → shared stylesheets (`assets/css/`) and shared core (`assets/js/`, for example `money.js`, `wallet.js`, `storage.js`) → service worker (`sw.js`). The architecture and the data schema are in [`doc/en/technical.md`](doc/en/technical.md).
 
 ### 4.2 Folder structure
-- `assets/css/`: the shared stylesheets, including `components.css` and `tokens.css`.
-- `assets/js/`: the shared scripts, including the money, wallet, storage, feedback, activity-runtime and stars and achievements engines.
+- `assets/css/` includes `components.css` and `tokens.css`; `assets/js/` includes the money, wallet, storage, feedback, activity-runtime and stars and achievements engines.
 - `tools/<slug>/`: one folder per practice activity.
-- `about/`, `legal/`: information pages.
-- `doc/`: canonical documents.
-- `scripts/`: checks and helpers in the standard folders (§4.2.1).
 
 #### 4.2.1 Scripts folder
 <!-- fixed: scripts-folder -->
@@ -77,11 +81,29 @@ Every app organises `scripts/` the same way, so a script that lives in one app c
 The npm script names are the contract (`npm run lint`, `npm run test:ui`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
 <!-- /fixed -->
 
+#### 4.2.2 Common folders and files
+<!-- fixed: common-layout -->
+Every app has these, for the same purpose.
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `404.html` | the entry page and the error page |
+| `about/`, `legal/` | the information pages |
+| `celebration/` | the shared celebration page, rendered from the suite's original; never edit it by hand |
+| `assets/js/`, `assets/css/`, `assets/fonts/`, `assets/img/` | scripts, styles, fonts and images: the suite's shared copies and the app's own files |
+| `doc/en/`, `doc/es/` | the canonical documents, in both languages |
+| `tests/` | the Playwright tests |
+| `app.config.json` | the app's identity and SEO data, read by the build scripts |
+| `robots.txt`, `sitemap.xml`, `_headers`, `wrangler.toml` | crawler, server and deploy configuration |
+| `scripts/checks/check.js` | the app's structural gate; read it before changing the file layout |
+| `scripts/checks/suite.lock.json` | the file lock's record; never edit it by hand |
+
+Every app except Apptonomia is also installable and works offline: `manifest.json` describes it, and `sw.js` is its service worker, whose `VERSION` and file list are the cache contract (B.1).
+<!-- /fixed -->
+
 ### 4.3 File structure
 - `index.html`, `app.js`, `styles.css`: the app.
 - `assets/js/money.js`, `assets/js/wallet.js`: the shared money and wallet modules.
-- `sw.js`: the service worker; `FILES` and the `VERSION` literal.
-- `scripts/checks/check.js`: the validate script.
 - `strings.en.js`, `strings.es.js`: UI copy.
 
 ## 5. Rules
