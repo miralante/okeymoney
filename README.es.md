@@ -30,7 +30,7 @@ de la persona usuaria.
 Okeymoney es un **entrenador de finanzas personales y autonomía cotidiana**. La pantalla de
 inicio muestra un saldo compartido (ahorros, metas, gastos). La persona usuaria registra un
 gasto con un asistente paso a paso y practica con actividades, sin tocar nunca una cuenta
-bancaria real. La definición del producto está en [`doc/es/spec.md`](doc/es/spec.md).
+bancaria real. La definición del producto está en [`doc/es/producto.md`](doc/es/producto.md).
 
 Okeymoney es una de las siete apps de la suite **Miralante**; ver
 [🌐 La suite Miralante](#-la-suite-miralante--proyectos-del-grupo) más abajo.
@@ -79,7 +79,10 @@ Empieza por este índice y abre el documento que responde a tu pregunta.
 
 | Quiero… | Leer |
 |---|---|
-| Entender qué es Okeymoney y por qué | [`doc/es/spec.md`](doc/es/spec.md) |
+| Conocer los principios generales de la suite | [`doc/es/spec.md`](doc/es/spec.md) |
+| Entender qué es Okeymoney y para quién es | [`doc/es/producto.md`](doc/es/producto.md) |
+| Ver el diseño y la interfaz | [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Saber quién hace qué | [`doc/es/roles.md`](doc/es/roles.md) |
 | Ver la arquitectura y el esquema de datos | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Ver todas las actividades de práctica | [`doc/es/actividades.md`](doc/es/actividades.md) |

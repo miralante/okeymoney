@@ -1,8 +1,8 @@
 # Guía para crear actividades
 
 > **Cómo diseñar y construir una actividad nueva en Okeymoney,
-> aplicando las reglas de producto de [`spec.md`](spec.md) §3, las
-> reglas de accesibilidad de [`tecnico.md`](tecnico.md) §5, la receta
+> aplicando las reglas de producto de [`spec.md`](spec.md) §2, las
+> reglas de accesibilidad de [`accesibilidad.md`](accesibilidad.md) §4, la receta
 > técnica de §9, y un conjunto de técnicas **didácticas**, de
 > **gamificación**, de **persuasión** y de **neuromarketing**
 > adaptadas a la audiencia del proyecto.**
@@ -71,7 +71,7 @@ está haciendo la transacción.
 
 Esta es la regla más importante del producto. **No existe ningún
 escenario en el que una entrada incorrecta reste saldo, estrellas,
-progreso o consecución de objetivo** (ver [`spec.md`](spec.md) §3.1).
+progreso o consecución de objetivo** (ver [`spec.md`](spec.md) §2.1).
 Cualquier actividad nueva que introduzca un "castigo monetario por
 equivocarse" rompe el proyecto y debe rediseñarse.
 
@@ -104,14 +104,14 @@ esa sección antes de escribir ningún código.**
 ## 4. Lista de comprobación antes de abrir un PR
 
 - [ ] Carpeta creada en `tools/<slug>/` con la anatomía estándar
-      descrita en [`tecnico.md`](tecnico.md) §5.
+      descrita en [`accesibilidad.md`](accesibilidad.md) §4.
 - [ ] Actividad reutiliza el runtime compartido cuando aplica.
 - [ ] El caso usa uno de los tres agentes básicos (sin emojis
       ad-hoc).
 - [ ] Importes introducidos como céntimos internamente; formateados
       con `I18N.formatCurrency`.
 - [ ] Ningún error resta saldo, estrellas ni objetivo — ver
-      [`spec.md`](spec.md) §3.1.
+      [`spec.md`](spec.md) §2.1.
 - [ ] Cadenas añadidas en AMBOS `tools/<slug>/strings.es.js` **y**
       `tools/<slug>/strings.en.js` con las mismas claves.
 - [ ] Niveles (1, 2, 3) configurados con dificultad progresiva.
@@ -129,7 +129,7 @@ esa sección antes de escribir ningún código.**
 - Guía pedagógica canónica (Apptonomia):
   [guia-crear-elementos.md](https://github.com/miralante/apptonomia/blob/main/doc/es/guia-crear-elementos.md).
 - Referencia del recorrido de aprendizaje y del diseño de producto:
-  [`spec.md`](spec.md) §7.4 y §11–12.
-- Receta técnica: [`tecnico.md`](tecnico.md) §9.
-- Reglas innegociables del producto: [`spec.md`](spec.md) §3.
+  [`producto.md`](producto.md) §4.4 y §9 y §8.
+- Receta técnica: [`tecnico.md`](tecnico.md) §10.5.
+- Reglas innegociables del producto: [`spec.md`](spec.md) §2.
 - Catálogo de actividades: [`actividades.md`](actividades.md).

@@ -5,7 +5,7 @@
 > that practise it (see `DATA.learningPath` in `data.js`). The home separates
 > situations, actions with money and ideas for caring for it into three large
 > parts (see
-> [`spec.md`](spec.md) §7): *Conceptos básicos* (2
+> [`product.md`](product.md) §4): *Conceptos básicos* (2
 > activities, the educational core), *Vida cotidiana* (8 activities,
 > increasing difficulty, simulation and practice) and *Seguridad* (1
 > activity, shown last because it is the highest-stakes practical

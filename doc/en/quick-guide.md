@@ -44,7 +44,7 @@ The home shows **two steps**:
   related activity.
 - **2. Use it**: record your balance, income, spending and goals.
 
-The recommended order is in [`spec.md`](spec.md) §7.4 and
+The recommended order is in [`product.md`](product.md) §4.4 and
 [`activities.md`](activities.md).
 
 ## 3. Choosing a unit or activity
@@ -77,7 +77,7 @@ the price aloud). Tap the 🔊 button to replay. Okeymoney respects
 
 Correct → encouraging message and **okeys**; incorrect → an
 "encourage" message and an unlimited retry. There is **no negative
-balance change anywhere** — see [`spec.md`](spec.md) §3.1.
+balance change anywhere** — see [`spec.md`](spec.md) §2.1.
 
 ## 8. Earning okeys (tokens)
 
@@ -115,7 +115,7 @@ apply identically to Okeymoney.
 ## 13. More help
 
 - Product: [`spec.md`](spec.md).
-- Learning journey: [`spec.md`](spec.md) §7.4 and
+- Learning journey: [`product.md`](product.md) §4.4 and
   [`activities.md`](activities.md).
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue: [`activities.md`](activities.md).

@@ -4,7 +4,7 @@
 > La portada muestra primero las cinco unidades; dentro de cada una se
 > enlazan las actividades que ayudan a practicarla (ver `DATA.learningPath`
 > en `data.js`). La portada separa las situaciones, las acciones con dinero
-> y las ideas para cuidarlo en tres partes grandes (ver [`spec.md`](spec.md) §7):
+> y las ideas para cuidarlo en tres partes grandes (ver [`producto.md`](producto.md) §4):
 > *Conceptos básicos* (2 actividades, el núcleo educativo), *Vida
 > cotidiana* (8 actividades, de menor a mayor dificultad, simulación y
 > práctica) y *Seguridad* (1 actividad, la última porque es la

@@ -17,6 +17,9 @@ doc/
 │   ├── indice.md                ← Esta carpeta (punto de entrada, ES)
 │   ├── roles.md                 ← Roles del proyecto
 │   ├── spec.md
+│   ├── producto.md
+│   ├── diseno.md
+│   ├── accesibilidad.md
 │   ├── README.md                ← Introducción en lectura fácil (orientada a la audiencia)
 │   ├── tecnico.md
 │   ├── i18n.md
@@ -28,6 +31,9 @@ doc/
     ├── index.md                 ← Punto de entrada (EN)
     ├── roles.md
     ├── spec.md
+    ├── product.md
+    ├── design.md
+    ├── accessibility.md
     ├── technical.md
     ├── i18n.md
     ├── activities.md
@@ -48,8 +54,11 @@ la raíz y en [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 
 | Si quieres… | Empieza por |
 |---|---|
-| Entender qué es Okeymoney y para quién es | [`spec.md`](spec.md) |
-| 👤 Persona usuaria o familiar | [`README.md`](README.md) |
+| Conocer los principios generales de la suite | [`spec.md`](spec.md) |
+| Entender qué es Okeymoney y para quién es | [`producto.md`](producto.md) |
+| Ver el diseño y la interfaz | [`diseno.md`](diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`accesibilidad.md`](accesibilidad.md) |
+| 👤 Persona usuaria o familiar | [`readme.md`](readme.md) |
 | **Abrir la app y usarla (4 métodos: internet, ZIP, Python, Node)** | [`guia-rapida.md`](guia-rapida.md) |
 | Ver las actividades y prácticas disponibles | [`actividades.md`](actividades.md) |
 | Ver la arquitectura y recetas técnicas | [`tecnico.md`](tecnico.md) |

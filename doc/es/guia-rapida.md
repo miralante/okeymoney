@@ -46,7 +46,7 @@ La pantalla de inicio muestra **dos pasos**:
   una actividad relacionada.
 - **2. Úsalo**: registra tu saldo, tus ingresos, tus gastos y tus metas.
 
-El orden recomendado está en [`spec.md`](spec.md) §7.4 y
+El orden recomendado está en [`producto.md`](producto.md) §4.4 y
 [`actividades.md`](actividades.md).
 
 ## 3. Elegir una unidad o actividad
@@ -80,7 +80,7 @@ preferencia de audio de los ajustes.
 
 Acierto → mensaje de ánimo y **okeys**; error → mensaje de ánimo y
 reintento ilimitado. **No hay cambio negativo de saldo en ningún
-sitio** — ver [`spec.md`](spec.md) §3.1.
+sitio** — ver [`spec.md`](spec.md) §2.1.
 
 ## 8. Ganar fichas (okeys)
 
@@ -117,7 +117,7 @@ esos apartados aplican idénticamente a Okeymoney.
 ## 13. Más ayuda
 
 - Producto: [`spec.md`](spec.md).
-- Recorrido de aprendizaje: [`spec.md`](spec.md) §7.4 y
+- Recorrido de aprendizaje: [`producto.md`](producto.md) §4.4 y
   [`actividades.md`](actividades.md).
 - Arquitectura: [`tecnico.md`](tecnico.md).
 - Catálogo de actividades: [`actividades.md`](actividades.md).

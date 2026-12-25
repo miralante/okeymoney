@@ -37,7 +37,7 @@
 /* .option-btn Socratic state colours — distinct from the base .option-btn
    defined in activities.css because this activity plays a specific
    feedback animation on .encouraged (head-shake, banned for destructive
-   feedback by spec.md §3.1 but used here as gentle motion-cue only). */
+   feedback by spec.md §2.1 but used here as gentle motion-cue only). */
 .option-btn {
   min-height: var(--button-min);
   font-weight: var(--peso-medio);

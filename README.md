@@ -30,7 +30,7 @@ user's own device.
 Okeymoney is a **personal finance and everyday-autonomy trainer**. The home screen shows
 one shared balance (savings, goals, expenses). The user registers an expense through a
 step-by-step wizard and works through practice activities, all without ever touching a
-real bank account. The product definition is in [`doc/en/spec.md`](doc/en/spec.md).
+real bank account. The product definition is in [`doc/en/product.md`](doc/en/product.md).
 
 Okeymoney is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
 
@@ -78,7 +78,10 @@ Start from this index and open the document that answers your question.
 
 | I want to… | Read |
 |---|---|
-| Understand what Okeymoney is and why | [`doc/en/spec.md`](doc/en/spec.md) |
+| Learn the general principles of the suite | [`doc/en/spec.md`](doc/en/spec.md) |
+| Understand what Okeymoney is and who it is for | [`doc/en/product.md`](doc/en/product.md) |
+| See the design and the interface | [`doc/en/design.md`](doc/en/design.md) |
+| Learn the accessibility rules and who the user is | [`doc/en/accessibility.md`](doc/en/accessibility.md) |
 | Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
 | See the architecture and the data schema | [`doc/en/technical.md`](doc/en/technical.md) |
 | See every practice activity | [`doc/en/activities.md`](doc/en/activities.md) |

@@ -1,6 +1,6 @@
 # Contenidos detallados — Okeymoney
 
-> 🌐 **Otro idioma:** [English](../en/CONTENTS.md)
+> 🌐 **Otro idioma:** [English](../en/contents.md)
 
 Este documento es un **índice didáctico detallado** de Okeymoney.
 Amplía [`actividades.md`](actividades.md) y
@@ -173,7 +173,7 @@ La referencia completa está en
 ## 6. Restricciones y contenido prohibido
 
 Estas reglas se aplican a **toda** actividad y **nunca** se rompen
-(justificación completa en [`spec.md`](spec.md) §3 y en
+(justificación completa en [`spec.md`](spec.md) §2 y en
 [`guia-crear-elementos.md`](guia-crear-elementos.md) §2):
 
 - **Sin penalización de saldo por errores** — ninguna entrada
@@ -203,7 +203,7 @@ Estas reglas se aplican a **toda** actividad y **nunca** se rompen
 - Producto: [`spec.md`](spec.md).
 - Recorrido de aprendizaje: [`actividades.md`](actividades.md).
 - Navegación y bloques de la home:
-  [`spec.md`](spec.md) §6 y [`tecnico.md`](tecnico.md) §2.1–2.3.
+  [`diseno.md`](diseno.md) §1 y [`tecnico.md`](tecnico.md) §2.1–2.3.
 - Arquitectura: [`tecnico.md`](tecnico.md).
 - Catálogo de actividades (resumen): [`actividades.md`](actividades.md).
 - Guía pedagógica (larga):

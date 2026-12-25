@@ -1,8 +1,8 @@
 # Guide to creating activities
 
 > **How to design and build a new activity in Okeymoney, applying
-> the product rules in [`spec.md`](spec.md) §3, the accessibility
-> rules in [`technical.md`](technical.md) §5, the technical recipe in
+> the product rules in [`spec.md`](spec.md) §2, the accessibility
+> rules in [`accessibility.md`](accessibility.md) §4, the technical recipe in
 > §9, and a set of **didactic**, **gamification**, **persuasion** and
 > **neuromarketing** techniques adapted for the project's audience.**
 >
@@ -67,7 +67,7 @@ Each case names the agent it involves (e.g. "El bus", "La farmacia",
 
 This is the single most important rule for the product. There is
 **no scenario where a wrong entry subtracts from the balance,
-stars, progress or goal achievement** (see [`spec.md`](spec.md) §3.1).
+stars, progress or goal achievement** (see [`spec.md`](spec.md) §2.1).
 Any new activity that introduces a "money penalty for mistakes"
 breaks the project and must be redesigned.
 
@@ -99,13 +99,13 @@ that section before writing any code.**
 ## 4. Compliance checklist before opening a PR
 
 - [ ] Folder created under `tools/<slug>/` with the standard anatomy
-      described in [`technical.md`](technical.md) §5.
+      described in [`accessibility.md`](accessibility.md) §4.
 - [ ] Activity reuses the shared runtime where applicable.
 - [ ] Case uses one of the three basic agents (no ad-hoc emojis).
 - [ ] Amounts entered as cents internally; formatted with
       `I18N.formatCurrency`.
 - [ ] No mistake subtracts from the balance, stars or goal — see
-      [`spec.md`](spec.md) §3.1.
+      [`spec.md`](spec.md) §2.1.
 - [ ] Strings added to BOTH `tools/<slug>/strings.es.js` **and**
       `tools/<slug>/strings.en.js` with the same keys.
 - [ ] Levels (1, 2, 3) configured with progressive difficulty.
@@ -121,9 +121,9 @@ that section before writing any code.**
 
 - Canonical pedagogical guide (Apptonomia):
   [creating-elements-guide.md](https://github.com/miralante/apptonomia/blob/main/doc/en/creating-elements-guide.md).
-- Learning journey reference: [`spec.md`](spec.md) §7.4 and
+- Learning journey reference: [`product.md`](product.md) §4.4 and
   [`activities.md`](activities.md).
-- Product design rationale: [`spec.md`](spec.md) §7.4 and §11–12.
-- Technical recipe: [`technical.md`](technical.md) §9.
-- Product non-negotiables: [`spec.md`](spec.md) §3.
+- Product design rationale: [`product.md`](product.md) §4.4 and §9 and §8.
+- Technical recipe: [`technical.md`](technical.md) §10.5.
+- Product non-negotiables: [`spec.md`](spec.md) §2.
 - Activity catalogue: [`activities.md`](activities.md).

@@ -1,6 +1,6 @@
 # Detailed contents — Okeymoney
 
-> 🌐 **Other language:** [Español](../es/CONTENIDOS.md)
+> 🌐 **Other language:** [Español](../es/contenidos.md)
 
 This document is a **detailed didactic index** of Okeymoney. It
 expands on [`activities.md`](activities.md) and
@@ -171,7 +171,7 @@ The full reference is in [`activities.md`](activities.md).
 ## 6. Restrictions and forbidden content
 
 These rules apply to **every** activity and are **never** broken
-(full rationale in [`spec.md`](spec.md) §3 and
+(full rationale in [`spec.md`](spec.md) §2 and
 [`creating-elements-guide.md`](creating-elements-guide.md)
 §2):
 
@@ -200,7 +200,7 @@ These rules apply to **every** activity and are **never** broken
 
 - Product: [`spec.md`](spec.md).
 - Learning journey: [`activities.md`](activities.md).
-- Navigation and home blocks: [`spec.md`](spec.md) §6 and [`technical.md`](technical.md) §2.1–2.3.
+- Navigation and home blocks: [`design.md`](design.md) §1 and [`technical.md`](technical.md) §2.1–2.3.
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue (short): [`activities.md`](activities.md).
 - Pedagogical guide (long):

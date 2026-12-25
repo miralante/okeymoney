@@ -5,7 +5,7 @@
 
    The Practice wallet keeps its fictitious "Tokens" currency, regardless
    of locale (the practice plane is intentionally separated from the real
-   plane; see spec.md §3.6.b).
+   plane; see product.md §3).
 
    All amounts are ALWAYS in cents (integers): avoids floating-point
    errors. The catalog below lists the denominations that exist in either
