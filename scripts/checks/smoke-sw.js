@@ -29,8 +29,8 @@ async function main() {
   const sw = fs.readFileSync(SW_PATH, 'utf8');
   const version = sw.match(/VERSION\s*=\s*['"]([^'"]+)['"]/);
   assert.ok(version, 'sw.js debe declarar VERSION');
-  const filesBlock = sw.match(/(?:FILES|ARCHIVOS)\s*=\s*\[([\s\S]*?)\]/);
-  assert.ok(filesBlock, 'sw.js debe declarar FILES o ARCHIVOS');
+  const filesBlock = sw.match(/FILES\s*=\s*\[([\s\S]*?)\]/);
+  assert.ok(filesBlock, 'sw.js debe declarar FILES');
   const files = [...filesBlock[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
   assert.ok(files.length > 0, 'La lista de caché no puede estar vacía');
   for (const relative of files) {
