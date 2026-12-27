@@ -2,14 +2,11 @@
 (function () {
   'use strict';
   App.i18n.register({
+    docTitle: 'Tu dinero en el día a día',
+    partsNavAria: 'Ir a una parte',
     suiteBy: 'Una app de',
     title: 'Okeymoney',
     appName: 'Okeymoney',
-
-    core: {
-      chrome: { appName: 'Okeymoney' },
-      config: 'Configuración'
-    },
 
     agent: {
       persona: 'Persona',

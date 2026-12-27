@@ -24,6 +24,8 @@
      register() deep-merges over this table. */
   var DICT = {
     es: {
+      /* The hint of a case that gives none (activity-runtime.js). An activity can have its own. */
+      pistaSigue: 'Vuelve a leer la situación con calma.',
       core: {
         back: 'Volver',
         backStep: '← Volver',
@@ -73,6 +75,7 @@
       }
     },
     en: {
+      pistaSigue: 'Read the situation again, calmly.',
       core: {
         back: 'Back',
         backStep: '← Back',

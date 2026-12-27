@@ -26,6 +26,15 @@
     return d.getFullYear() + '-' + m + '-' + day;
   }
 
+  /** A stored 'YYYY-MM-DD' date in the words of the active language. The date is built in local
+      time: new Date('YYYY-MM-DD') is midnight UTC, the day before in the Americas. */
+  function formatDate(iso) {
+    var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!parts) return String(iso);
+    return new Intl.DateTimeFormat(App.i18n.lang(), { day: 'numeric', month: 'long', year: 'numeric' })
+      .format(new Date(+parts[1], parts[2] - 1, +parts[3]));
+  }
+
   /** true if the user prefers less animation. */
   function reducedMotion() {
     return window.matchMedia &&
@@ -49,6 +58,7 @@
     $: $,
     $$: $$,
     today: today,
+    formatDate: formatDate,
     reducedMotion: reducedMotion,
     uid: uid,
     escapeHtml: escapeHtml

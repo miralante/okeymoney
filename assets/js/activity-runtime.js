@@ -2,7 +2,8 @@
    Okeymoney — Activity runtime (shared core for tools/<slug>/)
    Exposes window.App.activity.run(opts), a generic Socratic loop used by
    every practice activity. Activities only need to provide:
-     - DATA.cases            — array of { id, sceneHtml: <html>,
+     - DATA.cases            — array of { id, sceneHtmlKey: <key of a text with markup>,
+                                 or sceneHtml: <html> when it holds no words,
                                  options: [...]
                                  or { paidCents, costCents, agentName } for
                                  sceneMode 'keypad' }
@@ -324,8 +325,9 @@
         var total = cases.length;
         progress.setAttribute('aria-valuemax', String(total));
         progress.setAttribute('aria-valuenow', String(currentIndex));
-        progress.setAttribute('aria-label', App.i18n.t('core.situationProgress')
-          .replace('{current}', String(currentIndex + 1)).replace('{total}', String(total)));
+        progress.setAttribute('aria-label', App.i18n.t('core.situationProgress', {
+          current: currentIndex + 1, total: total
+        }));
         progress.querySelector('.progress-fill').style.width = ((currentIndex / total) * 100) + '%';
       }
       var escena = $('#scene');
@@ -341,6 +343,7 @@
          HTML options in a single activity). */
       var sceneMode = current.sceneMode || opts.sceneMode || 'html';
       var sceneMarkup = current.sceneHtml || current.escenaHtml; /* backwards compat with pre-migration tools */
+      if (!sceneMarkup && current.sceneHtmlKey) sceneMarkup = '<p>' + App.i18n.t(current.sceneHtmlKey) + '</p>';
 
       /* The line under the header keeps the activity's general goal (objetivo); the
          concrete instruction of this case goes inside the activity, above the scene. */
@@ -662,7 +665,7 @@
       }
       refreshWalletChip();
       var transfer = document.createElement('p');
-      transfer.textContent = App.i18n.t(opts.transferKey || 'target');
+      transfer.textContent = App.i18n.t(opts.transferKey || 'objetivo');
       escena.appendChild(transfer);
       var back = document.querySelector('[data-suite-flow-block] .suite-chrome-menu');
       if (back) {

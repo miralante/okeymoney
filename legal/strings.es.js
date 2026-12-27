@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "indexAria": "Índice de esta página",
     "rightsLinkApp": "Ir a Okeymoney",
     "footerActivities": "Ir a las actividades",
     "pageTitle": "Protección de datos",

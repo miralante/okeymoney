@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Okeymoney — Shared visual money (multi-currency, locale-driven)
+   Okeymoney — Shared visual money (euros only, worded in the active language)
 
    Real wallet amounts always use euros; locale changes wording and decimal separators.
 
@@ -8,12 +8,12 @@
    plane; see product.md §3).
 
    All amounts are ALWAYS in cents (integers): avoids floating-point
-   errors. The catalog below lists the denominations that exist in either
-   currency; each currency exposes only the subset that makes sense for
-   it (e.g. € does not include 25¢, $ does not include 2€ or 20€).
+   errors. The catalog below lists the euro coins and notes; its `currencies`
+   field holds the languages that show each one, and today every language
+   shows them all.
 
-   CSS classes (.money-token, .coin, .note, .money-coin-5 … .money-note-50,
-   .money-coin-1-us … .money-note-100-us) live in assets/css/components.css.
+   CSS classes (.money-token, .money-c1cent … .money-c2, .money-n5 …
+   .money-n50) live in assets/css/components.css.
    Load after feedback.js, before strings.<locale>.js.
    ========================================================================== */
 (function () {

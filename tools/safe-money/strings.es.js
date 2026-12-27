@@ -55,10 +55,15 @@
     s6expl: 'En una compra entre particulares, queda en un lugar seguro. No envíes dinero por adelantado. Una oferta demasiado buena puede ser una estafa.',
 
     /* Generic */
-    pistaSigue: 'Vuelve a leer la situación con calma.',
     completado: '¡Muy bien! Ya sabes cuidar tu dinero.',
     reiniciar: 'Volver a hacerlo',
     fallo: 'Casi. Vuelve a leer la situación con calma.',
-    yaCompletada: 'Ya has hecho esta situación. Puedes volver a hacerla.'
+    yaCompletada: 'Ya has hecho esta situación. Puedes volver a hacerla.',
+    sm1scene: '📩 <strong>+50,00 €</strong><br>Bizum recibido<br>De: número desconocido',
+    sm2scene: '📤 Bizum enviado<br>Para: 612 345 678<br>Importe: 100,00 €',
+    sm3scene: '📩 SMS de "Banco"<br>"Verifica tu cuenta aquí:<br>🔗 bbanco-seguro.info"',
+    sm4scene: '📞 "Hola, soy de tu banco.<br>Necesito tus claves<br>para proteger tu cuenta."',
+    sm5scene: '📱 WhatsApp<br>"Soy tu primo. Estoy<br>en un problema. ¿Me<br>mandas 200 € ya?"',
+    sm6scene: '📱 Móvil nuevo, 200 €<br>(vale 600 € nuevo)<br>"Solo hoy. Adelanto<br>por Bizum y te lo envío."'
   }, 'es');
 })();

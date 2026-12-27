@@ -229,7 +229,9 @@
       var due = item.dueDate
         ? (item.dueDate < today
           ? '<small class="commitment-overdue">' + App.i18n.t('commitments.overdue') + '</small>'
-          : '<small>' + App.i18n.t('commitments.dueDate').replace('{date}', App.utils.escapeHtml(item.dueDate)) + '</small>')
+          : '<small>' + App.i18n.t('commitments.dueDate', {
+            date: App.utils.escapeHtml(App.utils.formatDate(item.dueDate))
+          }) + '</small>')
         : '';
       li.innerHTML = '<span><strong>' + App.utils.escapeHtml(item.name) + '</strong>' + due + '</span>' +
         '<b>' + App.money.format(item.amountCents) + '</b>';
@@ -259,20 +261,22 @@
       return;
     }
     var topCategory = Object.keys(byCategory).sort(function (a, b) { return byCategory[b] - byCategory[a]; })[0];
-    var summary = App.i18n.t('home.insightsSummary')
-      .replace('{income}', App.money.format(income))
-      .replace('{expenses}', App.money.format(expenses))
-      .replace('{saving}', App.money.format(saving));
+    var summary = App.i18n.t('home.insightsSummary', {
+      income: App.money.format(income), expenses: App.money.format(expenses),
+      saving: App.money.format(saving)
+    });
     wrap.innerHTML += '<p>' + summary + '</p>';
     if (topCategory) {
-      wrap.innerHTML += '<p class="insights-top">' + App.i18n.t('home.insightsTopCategory')
-        .replace('{category}', App.utils.escapeHtml(App.i18n.t('categories.' + topCategory)))
-        .replace('{amount}', App.money.format(byCategory[topCategory])) + '</p>';
+      wrap.innerHTML += '<p class="insights-top">' + App.i18n.t('home.insightsTopCategory', {
+        category: App.utils.escapeHtml(App.i18n.t('categories.' + topCategory)),
+        amount: App.money.format(byCategory[topCategory])
+      }) + '</p>';
     }
     if (state.commitments.length) {
       var planned = state.commitments.reduce(function (total, item) { return total + (item.amountCents || 0); }, 0);
-      wrap.innerHTML += '<p class="insights-top">' + App.i18n.t('home.insightsCommitments')
-        .replace('{amount}', App.money.format(planned)) + '</p>';
+      wrap.innerHTML += '<p class="insights-top">' + App.i18n.t('home.insightsCommitments', {
+        amount: App.money.format(planned)
+      }) + '</p>';
     }
   }
 
@@ -327,10 +331,10 @@
     if (plan) {
       var difference = plan.budgetCents - plan.priceCents;
       html += '<p class="statement-position"><strong>' + App.i18n.t('home.controlLastPlan') + '</strong> ' +
-        App.i18n.t('home.controlPlanDetail')
-          .replace('{budget}', App.money.format(plan.budgetCents))
-          .replace('{price}', App.money.format(plan.priceCents))
-          .replace('{difference}', App.money.format(difference)) + '</p>';
+        App.i18n.t('home.controlPlanDetail', {
+          budget: App.money.format(plan.budgetCents), price: App.money.format(plan.priceCents),
+          difference: App.money.format(difference)
+        }) + '</p>';
     }
     if (afterCommitments < 0) {
       html += '<p class="money-warning" role="status">' + App.i18n.t('home.controlWarning') + '</p>';
@@ -476,7 +480,7 @@
     var tests = DATA.activities.filter(function (activity) { return topic.activities.indexOf(activity.slug) !== -1 && activity.available; });
     var links = tests.map(function (activity) {
       var title = App.i18n.t('learn.activityTitle.' + activity.slug);
-      var label = App.i18n.t('blocks.path.activityLink').replace('{title}', title);
+      var label = App.i18n.t('blocks.path.activityLink', { title: title });
       var status = App.wallet.activityStatus(activity.slug);
       var stateGlyph = status && status.done ? '✓ ' : '';
       return '<a class="learning-unit__test-link" href="' + App.utils.escapeHtml(activity.href) + '">' +
@@ -537,7 +541,7 @@
     var progress = App.wallet.practiceProgress(DATA.activities);
     var next = DATA.activities.filter(function (activity) { return activity.slug === progress.nextSlug; })[0];
     wrap.innerHTML = '<h3>' + App.i18n.t('journey.progressTitle') + '</h3>' +
-      '<p>' + App.i18n.t('journey.progress').replace('{done}', progress.completed).replace('{total}', progress.total) + '</p>' +
+      '<p>' + App.i18n.t('journey.progress', { done: progress.completed, total: progress.total }) + '</p>' +
       '<progress max="' + progress.total + '" value="' + progress.completed + '" aria-label="' + App.i18n.t('journey.progressTitle') + '"></progress>' +
       '<p>' + App.i18n.t('journey.noPressure') + '</p>' +
       (next ? '<a class="btn" href="' + next.href + '">' + App.i18n.t('journey.next') + ': ' + App.utils.escapeHtml(App.i18n.t('learn.activityTitle.' + next.slug)) + '</a>' : '<p>✓ ' + App.i18n.t('journey.allDone') + '</p>');
@@ -577,7 +581,9 @@
       var done = activities.filter(function (activity) { var status = App.wallet.activityStatus(activity.slug); return status && status.done; }).length;
       var achievement = document.createElement('p');
       achievement.className = 'module-achievement';
-      achievement.textContent = done === activities.length ? '✓ ' + App.i18n.t('journey.moduleDone') : App.i18n.t('journey.progress').replace('{done}', done).replace('{total}', activities.length);
+      achievement.textContent = done === activities.length ? '✓ ' + App.i18n.t('journey.moduleDone') : App.i18n.t('journey.progress', {
+        done: done, total: activities.length
+      });
       section.appendChild(achievement);
       wrap.appendChild(section);
     });
@@ -629,7 +635,9 @@
         '<span class="pictogram" aria-hidden="true">' + lesson.icon + '</span>' +
         '<span class="topic-card__title" id="unidad-' + lesson.id + '-title">' + App.utils.escapeHtml(title) + '</span>' +
         '<span class="topic-card__detail">' + App.utils.escapeHtml(App.i18n.t('blocks.didactic.lessons.' + lesson.id + 'Detail')) + '</span>' +
-        (activities.length ? '<span class="topic-card__progress">' + App.utils.escapeHtml(App.i18n.t('blocks.didactic.activityProgress').replace('{done}', String(completed)).replace('{total}', String(activities.length))) + '</span>' : '') +
+        (activities.length ? '<span class="topic-card__progress">' + App.utils.escapeHtml(App.i18n.t('blocks.didactic.activityProgress', {
+          done: completed, total: activities.length
+        })) + '</span>' : '') +
         '<span class="topic-card__action">' + App.i18n.t('blocks.didactic.openLink') + ' →</span>';
       card.addEventListener('click', function () {
         openLessonId = lesson.id;
@@ -657,13 +665,13 @@
     var g = state.goals[0];
     var pct = g.targetCents > 0 ? Math.min(100, Math.round((g.savedCents / g.targetCents) * 100)) : 0;
     var extra = state.goals.length > 1
-      ? ' ' + App.i18n.t('home.moreGoals').replace('{n}', String(state.goals.length - 1))
+      ? ' ' + App.i18n.t('home.moreGoals', { n: state.goals.length - 1 })
       : '';
     detalle.textContent =
       g.icon + ' ' + App.utils.escapeHtml(g.name) + ' — ' +
-      App.i18n.t('goals.progressText')
-        .replace('{saved}', App.money.format(g.savedCents))
-        .replace('{target}', App.money.format(g.targetCents)) +
+      App.i18n.t('goals.progressText', {
+        saved: App.money.format(g.savedCents), target: App.money.format(g.targetCents)
+      }) +
       ' (' + pct + '%)' + extra;
     cta.textContent = '+ ' + App.i18n.t('goals.addButton').replace('+ ', '');
   }
@@ -725,9 +733,9 @@
         '<strong>' + App.utils.escapeHtml(g.name) + '</strong>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div>' +
         '<span class="progress-text">' + pct + '%</span></div>' +
-        '<span>' + App.i18n.t('goals.progressText')
-          .replace('{saved}', App.money.format(g.savedCents))
-          .replace('{target}', App.money.format(g.targetCents)) + '</span>';
+        '<span>' + App.i18n.t('goals.progressText', {
+          saved: App.money.format(g.savedCents), target: App.money.format(g.targetCents)
+        }) + '</span>';
       if (g.achieved) {
         var badge = document.createElement('p');
         badge.textContent = App.i18n.t('goals.achievedBadge');
@@ -909,7 +917,7 @@
   function renderExpenseStep3() {
     var category = categoryById(wizard.categoryId);
     var remainingCents = balanceCents() - wizard.amountCents;
-    var afterCopy = App.i18n.t('expense.afterExpense').replace('{balance}', App.money.format(remainingCents));
+    var afterCopy = App.i18n.t('expense.afterExpense', { balance: App.money.format(remainingCents) });
     var warning = remainingCents < 0
       ? '<p class="money-warning" role="status">' + App.i18n.t('expense.overBalance') + '</p>'
       : '';
@@ -937,7 +945,7 @@
         date: App.utils.today()
       });
       save();
-      var message = App.i18n.t('expense.savedWithBalance').replace('{balance}', App.money.format(balanceCents()));
+      var message = App.i18n.t('expense.savedWithBalance', { balance: App.money.format(balanceCents()) });
       App.feedback.celebrate(message, function () { closeWizard(); });
     });
   }
@@ -956,7 +964,7 @@
       onConfirm: function (cents) {
         setBalanceTo(cents);
         App.feedback.celebrate(
-          App.i18n.t('expense.balanceSavedWithValue').replace('{balance}', App.money.format(balanceCents())),
+          App.i18n.t('expense.balanceSavedWithValue', { balance: App.money.format(balanceCents()) }),
           function () { closeWizard(); }
         );
       }
@@ -1006,7 +1014,7 @@
         });
         save();
         App.feedback.celebrate(
-          App.i18n.t('income.savedWithBalance').replace('{balance}', App.money.format(balanceCents())),
+          App.i18n.t('income.savedWithBalance', { balance: App.money.format(balanceCents()) }),
           function () { closeWizard(); }
         );
       }
@@ -1101,11 +1109,10 @@
     var depreciableCents = scenario.priceCents - scenario.residualCents;
     var depreciationCents = Math.round(depreciableCents * scenario.elapsedMonths / scenario.lifeMonths);
     var expected = scenario.priceCents - depreciationCents;
-    var scene = App.i18n.t('blocks.simulation.depreciationScenarios.' + scenario.id + 'Scene')
-      .replace('{price}', App.money.format(scenario.priceCents))
-      .replace('{life}', String(scenario.lifeMonths))
-      .replace('{elapsed}', String(scenario.elapsedMonths))
-      .replace('{residual}', App.money.format(scenario.residualCents));
+    var scene = App.i18n.t('blocks.simulation.depreciationScenarios.' + scenario.id + 'Scene', {
+      price: App.money.format(scenario.priceCents), life: scenario.lifeMonths,
+      elapsed: scenario.elapsedMonths, residual: App.money.format(scenario.residualCents)
+    });
     renderAmountStep({
       titleKey: 'blocks.simulation.depreciationTitle',
       instructionKey: 'blocks.simulation.depreciationQuestion',
@@ -1138,9 +1145,9 @@
     var scenario = DATA.returnScenarios[wizard.index];
     var gain = Math.round(scenario.principalCents * scenario.rateBps / 10000);
     var rate = String(scenario.rateBps / 100);
-    var scene = App.i18n.t('blocks.simulation.returnScenarios.' + scenario.id + 'Scene')
-      .replace('{principal}', App.money.format(scenario.principalCents))
-      .replace('{rate}', rate);
+    var scene = App.i18n.t('blocks.simulation.returnScenarios.' + scenario.id + 'Scene', {
+      principal: App.money.format(scenario.principalCents), rate: rate
+    });
     renderAmountStep({
       titleKey: 'blocks.simulation.returnTitle',
       instructionKey: 'blocks.simulation.returnQuestion',
@@ -1282,7 +1289,7 @@
       '<h2>' + App.i18n.t(baseKey + 'Title') + '</h2>' +
       '<p>' + App.i18n.t(baseKey + 'Intro') + '</p>' +
       '<p class="practice-notice">' + App.i18n.t(practice ? 'journey.practiceNotice' : 'journey.recordNotice') + '</p>' +
-      '<p>' + App.i18n.t('journey.purchaseBudget').replace('{amount}', App.money.format(before)) + '</p>' +
+      '<p>' + App.i18n.t('journey.purchaseBudget', { amount: App.money.format(before) }) + '</p>' +
       '<div class="purchase-timeline" aria-label="' + App.utils.escapeHtml(App.i18n.t(baseKey + 'Title')) + '">' + timeline + '</div>' +
       '<div class="card simulation-scene center"><p><strong>' +
         App.i18n.t(baseKey + 'Scenarios.' + scenario.id) + '</strong></p>' +
@@ -1291,11 +1298,13 @@
       html += '<button type="button" class="btn" id="purchaseNext">' + App.i18n.t(baseKey + 'Next') + '</button>';
     } else {
       html += '<div class="card center"><p class="money-after">' +
-        App.i18n.t(baseKey + 'After').replace('{balance}', App.money.format(remaining)) + '</p>' +
+        App.i18n.t(baseKey + 'After', { balance: App.money.format(remaining) }) + '</p>' +
         (remaining < 0 ? '<p class="money-warning" role="status">' + App.i18n.t(baseKey + 'OverBalance') + '</p>' : '') +
         '</div>' +
         '<button type="button" class="btn" id="purchasePay">' +
-        App.i18n.t(practice ? 'journey.practicePay' : baseKey + 'Pay').replace('{amount}', App.money.format(scenario.priceCents)) + '</button>';
+        App.i18n.t(practice ? 'journey.practicePay' : baseKey + 'Pay', {
+          amount: App.money.format(scenario.priceCents)
+        }) + '</button>';
     }
     $('#screen-wizard').innerHTML = html;
     wireChrome(stage > 0 ? function () {
@@ -1314,7 +1323,10 @@
         $('#purchasePay').disabled = true;
         if (practice) {
           $('#screen-wizard').innerHTML = wizardChrome(1, 1, null) + '<h2>✓ ' + App.i18n.t('journey.practiceDone') + '</h2>' +
-            '<p>' + App.i18n.t('journey.receipt').replace('{before}', App.money.format(before)).replace('{cost}', App.money.format(scenario.priceCents)).replace('{after}', App.money.format(remaining)) + '</p>' +
+            '<p>' + App.i18n.t('journey.receipt', {
+              before: App.money.format(before), cost: App.money.format(scenario.priceCents),
+              after: App.money.format(remaining)
+            }) + '</p>' +
             '<p>' + App.i18n.t('journey.transfer') + '</p>' +
             '<button class="btn" id="purchaseAnother">' + App.i18n.t('journey.another') + '</button>';
           wireChrome(null);
@@ -1491,7 +1503,7 @@
           ? App.i18n.t('blocks.simulation.planOverBudget')
           : (overBalance
             ? App.i18n.t('blocks.simulation.planOverBalance')
-            : App.i18n.t('blocks.simulation.planRemaining').replace('{balance}', App.money.format(remaining)));
+            : App.i18n.t('blocks.simulation.planRemaining', { balance: App.money.format(remaining) }));
         result.innerHTML = '<p class="' + (over ? 'money-warning' : 'money-after') + '">' +
           planMessage +
           '</p>' +
@@ -1521,7 +1533,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option';
-      btn.setAttribute('aria-label', App.i18n.t('goals.iconLabel').replace('{n}', String(index + 1)));
+      btn.setAttribute('aria-label', App.i18n.t('goals.iconLabel', { n: index + 1 }));
       btn.setAttribute('aria-pressed', String(icon === wizard.icon));
       btn.innerHTML = '<span class="icon" aria-hidden="true">' + icon + '</span>';
       btn.addEventListener('click', function () {
@@ -1565,7 +1577,7 @@
         });
         save();
         App.feedback.celebrate(
-          App.i18n.t('goals.savedWithBalance').replace('{balance}', App.money.format(balanceCents())),
+          App.i18n.t('goals.savedWithBalance', { balance: App.money.format(balanceCents()) }),
           function () { closeWizard(); }
         );
       }
@@ -1585,7 +1597,7 @@
       maxCents: Math.max(balanceCents(), 0),
       maxHintKey: 'goals.overBalance',
       contextHtml: '<div class="card simulation-scene center"><p>' +
-        App.i18n.t('goals.availableBalance').replace('{balance}', App.money.format(Math.max(balanceCents(), 0))) + '</p></div>',
+        App.i18n.t('goals.availableBalance', { balance: App.money.format(Math.max(balanceCents(), 0)) }) + '</p></div>',
       onBack: null,
       validate: function (cents) { return cents <= Math.max(balanceCents(), 0); },
       invalidKey: 'goals.overBalance',
@@ -1604,7 +1616,7 @@
         if (goal.savedCents >= goal.targetCents) goal.achieved = true;
         save();
         App.feedback.celebrate(
-          App.i18n.t('goals.addedWithBalance').replace('{balance}', App.money.format(balanceCents())),
+          App.i18n.t('goals.addedWithBalance', { balance: App.money.format(balanceCents()) }),
           function () { closeWizard(); }
         );
       }

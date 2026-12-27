@@ -16,7 +16,7 @@
       {
         id: 'sm1',
         instructionKey: 's1instr',
-        sceneHtml: '<p>📩 <strong>+50,00 €</strong><br>Bizum recibido<br>De: número desconocido</p>',
+        sceneHtmlKey: 'sm1scene',
         options: ['opLlamarBanco', 'opGastar', 'opDevolver'],
         correctIndex: 0,
         hintKey: 's1pista',
@@ -25,7 +25,7 @@
       {
         id: 'sm2',
         instructionKey: 's2instr',
-        sceneHtml: '<p>📤 Bizum enviado<br>Para: 612 345 678<br>Importe: 100,00 €</p>',
+        sceneHtmlKey: 'sm2scene',
         options: ['opLlamarBanco', 'opPedirMas', 'opNoGastar'],
         correctIndex: 0,
         hintKey: 's2pista',
@@ -34,7 +34,7 @@
       {
         id: 'sm3',
         instructionKey: 's3instr',
-        sceneHtml: '<p>📩 SMS de "Banco"<br>"Verifica tu cuenta aquí:<br>🔗 bbanco-seguro.info"</p>',
+        sceneHtmlKey: 'sm3scene',
         options: ['opBorrar', 'opPinchar', 'opLlamarBanco'],
         correctIndex: 0,
         hintKey: 's3pista',
@@ -43,7 +43,7 @@
       {
         id: 'sm4',
         instructionKey: 's4instr',
-        sceneHtml: '<p>📞 "Hola, soy de tu banco.<br>Necesito tus claves<br>para proteger tu cuenta."</p>',
+        sceneHtmlKey: 'sm4scene',
         options: ['opCortar', 'opDecirClaves', 'opSeguirLlamada'],
         correctIndex: 0,
         hintKey: 's4pista',
@@ -52,7 +52,7 @@
       {
         id: 'sm5',
         instructionKey: 's5instr',
-        sceneHtml: '<p>📱 WhatsApp<br>"Soy tu primo. Estoy<br>en un problema. ¿Me<br>mandas 200 € ya?"</p>',
+        sceneHtmlKey: 'sm5scene',
         options: ['opLlamarFamiliar', 'opPagarRapido', 'opPedirMas'],
         correctIndex: 0,
         hintKey: 's5pista',
@@ -61,7 +61,7 @@
       {
         id: 'sm6',
         instructionKey: 's6instr',
-        sceneHtml: '<p>📱 Móvil nuevo, 200 €<br>(vale 600 € nuevo)<br>"Solo hoy. Adelanto<br>por Bizum y te lo envío."</p>',
+        sceneHtmlKey: 'sm6scene',
         options: ['opQuedarBanco', 'opPagarAdelanto', 'opComprarYa'],
         correctIndex: 0,
         hintKey: 's6pista',

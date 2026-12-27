@@ -50,10 +50,15 @@
     s5expl: 'It may not be your relative. Hang up and call them yourself on the number you already have.',
     s6expl: 'When buying from a person, meet in a safe place. Do not send money in advance. A deal that is too good may be a scam.',
 
-    pistaSigue: 'Read the situation again, calmly.',
     completado: 'Well done! You know how to look after your money.',
     reiniciar: 'Try it again',
     fallo: 'Almost. Read the situation again, calmly.',
-    yaCompletada: 'You have already tried this situation. You can try it again.'
+    yaCompletada: 'You have already tried this situation. You can try it again.',
+    sm1scene: '📩 <strong>+€50.00</strong><br>Bizum received<br>From: unknown number',
+    sm2scene: '📤 Bizum sent<br>To: 612 345 678<br>Amount: €100.00',
+    sm3scene: '📩 SMS from "Bank"<br>"Check your account here:<br>🔗 bbanco-seguro.info"',
+    sm4scene: '📞 "Hello, I am from your bank.<br>I need your passwords<br>to protect your account."',
+    sm5scene: '📱 WhatsApp<br>"I am your cousin. I am<br>in trouble. Can you<br>send me €200 now?"',
+    sm6scene: '📱 New mobile phone, €200<br>(it costs €600 new)<br>"Only today. Pay part of it<br>by Bizum and I will send it."'
   }, 'en');
 })();

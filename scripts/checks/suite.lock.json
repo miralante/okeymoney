@@ -129,7 +129,7 @@
     "assets/js/achievements-engine.js": {
       "type": "copy",
       "from": "scripts/suite/achievements-engine.js",
-      "id": "c3760998dc7911345c75ba731c3f32615b7639eb"
+      "id": "f0f204475f25cc7683a153b0f7fdc82dfda9821d"
     },
     "assets/js/feedback.js#answer-round": {
       "type": "copy",
@@ -144,7 +144,7 @@
     "assets/js/feedback.js#celebrate": {
       "type": "copy",
       "from": "scripts/suite/celebrate.js",
-      "id": "ba2bb15a714957db2e30014a528f22f347348cf8"
+      "id": "eaf0783ae65f966f636cfa6043ac6c80890b3e44"
     },
     "assets/js/feedback.js#feedback-messages": {
       "type": "copy",
@@ -184,7 +184,7 @@
     "assets/js/suite-chrome.js": {
       "type": "copy",
       "from": "scripts/suite/suite-chrome.js",
-      "id": "90b564b7d76406d5a853476d5b8387d17ef1de55"
+      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
     },
     "celebration/index.html": {
       "type": "rendered",
@@ -202,7 +202,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "55d86fd46c72d8dbb8da85ae8cf128172b262f20"
+      "id": "f76298879df1da02b5578112bf695a421d28228f"
     },
     "doc/en/roles.md": {
       "type": "copy",
@@ -231,7 +231,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "f6ba2a7caf272b5210e56c324f37a3046f411c30"
+      "id": "f89e39dded8a0f3b704adcab4df7a81c0bb67b6f"
     },
     "doc/es/roles.md": {
       "type": "copy",
@@ -326,7 +326,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
+      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
     },
     "scripts/checks/run-checks.js": {
       "type": "copy",
@@ -385,7 +385,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "c389831dc9ae3cf92da0eb8932b63bc56a86e50d"
+      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
     }
   }
 }

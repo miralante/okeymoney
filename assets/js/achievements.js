@@ -69,7 +69,7 @@
   var board = window.ApptonomiaAchievements.create({
     storageKey: 'okeymoney:achievements',
     catalog: CATALOG,
-    t: function (key) { return App.i18n.t(key); }
+    t: App.i18n.t
   });
 
   /* The home catalogue (root data.js) when the page loaded it. Tool pages ship
