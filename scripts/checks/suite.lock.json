@@ -46,12 +46,12 @@
     },
     "CI-CD.app.md": {
       "type": "rendered",
-      "id": "2f19926993f0c93291bc6dda09fc49efea542109"
+      "id": "045499366bf44c997db82ba315dde53122c2a153"
     },
     "CI-CD.md": {
       "type": "copy",
       "from": "CI-CD.md",
-      "id": "553eb6e396e7b8baac28af87b34375654fe8aa41"
+      "id": "c2a0dc86be31a6b57148ffabe0aec9ef33a923c5"
     },
     "CLAUDE.md": {
       "type": "reviewed",

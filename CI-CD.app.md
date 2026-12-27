@@ -8,7 +8,7 @@ Rendered from the suite template `apptonomia/doc/templates/CI-CD.app.md` with th
 |---|---|
 | Worker name | `okeymoney` (`wrangler.toml`) |
 | Canonical URL | `https://okeymoney.apptonomia.uk` |
-| Fallback URL | `https://okeymoney.miralante.workers.dev`, the same Worker on `workers.dev` |
+| Fallback URL | None. The Worker does not answer on `workers.dev`. |
 | Custom domain set in | Cloudflare dashboard, Workers & Pages, the Worker, Custom domains |
 
 ## Notes
