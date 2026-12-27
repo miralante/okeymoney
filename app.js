@@ -200,7 +200,7 @@
       var label = m.type === 'income'
         ? App.i18n.t('income.sources.' + (m.sourceId || 'allowance'))
         : (m.type === 'saving' ? App.i18n.t('goals.title') : App.i18n.t('categories.' + (m.categoryId || 'other')));
-      li.innerHTML = '<span><strong>' + App.utils.escapeHtml(label) + '</strong><small>' + (m.date || '') + '</small></span>' +
+      li.innerHTML = '<span><strong>' + App.utils.escapeHtml(label) + '</strong><small>' + App.utils.escapeHtml(m.date || '') + '</small></span>' +
         '<b class="movement-summary__amount ' + (amount >= 0 ? 'is-in' : 'is-out') + '">' +
         (amount >= 0 ? '+' : '') + App.money.format(amount) + '</b>';
       list.appendChild(li);
@@ -721,7 +721,7 @@
       var card = document.createElement('div');
       card.className = 'goal-card' + (g.achieved ? ' achieved' : '');
       card.innerHTML =
-        '<span class="icon" aria-hidden="true">' + g.icon + '</span>' +
+        '<span class="icon" aria-hidden="true">' + App.utils.escapeHtml(g.icon) + '</span>' +
         '<strong>' + App.utils.escapeHtml(g.name) + '</strong>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div>' +
         '<span class="progress-text">' + pct + '%</span></div>' +
