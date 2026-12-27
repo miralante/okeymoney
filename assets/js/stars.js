@@ -20,10 +20,7 @@
     var n = total();
     if (App.chrome && App.chrome.paintStars) App.chrome.paintStars(n, el);
     if (window.ApptonomiaStars) {
-      window.ApptonomiaStars.goal(el, n, {
-        reached: App.i18n.t('starsReached'),
-        goal: App.i18n.t('starsGoal')
-      });
+      window.ApptonomiaStars.goal(el, n, { t: App.i18n.t, reached: 'starsReached', goal: 'starsGoal' });
     }
   }
 
