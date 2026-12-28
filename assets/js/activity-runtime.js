@@ -415,14 +415,12 @@
         escena.appendChild(sceneText);
       } else if (current.promptKey) {
         var prompt = document.createElement('p');
-        prompt.className = 'instruction-internal';
         prompt.textContent = App.i18n.t(current.promptKey);
         escena.appendChild(prompt);
       }
 
       if (current.agent && current.agentName) {
         var agent = document.createElement('p');
-        agent.className = 'agent';
         agent.textContent = ({persona: '👤', empresa: '🏪', banco: '🏦'}[current.agent] || '👤') + ' ' + App.i18n.t(current.agentName);
         escena.appendChild(agent);
       }
@@ -711,7 +709,6 @@
         wrap.className = 'flow-pair';
         var explainPanel = document.createElement('div');
         explainPanel.id = 'explainPanel';
-        explainPanel.className = 'explain-panel';
         var frame = document.createElement('div');
         frame.className = 'flow-frame';
         first.parentNode.insertBefore(wrap, first);

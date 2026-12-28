@@ -183,7 +183,7 @@
         <h2 id="activityTitle"></h2>
       </div>
       <div data-suite-details>
-        <p class="welcome" id="welcome" data-i18n="home.welcome">Hola. ¿Qué quieres hacer hoy?</p>
+        <p id="welcome" data-i18n="home.welcome">Hola. ¿Qué quieres hacer hoy?</p>
         <span class="stars" data-suite-stars id="stars">0 ⭐</span>
       </div>
     </header>
@@ -210,7 +210,7 @@
         <section id="practiceSummary" class="practice-summary" aria-live="polite"></section>
         <div id="activityCatalog" class="activity-modules"></div>
         <h3 id="topic-catalog" class="catalog-heading" data-i18n="catalog.topics">Ideas para entender tu dinero</h3>
-        <div id="didacticLessons" class="grid-cards didactic-grid"></div>
+        <div id="didacticLessons" class="didactic-grid"></div>
         <section id="lessonDetail" class="lesson-detail hidden" aria-live="polite"></section>
         <a class="btn btn--secondary-surface learning-block__cta" href="#bloque-simulacion" data-i18n="blocks.path.didacticCta">Organizar mi dinero</a>
       </section>
@@ -233,7 +233,7 @@
           <button type="button" class="btn next-step__action" id="nextStepAction">Anotar mi saldo</button>
         </section>
         <div id="financialCycle" class="financial-cycle"></div>
-        <div id="simulationCatalog" class="grid-cards simulation-grid">
+        <div id="simulationCatalog" class="simulation-grid">
         </div>
         <div class="simulation-panels">
           <div class="movement-summary" id="movementSummary"></div>
@@ -322,15 +322,14 @@
         <a class="legal-link" href="https://apptonomia.uk/about/" data-i18n="core.aboutApp">Sobre la app</a>
         <a class="legal-link" href="legal/" data-i18n="core.dataProtection">Protección de datos</a>
       </div>
-  </main>
-  <div data-suite-flow-block></div>
-  <footer data-suite-footer data-suite-base="./" data-suite-contact="hello@apptonomia.uk"></footer>
 
     <!-- Pantalla del wizard paso a paso (registrar gasto / nueva meta /
          añadir dinero a meta / cambiar saldo). Solo se muestra mientras
          hay un wizard abierto; el resto del tiempo está oculto. -->
     <section id="screen-wizard" data-suite-screen="wizard" data-suite-parent="home" class="stack hidden screen-body" aria-live="polite"></section>
-
+  </main>
+  <div data-suite-flow-block></div>
+  <footer data-suite-footer data-suite-base="./" data-suite-contact="hello@apptonomia.uk"></footer>
 
   </div>
 

@@ -62,22 +62,6 @@
   color: var(--color-text);
   border-color: var(--color-border);
 }
-.btn--ghost {
-  background: transparent;
-  color: var(--color-text);
-  border-color: transparent;
-}
-.btn--ghost:hover { background: var(--color-surface-2); }
-.btn--danger {
-  background: var(--error);
-  /* --color-text se aclara en oscuro, y --error tambien (#F2907A):
-     texto claro sobre fondo claro. El token "on" sigue al color. */
-  color: var(--color-on-error);
-}
-
-/* Tamaños */
-.btn--large { min-height: var(--tocable-lg); font-size: var(--texto-500); }
-.btn--xl { min-height: var(--tocable-xl); font-size: var(--texto-500); padding: var(--espacio-4); }
 
 /* Alias legacy (v1) — mantiene compatibilidad con clases ya en uso en
    index.html / tools/* mientras se migran a los modificadores BEM. */
@@ -87,12 +71,6 @@
   background: var(--accent, #2E7D32);
   color: var(--color-on-accent, #FFFFFF);
   border-color: var(--accent, #2E7D32);
-}
-.btn-audio {
-  width: auto;
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 3px solid var(--color-border);
 }
 
 /* ==========================================================================
@@ -130,12 +108,6 @@
   font-weight: 700;
 }
 
-/* Variante elevada (hojas, modales) */
-.card--elevated {
-  box-shadow: var(--sombra-2);
-  border-color: transparent;
-}
-
 @media (min-height: 720px) {
   .card { padding: var(--espacio-4); }
 }
@@ -152,7 +124,6 @@
   margin: 0 auto;
 }
 
-.keypad__key,
 .keypad-key {
   min-height: var(--tocable-xl);
   min-width: 0;   /* the column sets the width: three keys fit on a phone */
@@ -166,23 +137,12 @@
   transition: background var(--motion-fast) var(--ease-suave),
               transform var(--motion-fast) var(--ease-suave);
 }
-.keypad__key:hover,
 .keypad-key:hover { background: var(--color-surface-2); }
-.keypad__key:active,
 .keypad-key:active { transform: scale(0.97); }
-.keypad__key:focus-visible,
 .keypad-key:focus-visible {
   outline: 2px solid var(--superficie-3);
   outline-offset: 3px;
   box-shadow: 0 0 0 4px var(--accent);
-}
-.keypad__key--delete {
-  background: var(--color-surface-2);
-  color: var(--color-text-soft);
-}
-.keypad__key--clear {
-  background: var(--color-surface-2);
-  color: var(--aliento);
 }
 
 /* Dynamic choice buttons used by the amount wizards and euro simulations.
@@ -195,8 +155,9 @@
 
 .btn-option {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--espacio-3);
+  gap: 4px var(--espacio-3);
   width: 100%;
   min-height: var(--button-min);
   padding: var(--espacio-3) var(--espacio-4);
@@ -275,24 +236,6 @@
   background: #b87333;
   color: #ffffff;
 }
-.money-token.money-coin-1-us {
-  border-color: #8a4f21;
-  background: #b87333;
-  color: #ffffff;
-}
-.money-token.money-coin-5-us,
-.money-token.money-coin-10-us,
-.money-token.money-coin-25-us,
-.money-token.money-coin-50-us {
-  border-color: #747474;
-  background: #b8b8b8;
-  color: var(--color-text);
-}
-.money-token.money-dollar-1-us {
-  border-color: #8f7118;
-  background: #c9a227;
-  color: var(--color-text);
-}
 .money-token.money-coin-10,
 .money-token.money-coin-20,
 .money-token.money-coin-50 {
@@ -330,15 +273,6 @@
   background: #e49448;
   color: var(--color-text);
 }
-.money-token.money-note-5-us,
-.money-token.money-note-10-us,
-.money-token.money-note-20-us,
-.money-token.money-note-50-us,
-.money-token.money-note-100-us {
-  border-color: #35633b;
-  background: #6f9f63;
-  color: var(--color-text);
-}
 .money-token.token-large.coin {
   width: var(--tocable-xl);
   height: var(--tocable-xl);
@@ -373,101 +307,10 @@
   justify-content: center;
   margin: var(--espacio-4) 0;
 }
-.money-table__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: var(--espacio-2) var(--espacio-3);
-  background: var(--accent-soft);
-  border-radius: var(--radio-1);
-  color: var(--color-text);
-  font-weight: var(--peso-medio);
-  font-size: var(--text-small);
-}
 
 /* ==========================================================================
    §3.4 Tab bar (navegación inferior)
    ========================================================================== */
-.tabbar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr 1fr;
-  align-items: center;
-  gap: var(--espacio-2);
-  padding: var(--espacio-2) var(--espacio-3) calc(var(--espacio-2) + env(safe-area-inset-bottom));
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  z-index: 50;
-  min-height: var(--tabbar-height);
-}
-
-.tab-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: var(--button-min);
-  padding: var(--espacio-2);
-  background: transparent;
-  border: none;
-  border-radius: var(--radio-1);
-  color: var(--color-text-soft);
-  font-family: inherit;
-  font-size: var(--texto-200);
-  font-weight: var(--peso-medio);
-  cursor: pointer;
-  transition: color var(--motion-fast) var(--ease-suave),
-              background var(--motion-fast) var(--ease-suave);
-}
-.tab-button:hover { background: var(--color-surface-2); }
-.tab-button:focus-visible {
-  outline: 2px solid var(--superficie-3);
-  outline-offset: 2px;
-}
-.tab-button[aria-current="page"] {
-  color: var(--accent);
-  position: relative;
-}
-.tab-button[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--accent);
-}
-.tab-button .icon { font-size: 28px; line-height: 1; }
-
-/* FAB "+" central (legacy del tabbar; la home actual no lo renderiza). */
-.fab-button {
-  width: var(--tocable-lg);
-  height: var(--tocable-lg);
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--color-on-accent, #1A1A2E);
-  border: none;
-  font-size: 40px;
-  font-weight: var(--peso-fuerte);
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: var(--sombra-2);
-  transition: transform var(--motion-fast) var(--ease-suave),
-              box-shadow var(--motion-fast) var(--ease-suave);
-  justify-self: center;
-}
-.fab-button:hover { transform: scale(1.05); box-shadow: var(--sombra-3); }
-.fab-button:active { transform: scale(0.96); }
-.fab-button:focus-visible {
-  outline: 2px solid var(--superficie-3);
-  outline-offset: 3px;
-}
 
 /* ==========================================================================
    §3.5 Hoja / wizard
@@ -478,38 +321,6 @@
   box-shadow: var(--sombra-2);
   padding: var(--espacio-5);
   border: 1px solid transparent;
-}
-
-.wizard__header {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-3);
-  margin-bottom: var(--espacio-5);
-}
-
-.wizard__title {
-  flex: 1;
-  font-size: var(--texto-500);
-  font-weight: var(--peso-fuerte);
-  line-height: var(--linea-apretada);
-  color: var(--color-text);
-}
-
-.wizard__close {
-  min-height: var(--button-min);
-  min-width: var(--button-min);
-  background: transparent;
-  border: none;
-  border-radius: var(--radio-1);
-  color: var(--color-text-soft);
-  font-size: 32px;
-  line-height: 1;
-  cursor: pointer;
-}
-.wizard__close:hover { background: var(--color-surface-2); color: var(--color-text); }
-.wizard__close:focus-visible {
-  outline: 2px solid var(--superficie-3);
-  outline-offset: 2px;
 }
 
 .wizard__dots {
@@ -526,14 +337,6 @@
 }
 .wizard__dot.is-active { background: var(--accent); }
 
-.wizard__footer {
-  display: flex;
-  gap: var(--espacio-3);
-  margin-top: var(--espacio-5);
-  flex-wrap: wrap;
-}
-.wizard__footer .btn { flex: 1; min-width: 0; }
-
 /* ==========================================================================
    §3.6 Chip (wallet de práctica, estado de meta)
    ========================================================================== */
@@ -548,131 +351,18 @@
   font-weight: var(--peso-medio);
   font-size: var(--text-small);
 }
-.chip--achievement {
-  background: var(--accent-2-soft);
-}
-.chip__icon { font-size: 20px; line-height: 1; }
-
-/* Alias legacy (v1) — el nombre "wallet-chip" sigue apareciendo en
-   index.html, app.js y tools/*. Lo tratamos como componente §3.6. */
-.wallet-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espacio-2);
-  padding: var(--espacio-2) var(--espacio-3);
-  background: var(--accent-soft);
-  border-radius: var(--radius-pill);
-  color: var(--color-text);
-  font-weight: var(--peso-medio);
-  font-size: var(--text-small);
-  align-self: flex-start;
-}
-.wallet-chip__icon { font-size: 20px; line-height: 1; }
 
 /* ==========================================================================
    §3.7 Display de saldo (héroe de Mi dinero)
    ========================================================================== */
-.balance-card {
-  text-align: center;
-  padding: var(--espacio-6) var(--espacio-5);
-}
-.balance-card .balance-label {
-  color: var(--color-text-soft);
-  font-size: var(--text-small);
-  margin: 0;
-}
-.balance-amount {
-  display: inline-flex;
-  min-height: var(--tocable-lg);
-  padding: var(--espacio-3) var(--espacio-5);
-  border-radius: var(--radio-2);
-  background: transparent;
-  border: 2px solid transparent;
-  color: var(--accent);
-  font-size: var(--texto-700);
-  font-weight: var(--peso-fuerte);
-  line-height: var(--linea-apretada);
-  cursor: pointer;
-  transition: background var(--motion-fast) var(--ease-suave);
-}
-.balance-amount:hover { background: var(--color-surface-2); }
-.balance-amount:focus-visible {
-  outline: 2px solid var(--superficie-3);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 4px var(--accent);
-}
-.balance-card .balance-label[data-i18n="home.editHint"] {
-  color: var(--color-text-tenue);
-  font-size: var(--texto-200);
-  margin-top: var(--espacio-2);
-}
 
 /* ==========================================================================
    §3.8 Fila de movimiento (historial de Mi dinero)
    ========================================================================== */
-.movement-row {
-  display: grid;
-  grid-template-columns: 48px 1fr auto;
-  align-items: center;
-  gap: var(--espacio-3);
-  padding: var(--espacio-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radio-2);
-}
-.movement-row__icon {
-  width: 48px;
-  height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-surface-2);
-  border-radius: 50%;
-  font-size: 28px;
-}
-.movement-row__label {
-  color: var(--color-text);
-  font-weight: var(--peso-medio);
-  font-size: var(--text-small);
-}
-.movement-row__date {
-  color: var(--color-text-tenue);
-  font-size: var(--texto-200);
-  margin-top: 2px;
-}
-.movement-row__amount {
-  color: var(--color-text);
-  font-weight: var(--peso-medio);
-  font-size: var(--texto-400);
-  text-align: right;
-}
 
 /* ==========================================================================
    §3.10 Toast de feedback (complementa feedback.js)
    ========================================================================== */
-.toast-feedback {
-  position: fixed;
-  bottom: calc(var(--tabbar-height) + var(--espacio-4));
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espacio-3);
-  padding: var(--espacio-3) var(--espacio-5);
-  background: var(--color-surface);
-  border-radius: var(--radius-pill);
-  border-left: 4px solid var(--color-success);
-  color: var(--color-success);
-  font-size: var(--text-small);
-  font-weight: var(--peso-medio);
-  box-shadow: var(--sombra-2);
-  z-index: 100;
-  animation: toast-in var(--motion-normal) var(--ease-suave);
-}
-.toast-feedback--encouragement {
-  border-left-color: var(--aliento);
-  color: var(--aliento);
-}
 
 @keyframes toast-in {
   from { opacity: 0; transform: translate(-50%, 10px); }
@@ -682,10 +372,6 @@
 /* ==========================================================================
    Compact progress track, matching Ludia
    ========================================================================== */
-/* Ocultar números (estilo runtime: barra limpia sin presión) */
-.progress-text {
-  display: none;
-}
 
 /* ==========================================================================
    Feedback inline (legado — feedback.js usa .feedback)
@@ -716,20 +402,6 @@
 /* ==========================================================================
    Screen header (cabecera de pestaña)
    ========================================================================== */
-.screen-header {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-4);
-  flex-wrap: wrap;
-  margin-bottom: var(--espacio-4);
-}
-.screen-header h1, .screen-header h2 {
-  flex: 1;
-  font-size: var(--texto-500);
-  font-weight: var(--peso-fuerte);
-  line-height: var(--linea-apretada);
-  color: var(--color-text);
-}
 
 /* ==========================================================================
    Footer y anclas hermanas
@@ -762,74 +434,10 @@
    the state is told by the lock icon, the dashed border and the
    status text, never by color or transparency alone.
    ========================================================================== */
-.achievements-grid {
-  list-style: none;
-  padding: 0;
-  margin: var(--espacio-3) 0 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  gap: var(--espacio-3);
-}
-
-.achievement-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--espacio-1);
-  padding: var(--espacio-3);
-  border-radius: var(--radius);
-  border: 2px solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.achievement-badge.locked {
-  border-style: dashed;
-  border-color: var(--borde-fuerte);
-  background: var(--color-surface);
-}
-
-.achievement-badge.unlocked {
-  border-color: var(--accent-2);
-  background: var(--accent-2-soft);
-}
-
-.achievement-badge-icon {
-  font-size: 2.25rem;
-  line-height: 1;
-}
-
-.achievement-badge-name {
-  font-size: var(--text-small);
-  font-weight: var(--peso-fuerte);
-  color: var(--color-text);
-  line-height: 1.2;
-}
-
-.achievement-badge-desc {
-  font-size: var(--texto-200);
-  color: var(--color-text-soft);
-  line-height: 1.35;
-}
-
-.achievement-badge-status {
-  font-size: var(--texto-200);
-  font-weight: var(--peso-fuerte);
-  color: var(--color-text);
-}
-
-.achievement-badge.unlocked .achievement-badge-status {
-  color: var(--color-success);
-}
 
 /* ==========================================================================
    Goal grid
    ========================================================================== */
-.goal-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--espacio-4);
-}
 
 /* ==========================================================================
    §3.X Cabecera, anclas y tarjetas grandes (estilo Routime)
@@ -1002,7 +610,6 @@
 .card-tile__tag,
 .card-tile__name,
 .card-tile__detail,
-.topic-card__unit,
 .topic-card__title,
 .topic-card__detail,
 .topic-card__progress,
@@ -1127,7 +734,9 @@
 
 .didactic-grid,
 .simulation-grid {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--espacio-4);
 }
 
 .didactic-grid {
@@ -1151,10 +760,6 @@
   padding-top: 0;
   border-top: 0;
 }
-
-/* Keep optional, more demanding simulations after the everyday path on
-   wide screens and on mobile. */
-.simulation-card--advanced { order: 3; }
 
 .topic-card {
   align-items: flex-start;
@@ -1183,18 +788,10 @@
   line-height: var(--linea-base, 1.4);
 }
 
-.topic-card__unit,
 .topic-card__progress {
   color: var(--color-text-soft);
   font-size: var(--texto-200);
   font-weight: var(--peso-medio);
-}
-
-.topic-card__unit {
-  order: -1;
-  color: var(--acento-3);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .topic-card__progress { margin-top: auto; }
@@ -1212,58 +809,6 @@
   gap: var(--espacio-4);
 }
 
-.learning-unit {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: 2px solid var(--acento-3-suave);
-  border-radius: var(--radio-2);
-  box-shadow: var(--sombra-1);
-}
-
-.learning-unit__lesson,
-.learning-unit__test {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--espacio-2);
-  min-height: 0;
-  padding: var(--espacio-4);
-  text-align: center;
-}
-
-.learning-unit__lesson {
-  background: color-mix(in srgb, var(--acento-3-suave) 35%, var(--color-surface));
-}
-
-.learning-unit__test {
-  align-items: stretch;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
-  padding-top: var(--espacio-3);
-}
-
-.learning-unit__lesson h3 {
-  color: var(--acento-3);
-  font-size: var(--texto-400);
-  line-height: var(--linea-apretada);
-}
-
-.learning-unit__lesson p,
-.learning-unit__test-prompt {
-  color: var(--color-text-soft);
-  font-size: var(--text-small);
-}
-
-.learning-unit__test-prompt {
-  margin: 0;
-  color: var(--color-text);
-  font-weight: var(--peso-fuerte);
-}
-
 .learning-unit__phase {
   margin: 0;
   color: var(--acento-3);
@@ -1272,8 +817,6 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-
-.learning-unit__test .learning-unit__phase { color: var(--accent-2); }
 
 .learning-unit__test-links {
   display: flex;
@@ -1318,10 +861,6 @@
   scroll-margin-top: var(--espacio-4);
 }
 
-.lesson-detail__back {
-  align-self: flex-start;
-}
-
 .lesson-detail__header {
   display: flex;
   flex-direction: column;
@@ -1348,69 +887,6 @@
   color: var(--color-text);
   font-size: var(--texto-400);
   line-height: var(--linea-base, 1.5);
-}
-
-.lesson-detail__explanation {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-3);
-  padding: var(--espacio-4);
-  border: 1px solid var(--acento-3-suave);
-  border-radius: var(--radio-1);
-  background: color-mix(in srgb, var(--acento-3-suave) 28%, var(--color-surface));
-}
-
-.lesson-detail__explanation h4 {
-  margin: 0;
-  color: var(--acento-3);
-  font-size: var(--texto-400);
-}
-
-.lesson-detail__steps {
-  display: grid;
-  gap: var(--espacio-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lesson-detail__steps li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--espacio-2);
-  color: var(--color-text);
-  font-size: var(--text-small);
-  line-height: var(--linea-base, 1.5);
-}
-
-.lesson-detail__step-number {
-  display: inline-grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--acento-3);
-  color: var(--color-surface);
-  font-weight: var(--peso-fuerte);
-}
-
-.lesson-detail__example {
-  padding: var(--espacio-3);
-  border-left: 4px solid var(--accent-2);
-  border-radius: var(--radio-1);
-  background: var(--color-surface);
-}
-
-.lesson-detail__example p { margin: 0; }
-
-.lesson-detail__example-label {
-  margin-bottom: var(--espacio-1) !important;
-  color: var(--accent-2);
-  font-size: var(--texto-200);
-  font-weight: var(--peso-fuerte);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .lesson-detail__practice {
@@ -1609,13 +1085,6 @@
 .commitments-list { display: flex; flex-direction: column; gap: var(--espacio-2); margin: 0; padding: 0; list-style: none; }
 .movement-summary__list li,
 .commitments-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-3); padding: var(--espacio-2) 0; border-bottom: 1px solid var(--color-border); }
-
-.settings-link {
-  border: 0;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
 
 .settings-group {
   display: flex;
@@ -1997,4 +1466,9 @@
   height: 1.25em;
   vertical-align: -0.2em;
   margin-inline-end: 0.4em;
+}
+
+/* On a phone the header has no room for the line of the next goal: the celebration shows it. */
+@media (max-width: 600px) {
+  header .stars-goal { display: none; }
 }

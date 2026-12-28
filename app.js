@@ -76,14 +76,18 @@
   var wizardBack = null; /* the open wizard's step back, or null on its first step */
   var openLessonId = lessonFromHash(); /* selected topic in the home catalogue */
 
+  var homeScroll = 0; /* where the home was when the wizard opened */
+
   function openWizard(w) {
+    if (!wizard) homeScroll = window.scrollY;
     wizard = w;
-    /* El home queda en el DOM pero "detrás" del wizard. Cuando el wizard
-       se cierra, simplemente lo ocultamos y el home ya está renderizado. */
+    /* The home stays in the page, hidden by body.wizard-open (styles.css), so closing the
+       wizard only has to show it again, at the same point. */
     $('#screen-wizard').classList.remove('hidden');
     document.body.classList.add('wizard-open');
     syncActivityBlock();
     renderWizard();
+    window.scrollTo(0, 0);
   }
 
   function closeWizard() {
@@ -93,6 +97,7 @@
     document.body.classList.remove('wizard-open');
     syncActivityBlock();
     renderHome();
+    window.scrollTo(0, homeScroll);
   }
 
   /* The contract (doc/en/single-page-app.md): a screen of the home (the wizard, a lesson's detail)
@@ -447,14 +452,13 @@
       heading.className = 'simulation-grid__group-title';
       heading.textContent = App.i18n.t('journey.simulationGroups.' + groupKey);
       heading.id = 'simulation-group-' + groupKey;
-      if (groupIndex === 0) heading.classList.add('simulation-grid__group-title--first');
       wrap.appendChild(heading);
       group.forEach(function (simulation) {
         var card = document.createElement('button');
         card.type = 'button';
         card.id = 'simulation-card-' + simulation.id;
-        card.className = 'card simulation-card simulation-card--action' + (simulation.advanced ? ' simulation-card--advanced' : '') +
-          (simulation.variant === 'money' ? ' card--money' : '') + (simulation.variant === 'goals' ? ' card--goals' : '');
+        card.className = 'card-tile simulation-card simulation-card--action' +
+          (simulation.variant === 'money' ? ' card-tile--money' : '') + (simulation.variant === 'goals' ? ' card-tile--goals' : '');
         card.dataset.simulationId = simulation.id;
         card.style.setProperty('--accent', 'var(--' + simulation.accent + ')');
         card.style.setProperty('--accent-soft', 'var(--' + simulation.accent + '-suave)');
@@ -561,11 +565,11 @@
       heading.textContent = App.i18n.t('learn.themes.' + theme.id);
       section.appendChild(heading);
       var grid = document.createElement('div');
-      grid.className = 'grid-cards';
+      grid.className = 'grid-cards-large';
       DATA.activities.filter(function (activity) { return activity.available && activity.theme === theme.id; }).forEach(function (activity) {
         var card = document.createElement('a');
         card.href = activity.href;
-        card.className = 'card activity-card';
+        card.className = 'card-tile activity-card';
         card.id = 'activity-' + activity.slug;
         var title = App.i18n.t('learn.activityTitle.' + activity.slug);
         card.setAttribute('aria-label', title);
@@ -628,7 +632,7 @@
       var card = document.createElement('button');
       var title = App.i18n.t('blocks.didactic.lessons.' + lesson.id + 'Title');
       card.type = 'button';
-      card.className = 'card topic-card';
+      card.className = 'card-tile topic-card';
       card.id = 'unidad-' + lesson.id;
       card.setAttribute('aria-labelledby', 'unidad-' + lesson.id + '-title');
       card.innerHTML =
@@ -720,9 +724,9 @@
   function wizardChrome(totalSteps, step) {
     var dots = '';
     for (var i = 1; i <= totalSteps; i++) {
-      dots += '<span class="dot ' + (i < step ? 'done' : i === step ? 'active' : '') + '"></span>';
+      dots += '<span class="wizard__dot' + (i <= step ? ' is-active' : '') + '"></span>';
     }
-    return totalSteps > 1 ? '<div class="step-dots">' + dots + '</div>' : '';
+    return totalSteps > 1 ? '<div class="wizard__dots" aria-hidden="true">' + dots + '</div>' : '';
   }
 
   /* The step back of the open wizard, if its screen has one. The flow menu reaches it through
@@ -963,7 +967,7 @@
       '<p>' + App.i18n.t('commitments.nameInstruction') + '</p>' +
       '<label class="sr-only" for="commitmentName">' + App.i18n.t('commitments.nameAria') + '</label>' +
       '<input type="text" id="commitmentName" class="amount-display" style="font-size:var(--text-base);text-align:left" maxlength="40" autocomplete="off" placeholder="' + App.utils.escapeHtml(App.i18n.t('commitments.namePlaceholder')) + '" value="' + App.utils.escapeHtml(wizard.name) + '">' +
-      '<label class="settings-file" for="commitmentDueDate"><span>' + App.i18n.t('commitments.dueDateLabel') + '</span><input type="date" id="commitmentDueDate" class="commitment-date" aria-label="' + App.utils.escapeHtml(App.i18n.t('commitments.dueDateAria')) + '" value="' + App.utils.escapeHtml(wizard.dueDate || '') + '"></label>' +
+      '<label class="settings-file" for="commitmentDueDate"><span>' + App.i18n.t('commitments.dueDateLabel') + '</span><input type="date" id="commitmentDueDate" aria-label="' + App.utils.escapeHtml(App.i18n.t('commitments.dueDateAria')) + '" value="' + App.utils.escapeHtml(wizard.dueDate || '') + '"></label>' +
       '<button type="button" class="btn" id="wizNext" disabled>' + App.i18n.t('core.next') + '</button>';
     wireChrome(null);
     var input = $('#commitmentName');
@@ -1403,7 +1407,7 @@
       '<p>' + App.i18n.t('blocks.simulation.planChoiceInstruction') + '</p>' +
       '<div class="card simulation-scene center"><p>' + App.i18n.t('home.balanceLabel') +
       ': <strong>' + App.money.format(wizard.budgetCents) + '</strong></p></div>' +
-      '<div class="option-grid plan-item-grid" id="planItemGrid"></div>' +
+      '<div class="option-grid" id="planItemGrid"></div>' +
       '<div id="planResult" aria-live="polite"></div>';
     $('#screen-wizard').innerHTML = html;
     wireChrome(function () { wizard.step = 1; renderPlanBudget(); });

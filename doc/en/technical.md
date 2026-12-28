@@ -120,12 +120,13 @@ with three anchored blocks, in this order: `#block-didactico`, `#block-simulacio
 and `#block-cuidado`. Each block sets its own `--accent` and `--accent-soft`
 inline, so the colour belongs to the block, not to the body. There is no tab bar
 and no `currentTab`. The only other screen is `#screen-wizard`: `openWizard()`
-shows it over the home and adds `wizard-open` to `<body>`.
+shows it in place of the home: it adds `wizard-open` to `<body>`, and `styles.css`
+hides the home while that class is on.
 
 ### 2.2 Wizards (level 1 — step-by-step flows)
 
 A single `wizard` variable (`null` when no wizard is open) holds
-`{ type, step, ...fields-being-entered }`. `openWizard()` shows `#screen-wizard` over the home; `renderWizard()` dispatches on
+`{ type, step, ...fields-being-entered }`. `openWizard()` shows `#screen-wizard` in place of the home; `renderWizard()` dispatches on
 `wizard.type` to the function that draws the current step. Every step
 function re-renders `#screen-wizard`'s `innerHTML` from scratch — simpler
 to reason about than incremental DOM patching, and cheap enough at this

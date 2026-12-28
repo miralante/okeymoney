@@ -3,19 +3,5 @@
    live in `assets/css/components.css` (TODO.md §3.3) and are imported
    via the activities cascade. */
 
-.tokens-row {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-4);
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.tokens-row__label {
-  font-size: var(--texto-400);
-  font-weight: var(--peso-medio);
-  color: var(--color-text-soft);
-}
-
 .token-large { width: 96px; height: 96px; font-size: 22px; }
 .token-large.note { min-width: 144px; height: 80px; font-size: 22px; }

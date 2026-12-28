@@ -97,6 +97,11 @@
 .activity-card .pictogram { font-size: 60px; }
 .activity-card:hover, .activity-card:focus-visible { border-color: var(--accent); }
 .catalog-heading { grid-column: 1 / -1; margin-block: 24px 16px; }
+/* The wizard takes the whole page: the home waits hidden behind it. */
+.wizard-open main > :not(#screen-wizard),
+.wizard-open #welcome,
+.wizard-open #anclasModulo { display: none; }
+
 .lesson-steps { padding-left: 28px; }
 .lesson-steps li { margin-block: 16px; }
 .lesson-example { padding: 20px; background: var(--accent-soft); border-radius: 16px; }

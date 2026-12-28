@@ -128,12 +128,13 @@ con tres bloques anclados, en este orden: `#block-didactico`, `#block-simulacion
 y `#block-cuidado`. Cada bloque fija su propio `--accent` y `--accent-soft` en
 línea, así que el color pertenece al bloque, no al `<body>`. No hay barra de
 pestañas ni `currentTab`. La única otra pantalla es `#screen-wizard`:
-`openWizard()` la muestra sobre la home y añade `wizard-open` al `<body>`.
+`openWizard()` la muestra en lugar de la home: añade `wizard-open` al `<body>`, y
+`styles.css` oculta la home mientras esa clase está puesta.
 
 ### 2.2 Asistentes (nivel 1 — flujos paso a paso)
 
 Una única variable `wizard` (`null` cuando no hay ningún asistente
-abierto) guarda `{ type, step, ...campos-en-curso }`. `openWizard()` muestra `#screen-wizard` sobre la página de inicio;
+abierto) guarda `{ type, step, ...campos-en-curso }`. `openWizard()` muestra `#screen-wizard` en lugar de la página de inicio;
 `renderWizard()` despacha según `wizard.type` a la función que dibuja el
 paso actual. Cada función de paso vuelve a generar el `innerHTML` de
 `#screen-wizard` desde cero — más simple de razonar que un parcheado
