@@ -128,7 +128,7 @@
       var explain = opts.pairedDidactic ? ($('#explainPanel') || escena) : escena;
 
       clearFeedback();
-      var progress = $('#activityProgress');
+      var progress = $('#progressBar');
       if (progress) progress.hidden = true;
       resolved = false;
       if (btnReiniciar) btnReiniciar.hidden = true;
@@ -319,7 +319,7 @@
       lastRender = renderCurrentCase;
       answerLocked = false;
       var current = cases[currentIndex];
-      var progress = $('#activityProgress');
+      var progress = $('#progressBar');
       if (progress) {
         progress.hidden = false;
         var total = cases.length;
@@ -625,7 +625,7 @@
     function finishActivity() {
       lastRender = null; /* the finish screen is built once; a language change only repaints the static text */
       resolved = true;
-      var progress = $('#activityProgress');
+      var progress = $('#progressBar');
       if (progress) progress.hidden = true;
       var escena = $('#scene');
       var options = $('#options');

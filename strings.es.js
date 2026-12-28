@@ -589,7 +589,6 @@
       overBalance: 'Esa cantidad es mayor que el dinero disponible.',
       addButton: '+ Añadir dinero',
       progressText: '{saved} de {target}',
-      achievedBadge: '🏆 ¡Meta conseguida!',
       savedMessage: '¡Meta creada!',
       addedMessage: '¡Dinero guardado!',
       savedWithBalance: '¡Meta creada! Tu saldo sigue siendo {balance}.',

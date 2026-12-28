@@ -647,35 +647,6 @@
 }
 
 /* ==========================================================================
-   §3.9 Tarjeta de meta
-   ========================================================================== */
-.goal-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radio-2);
-  padding: var(--espacio-5);
-  box-shadow: var(--sombra-1);
-}
-.goal-card__header {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-3);
-  margin-bottom: var(--espacio-4);
-}
-.goal-card__icon { font-size: var(--texto-500); line-height: 1; }
-.goal-card__name {
-  flex: 1;
-  font-size: var(--texto-400);
-  font-weight: var(--peso-medio);
-  color: var(--color-text);
-}
-.goal-card__target {
-  color: var(--color-text-soft);
-  font-size: var(--text-small);
-  margin: var(--espacio-3) 0;
-}
-
-/* ==========================================================================
    §3.10 Toast de feedback (complementa feedback.js)
    ========================================================================== */
 .toast-feedback {
