@@ -37,11 +37,13 @@
   padding-top: 0;
 }
 
-/* The activity's content column takes the activity's own gutters, not a second set. */
-.activity > .suite-main,
-.activity > .suite-chrome-progress,
-.activity > .suite-chrome-instruction {
-  padding-inline: 0;
+/* The buttons and the footer sit outside .activity: they take the same column. */
+.container:has(> .activity) > .suite-chrome-flow,
+.container:has(> .activity) > .suite-chrome-footer {
+  box-sizing: border-box;
+  max-width: var(--contenedor-lectura);
+  margin-inline: auto;
+  padding-inline: var(--espacio-2);
 }
 
 /* The activity block is centred by the shared suite header (suite-chrome block).

@@ -6,7 +6,7 @@
    When adding new files: add them to FILES and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'okeymoney-v327';
+var VERSION = 'okeymoney-v328';
 
 var FILES = [
   './tools/monthly-payments/',
@@ -30,7 +30,6 @@ var FILES = [
   './strings.en.js',
   './styles.css',
   './legal/',
-  './legal/styles.css',
   './legal/strings.es.js',
   './legal/strings.en.js',
   './about/',

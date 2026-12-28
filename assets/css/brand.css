@@ -36,3 +36,13 @@
   --accent-2-soft: #000000;
   --color-on-accent: #000000;
 }
+
+/* Skin of this app: the variables --suite-* it wants different from the suite. The list is in the
+   suite-skin block of suite-base.css. Everything not set here follows the suite. */
+:root {
+  --suite-main-max: var(--contenedor-max);
+  --suite-main-gutter: var(--espacio-4);
+  --suite-main-pad-block: var(--espacio-5) var(--espacio-6);
+  --suite-instruction-size: var(--texto-400);
+  --suite-instruction-gap: var(--espacio-4);
+}
