@@ -198,7 +198,7 @@ There is no build step. Preview: open `index.html` directly, or serve the folder
 - `npm run lint`: the lint gate; it runs `node scripts/checks/check.js`.
 - `npm run lint:markup`: markup checks.
 - `npm run check:secrets`: the secret scan.
-- `npm run test:i18n`, `npm run test:ui`, `npm run test:picker`, `npm run test:crawl`: the i18n, UI, locale-picker and crawl tests.
+- `npm run test:i18n`, `npm run test:ui`, `npm run test:crawl`: the i18n, UI and crawl tests.
 - `npm run test:sw`, `npm run test:sw-redirects`: the service worker tests.
 - `npm run test:contrast`: the contrast test.
 - Before a push, and only then: `npm run validate` (lint, VERSION and the browser tests; it skips what already passed with the same files). Do not push if it fails.
@@ -209,6 +209,7 @@ Before a change is reported as done:
 
 - [ ] `npm run lint` passes, and so does the test that covers the change (one file: `npx playwright test tests/<file>`). Do not run the whole browser suite while editing.
 - [ ] Before a push, and only then: `npm run validate` passes. It runs the browser tests and skips the ones that already passed with the same files, so do not run them again by hand.
+- [ ] A new test covers something of this app only. A part shared by the suite is tested in full once, in apptonomia; an app only proves that it works there (`apptonomia/doc/en/technical.md` §6.2.1).
 - [ ] Every trigger in §6.2 that matches the change has run.
 - [ ] A cached file changed: `VERSION` is bumped (B.1).
 - [ ] User-visible text changed: every locale is changed in the same change (B.2).

@@ -990,6 +990,9 @@ const APP_CONFIG = (function () {
   const file = path.join(__dirname, 'ui-smoke.app.js');
   return fs.existsSync(file) ? require(file)(HELPERS) : {};
 })();
+/* UI_SMOKE_SETTINGS_ONLY=1 runs the full test of the settings drawer and walks no route. The drawer is the same
+   in every app, so apptonomia runs it once, on the app of its template (check-template.js --ui). */
+const SETTINGS_ONLY = process.env.UI_SMOKE_SETTINGS_ONLY === '1';
 /* UI_SMOKE_SHARD="2/4" walks one part of the routes, so CI can run the parts at the same time. The routes are
    dealt one by one: neighbours (the views of one page) take a similar time, so the parts come out even. The
    settings checks are not tied to a route and run in the first part only. */
@@ -1019,31 +1022,36 @@ async function main() {
   const failures = [];
   let tested = 0, controls = 0, journeys = 0;
   try {
-    if (!withSettings) {
-      process.stdout.write('\n[' + APP + '] settings covered by part 1');
-    } else if (APP_CONFIG.ownSoundSettings) {
-      process.stdout.write('\n[' + APP + '] app-specific sound settings covered below');
-    } else {
-      await exerciseSoundSettings(browser, baseUrl);
-      process.stdout.write('\n[' + APP + '] sound settings OK');
-    }
-    if (withSettings) {
+    const said = text => process.stdout.write('\n[' + APP + '] ' + text);
+    if (SETTINGS_ONLY) {
       await exerciseFontSizeSettings(browser, baseUrl);
-      process.stdout.write('\n[' + APP + '] font-size settings OK');
+      said('font-size settings OK');
       await exerciseAppearanceSettings(browser, baseUrl);
-      process.stdout.write('\n[' + APP + '] theme/contrast/language settings OK');
-      await exerciseNativeSettings(browser, baseUrl);
-      process.stdout.write('\n[' + APP + '] native settings OK');
-    }
-    if (withSettings && process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
+      said('theme/contrast/language settings OK');
       await exerciseUnsupportedBrowserLanguage(browser, baseUrl);
-      process.stdout.write('\n[' + APP + '] fr-FR fallback OK');
+      said('fr-FR fallback OK');
+    } else if (!withSettings) {
+      said('settings covered by part 1');
+    } else {
+      /* What each app does its own way: its sounds, the text size an older version saved and its own data. */
+      if (APP_CONFIG.ownSoundSettings) {
+        said('app-specific sound settings covered below');
+      } else {
+        await exerciseSoundSettings(browser, baseUrl);
+        said('sound settings OK');
+      }
+      if (APP_CONFIG.fontSizePrefs) {
+        await exerciseFontSizeSettings(browser, baseUrl);
+        said('font-size settings OK');
+      }
+      await exerciseNativeSettings(browser, baseUrl);
+      said('native settings OK');
+      if (APP_CONFIG.aboutPage) {
+        await APP_CONFIG.aboutPage(browser, baseUrl);
+        said((APP_CONFIG.aboutLabel || 'about page') + ' OK');
+      }
     }
-    if (withSettings && APP_CONFIG.aboutPage && process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
-      await APP_CONFIG.aboutPage(browser, baseUrl);
-      process.stdout.write('\n[' + APP + '] ' + (APP_CONFIG.aboutLabel || 'about page') + ' OK');
-    }
-    const queue = process.env.UI_SMOKE_SETTINGS_ONLY === '1' ? [] : routes.slice();
+    const queue = SETTINGS_ONLY ? [] : routes.slice();
     await Promise.all(Array.from({ length: WORKERS }, async () => {
       for (let route = queue.shift(); route !== undefined; route = queue.shift()) {
         /* The line is written whole when the route ends: the routes finish in any order. */

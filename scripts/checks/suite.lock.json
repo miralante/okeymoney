@@ -33,7 +33,7 @@
     ".github/workflows/validate.yml": {
       "type": "copy",
       "from": "doc/templates/.github/workflows/validate.yml",
-      "id": "14eee8a79bdeaab6136d5b0d129aebbf9da69e83"
+      "id": "7e4fba90383acc92b58f5627870814b24185624b"
     },
     ".node-version": {
       "type": "copy",
@@ -56,11 +56,11 @@
     "CI-CD.md": {
       "type": "copy",
       "from": "CI-CD.md",
-      "id": "c2a0dc86be31a6b57148ffabe0aec9ef33a923c5"
+      "id": "01c271cc047df4562079fd3720ee36c4052d7aa5"
     },
     "CLAUDE.md": {
       "type": "reviewed",
-      "id": "9117ece49206ee95f6ce250a5841b2007c481982"
+      "id": "70108c859b04ca2e842b8d98899782cb6da871b4"
     },
     "CODE_OF_CONDUCT.es.md": {
       "type": "copy",
@@ -202,7 +202,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "f76298879df1da02b5578112bf695a421d28228f"
+      "id": "cbde6d16209cb0829ea70ef137d2cd0e60061014"
     },
     "doc/en/roles.md": {
       "type": "copy",
@@ -231,7 +231,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "f89e39dded8a0f3b704adcab4df7a81c0bb67b6f"
+      "id": "1ca9a7a9facba522e532429eb8075540077f2ea7"
     },
     "doc/es/roles.md": {
       "type": "copy",
@@ -268,15 +268,10 @@
       "from": "scripts/suite/suite-header-test.js",
       "id": "f57180606acf1ecb3fe1e1d1b5024e75f9f5c165"
     },
-    "scripts/browser/picker-smoke.js": {
-      "type": "copy",
-      "from": "scripts/suite/picker-smoke.js",
-      "id": "d5b5354124f404d56832a87c7cf5456a96a7afea"
-    },
     "scripts/browser/ui-smoke.js": {
       "type": "copy",
       "from": "scripts/suite/ui-smoke.js",
-      "id": "78826b31dd0cab78e0d447bd7a9bd0d63408b103"
+      "id": "04f1775ef3e255ac9d58765940c3e98eccf0b893"
     },
     "scripts/checks/check-achievement.js": {
       "type": "copy",
@@ -360,7 +355,7 @@
     "scripts/checks/validate.js": {
       "type": "copy",
       "from": "scripts/suite/validate.js",
-      "id": "edfece81950f5f205d72da276968a56100e204d2"
+      "id": "48c42743ca46a00a6cbf879540e09bd8b097a312"
     },
     "scripts/dev/serve.js": {
       "type": "copy",
@@ -370,7 +365,7 @@
     "tests/config.spec.js": {
       "type": "copy",
       "from": "scripts/suite/config.spec.js",
-      "id": "21dec02b43bfef59458a3b83b8bee7e1cc013423"
+      "id": "2fceef29558ea4deb9bfa1b29f4c6401db032d90"
     },
     "tests/header-problems.js": {
       "type": "copy",
@@ -390,7 +385,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "3df165421f1f8a01caad522b569d90ef2119683b"
+      "id": "c5c39395d4d14fc35cf38a94bdd6367e83c4ab0f"
     }
   }
 }
