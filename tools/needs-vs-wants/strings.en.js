@@ -31,7 +31,7 @@
       w18: '🛒 You need to buy food. The shop is nearby. You ask for it to be delivered.',
       w19: '🚰 You pay the water bill.',
       w20: '💡 You buy a light bulb because the one at home has blown.',
-      w21: '🪟 You repair a broken window so cold air does not come in.',
+      w21: '🔨 You repair a broken window so cold air does not come in.',
       w22: '🚌 You buy a travel pass to go to work.',
       w23: '☕ You can make coffee at home. You buy a coffee outside.',
       w24: '🕯️ You buy candles to decorate your room.',

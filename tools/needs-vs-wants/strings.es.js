@@ -31,7 +31,7 @@
       w18: '🛒 Necesitas comprar comida. La tienda está cerca. Pides que te la lleven a casa.',
       w19: '🚰 Pagas la factura del agua.',
       w20: '💡 Compras una bombilla porque la de casa se ha fundido.',
-      w21: '🪟 Reparas una ventana rota para que no entre frío.',
+      w21: '🔨 Reparas una ventana rota para que no entre frío.',
       w22: '🚌 Compras un abono de transporte para ir al trabajo.',
       w23: '☕ Puedes hacer café en casa. Compras un café fuera.',
       w24: '🕯️ Compras velas para decorar tu habitación.',

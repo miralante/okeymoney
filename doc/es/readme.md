@@ -60,7 +60,7 @@ Toca el botón del idioma (🇪🇸 o 🇬🇧) en la parte superior de la panta
 
 ## Ejemplo de uso
 
-Imagina que te han pagado esta semana. Abre **🫴 Recibir dinero**, elige "Trabajo", escribe `25`, confirma. El saldo de **💼 Mi dinero** se actualiza al instante. Luego compras el almuerzo: abre **🧾 Registrar gasto**, elige "Comida", escribe `6`, confirma. El saldo se actualiza otra vez. Al final de la semana, abre **📚 Movimientos recientes** y ves toda la semana de un vistazo.
+Imagina que te han pagado esta semana. Abre **💵 Recibir dinero**, elige "Trabajo", escribe `25`, confirma. El saldo de **💼 Mi dinero** se actualiza al instante. Luego compras el almuerzo: abre **🧾 Registrar gasto**, elige "Comida", escribe `6`, confirma. El saldo se actualiza otra vez. Al final de la semana, abre **📚 Movimientos recientes** y ves toda la semana de un vistazo.
 
 ---
 
@@ -70,7 +70,7 @@ Imagina que te han pagado esta semana. Abre **🫴 Recibir dinero**, elige "Trab
 
 El panel de saldo compartido. Un número — tu saldo actual — que todas las demás funciones leen y escriben. Ábrelo cuando quieras saber "¿cuánto tengo ahora?".
 
-### 🫴 Recibir dinero
+### 💵 Recibir dinero
 
 Registra paga extra, trabajo, regalos o devoluciones. Cada entrada se suma al saldo con una categoría y una fecha.
 

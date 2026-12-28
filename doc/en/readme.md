@@ -60,7 +60,7 @@ Tap the language button (🇪🇸 or 🇬🇧) at the top of the screen.
 
 ## Example of use
 
-Imagine you got paid this week. Open **🫴 Receive money**, choose "Work", type in `25`, and confirm. The balance on **💼 My money** updates immediately. Then you buy lunch: open **🧾 Record an expense**, choose "Food", type in `6`, confirm. The balance updates again. At the end of the week, open **📚 Recent movements** and see the whole week in one place.
+Imagine you got paid this week. Open **💵 Receive money**, choose "Work", type in `25`, and confirm. The balance on **💼 My money** updates immediately. Then you buy lunch: open **🧾 Record an expense**, choose "Food", type in `6`, confirm. The balance updates again. At the end of the week, open **📚 Recent movements** and see the whole week in one place.
 
 ---
 
@@ -70,7 +70,7 @@ Imagine you got paid this week. Open **🫴 Receive money**, choose "Work", type
 
 The shared balance dashboard. One number — your current balance — that every other feature reads and writes. Open it whenever you want to know "how much do I have right now?".
 
-### 🫴 Receive money
+### 💵 Receive money
 
 Record pocket money, work, gifts or refunds. Each entry is added to the balance with a category and a date.
 

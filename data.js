@@ -89,7 +89,7 @@ var DATA = {
   },
   {
     "id": "saving",
-    "icon": "🪙",
+    "icon": "🐷",
     "group": "organise",
     "activities": [
       "save-step-by-step"
@@ -203,7 +203,7 @@ var DATA = {
      one dispatcher implementation in app.js. */
   simulations: [
     { id: 'balance', catalogGroup: 'record', unitId: 'money', icon: '💶', group: 'organise', accent: 'acento', titleKey: 'blocks.simulation.balanceTitle', detailKey: 'blocks.simulation.balanceDetail', action: 'balance', variant: 'money' },
-    { id: 'income', catalogGroup: 'record', unitId: 'money', icon: '🫴', group: 'organise', accent: 'acento', titleKey: 'income.title', detailKey: 'income.instruction', action: 'income' },
+    { id: 'income', catalogGroup: 'record', unitId: 'money', icon: '💵', group: 'organise', accent: 'acento', titleKey: 'income.title', detailKey: 'income.instruction', action: 'income' },
     { id: 'goals', catalogGroup: 'record', unitId: 'money', icon: '🎯', group: 'organise', accent: 'acento-2', titleKey: 'blocks.simulation.goalsTitle', detailKey: 'goals.empty', action: 'goals', variant: 'goals' },
     { id: 'expense', catalogGroup: 'record', unitId: 'choices', icon: '🧾', group: 'buy', accent: 'acento-2', titleKey: 'blocks.simulation.expenseTitle', detailKey: 'blocks.simulation.expenseDetail', action: 'expense' },
     { id: 'plan', catalogGroup: 'shop', unitId: 'choices', icon: '🛒', group: 'buy', accent: 'acento-2', titleKey: 'blocks.simulation.planTitle', detailKey: 'blocks.simulation.planDetail', action: 'plan' },
@@ -339,7 +339,7 @@ var DATA = {
   ],
 
   incomeSources: [
-    { id: 'allowance', icon: '🫴' },
+    { id: 'allowance', icon: '💵' },
     { id: 'work', icon: '💼' },
     { id: 'gift', icon: '🎁' },
     { id: 'refund', icon: '↩️' }
