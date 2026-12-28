@@ -68,7 +68,7 @@
   line-height: var(--linea-base);
 }
 
-.activity > .scene {
+.activity .scene {
   min-height: calc(var(--tocable-xl) + var(--espacio-8));
   margin: 0;
   padding: var(--espacio-7) var(--espacio-6);
@@ -77,21 +77,22 @@
   box-shadow: var(--sombra-2);
 }
 
-.activity > .scene > p {
+.activity .scene > p {
   margin: var(--espacio-2) 0;
   color: var(--color-text);
   font-size: var(--texto-400);
   line-height: var(--linea-base);
 }
 
-.activity > .options {
+.activity .options {
   display: grid;
+  width: 100%;
   gap: var(--espacio-4);
   margin: var(--espacio-6) auto 0;
 }
 
-.activity > .options .btn,
-.activity > .options .option-btn {
+.activity .options .btn,
+.activity .options .option-btn {
   width: 100%;
 }
 
@@ -266,22 +267,21 @@
     font-size: var(--text-small);
   }
 
-  .activity > .scene {
+  .activity .scene {
     min-height: 120px;
     padding: var(--espacio-3) var(--espacio-2);
   }
 
-  .activity > .scene > p {
+  .activity .scene > p {
     margin: var(--espacio-1) 0;
-    font-size: var(--text-small);
   }
 
-  .activity > .options {
+  .activity .options {
     gap: var(--espacio-2);
     margin-top: var(--espacio-3);
   }
 
-  .activity > .options .option-btn {
+  .activity .options .option-btn {
     min-height: 76px;
     padding: var(--espacio-3) var(--espacio-2);
     font-size: var(--texto-400);
