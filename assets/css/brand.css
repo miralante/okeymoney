@@ -43,6 +43,4 @@
   --suite-main-max: var(--contenedor-max);
   --suite-main-gutter: var(--espacio-4);
   --suite-main-pad-block: var(--espacio-5) var(--espacio-6);
-  --suite-instruction-size: var(--texto-400);
-  --suite-instruction-gap: var(--espacio-4);
 }
