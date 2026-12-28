@@ -251,7 +251,7 @@
     "scripts/browser/contrast/measure.mjs": {
       "type": "copy",
       "from": "scripts/suite/contrast/measure.mjs",
-      "id": "5c828e46578e150c1262cfe4ea075cdf279eeb7f"
+      "id": "85e03cef6d5e0ec0ce2c46e0f18bf16f0a3ea2de"
     },
     "scripts/browser/header-test.js": {
       "type": "copy",
@@ -266,7 +266,7 @@
     "scripts/browser/ui-smoke.js": {
       "type": "copy",
       "from": "scripts/suite/ui-smoke.js",
-      "id": "1b16dfc25a2602c67b880b606055c58819fbff3d"
+      "id": "78826b31dd0cab78e0d447bd7a9bd0d63408b103"
     },
     "scripts/checks/check-achievement.js": {
       "type": "copy",

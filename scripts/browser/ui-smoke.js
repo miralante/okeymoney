@@ -26,6 +26,9 @@ const BASE_PATH = '/';
 const NAV_TIMEOUT = 15000;
 const SETTLE_MS = 120;
 const MAX_CONTROLS_PER_ROUTE = 180;
+/* Routes walked at the same time, each in its own context (its own storage and its own page). Two: CI and
+   validate.js already run two parts of the crawl side by side. */
+const WORKERS = Math.max(1, Number(process.env.UI_SMOKE_WORKERS) || 2);
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -812,6 +815,7 @@ async function exerciseControls(page) {
             href: node.getAttribute('href') || '',
             disabled: node.disabled === true || node.getAttribute('aria-disabled') === 'true',
             language: Boolean(node.matches('[data-locale], [data-lang], [data-locale-switch]')),
+            inDrawer: Boolean(node.closest('#accessibility-settings')),
           };
           if (item.tag === 'BUTTON') item.index = buttonIndex++;
           else if (item.tag === 'SUMMARY') item.index = summaryIndex++;
@@ -826,6 +830,9 @@ async function exerciseControls(page) {
       const identity = state + '|' + control.tag + '|' + control.id + '|' +
         control.href + '|' + control.text;
       if (seen.has(identity)) continue;
+      /* The gear leaves the drawer open, and its backdrop covers the page: the next click would close the
+         drawer and never reach its control. */
+      if (!control.inDrawer) await closeSettingsDrawer(page);
       const selector = control.tag === 'BUTTON' ? 'button:visible' :
         control.tag === 'SUMMARY' ? 'summary:visible' : 'a[href^="#"]:visible';
       const locator = page.locator(selector).nth(control.index);
@@ -1036,17 +1043,21 @@ async function main() {
       await APP_CONFIG.aboutPage(browser, baseUrl);
       process.stdout.write('\n[' + APP + '] ' + (APP_CONFIG.aboutLabel || 'about page') + ' OK');
     }
-    for (const route of (process.env.UI_SMOKE_SETTINGS_ONLY === '1' ? [] : routes)) {
-      process.stdout.write('\n[' + APP + '] ' + route + ' ');
-      try {
-        const result = await runRoute(browser, baseUrl, route);
-        tested += 1; controls += result.count; journeys += result.journeys;
-        process.stdout.write('OK (' + result.count + ' controls, ' + result.journeys + ' journeys)');
-      } catch (error) {
-        failures.push({ route, message: error.stack || error.message });
-        process.stdout.write('FAIL');
+    const queue = process.env.UI_SMOKE_SETTINGS_ONLY === '1' ? [] : routes.slice();
+    await Promise.all(Array.from({ length: WORKERS }, async () => {
+      for (let route = queue.shift(); route !== undefined; route = queue.shift()) {
+        /* The line is written whole when the route ends: the routes finish in any order. */
+        const line = '\n[' + APP + '] ' + route + ' ';
+        try {
+          const result = await runRoute(browser, baseUrl, route);
+          tested += 1; controls += result.count; journeys += result.journeys;
+          process.stdout.write(line + 'OK (' + result.count + ' controls, ' + result.journeys + ' journeys)');
+        } catch (error) {
+          failures.push({ route, message: error.stack || error.message });
+          process.stdout.write(line + 'FAIL');
+        }
       }
-    }
+    }));
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
