@@ -12,8 +12,8 @@
    field holds the languages that show each one, and today every language
    shows them all.
 
-   CSS classes (.money-token, .money-c1cent … .money-c2, .money-n5 …
-   .money-n50) live in assets/css/components.css.
+   CSS classes (.money-token, .money-coin-1-cent … .money-coin-2,
+   .money-note-5 … .money-note-50) live in assets/css/components.css.
    Load after feedback.js, before strings.<locale>.js.
    ========================================================================== */
 (function () {
@@ -51,18 +51,18 @@
   }, 'en');
 
   var CATALOG = [
-    { cents: 1,     css: 'money-c1cent', currencies: ['es', 'en'] },
-    { cents: 2,     css: 'money-c2cent', currencies: ['es', 'en'] },
-    { cents: 5,     css: 'money-c5',    currencies: ['es', 'en'] },
-    { cents: 10,    css: 'money-c10',   currencies: ['es', 'en'] },
-    { cents: 20,    css: 'money-c20',   currencies: ['es', 'en'] },
-    { cents: 50,    css: 'money-c50',   currencies: ['es', 'en'] },
-    { cents: 100,   css: 'money-c1',    currencies: ['es', 'en'] },
-    { cents: 200,   css: 'money-c2',    currencies: ['es', 'en'] },
-    { cents: 500,   css: 'money-n5',    currencies: ['es', 'en'] },
-    { cents: 1000,  css: 'money-n10',   currencies: ['es', 'en'] },
-    { cents: 2000,  css: 'money-n20',   currencies: ['es', 'en'] },
-    { cents: 5000,  css: 'money-n50',   currencies: ['es', 'en'] },
+    { cents: 1,     css: 'money-coin-1-cent', currencies: ['es', 'en'] },
+    { cents: 2,     css: 'money-coin-2-cent', currencies: ['es', 'en'] },
+    { cents: 5,     css: 'money-coin-5',    currencies: ['es', 'en'] },
+    { cents: 10,    css: 'money-coin-10',   currencies: ['es', 'en'] },
+    { cents: 20,    css: 'money-coin-20',   currencies: ['es', 'en'] },
+    { cents: 50,    css: 'money-coin-50',   currencies: ['es', 'en'] },
+    { cents: 100,   css: 'money-coin-1',    currencies: ['es', 'en'] },
+    { cents: 200,   css: 'money-coin-2',    currencies: ['es', 'en'] },
+    { cents: 500,   css: 'money-note-5',    currencies: ['es', 'en'] },
+    { cents: 1000,  css: 'money-note-10',   currencies: ['es', 'en'] },
+    { cents: 2000,  css: 'money-note-20',   currencies: ['es', 'en'] },
+    { cents: 5000,  css: 'money-note-50',   currencies: ['es', 'en'] },
   ];
 
   function info(cents, loc) {

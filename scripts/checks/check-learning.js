@@ -16,7 +16,7 @@ for (const locale of ['es', 'en']) {
   load('strings.'+locale+'.js', context);
   load('assets/js/money.js', context);
   check(()=>assert(context.App.money.format(230).includes('€')));
-  check(()=>assert.strictEqual(context.App.money.info(200).css,'money-c2'));
+  check(()=>assert.strictEqual(context.App.money.info(200).css,'money-coin-2'));
   check(()=>assert.strictEqual(context.App.money.info(25),undefined));
   check(()=>assert.strictEqual(context.App.money.breakdown(237).reduce((a,b)=>a+b,0),237));
   check(()=>assert.notStrictEqual(context.App.i18n.t('core.dataProtection'),'core.dataProtection'));
