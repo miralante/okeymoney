@@ -185,7 +185,7 @@
          la cabecera del tool). El saldo se redondea hacia abajo:
          1 token = 100 céntimos = 1 € de práctica. Pintamos solo el
          número entero; el emoji 💶 lo añade el CSS via ::before en
-         .suite-chrome-activity .practice-tokens. */
+         .suite-chrome-title .practice-tokens. */
       var tokens = $('#practiceTokens');
       if (tokens) {
         var n = Math.floor(App.wallet.balance() / 100);

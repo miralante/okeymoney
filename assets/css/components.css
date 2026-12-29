@@ -1255,7 +1255,7 @@
 }
 
 /* ==========================================================================
-   §3.Y Cabecera de herramientas (.suite-chrome-activity)
+   §3.Y Cabecera de herramientas (.suite-chrome-title)
 
    La cabecera de cada tool es la del bloque compartido suite-chrome: marca, menú
    y título en la fila del título; los controles (estrellas, contador y engranaje)
@@ -1266,7 +1266,7 @@
    El contador lo actualiza activity-runtime.js con el saldo de App.wallet (en
    céntimos, redondeado a enteros de 1 token = 1 €). El emoji 💶 lo añade CSS via ::before.
    ========================================================================== */
-/* La cabecera de cada tool (.suite-chrome-activity, su título y sus controles) es la del
+/* La cabecera de cada tool (.suite-chrome-title, su título y sus controles) es la del
    bloque compartido suite-chrome al final de este fichero: aquí no hay una segunda copia. */
 
 /* Tokens de práctica: pill con fondo verde claro, emoji 💶 aplicado por CSS,

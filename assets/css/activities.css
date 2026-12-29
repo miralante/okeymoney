@@ -38,7 +38,7 @@
 }
 
 /* The buttons and the footer sit outside .activity: they take the same column. */
-.container:has(> .activity) > .suite-chrome-flow,
+.container:has(> .activity) > .suite-chrome-actions,
 .container:has(> .activity) > .suite-chrome-footer {
   box-sizing: border-box;
   max-width: var(--contenedor-lectura);
@@ -257,7 +257,7 @@
     padding-top: var(--espacio-3);
   }
 
-  .activity .suite-chrome-activity {
+  .activity .suite-chrome-title {
     margin-bottom: var(--espacio-3);
   }
 
