@@ -46,7 +46,7 @@
     s5pista: 'Aunque parezca urgente, comprueba antes quién es. Hazlo por otro camino.',
     s6pista: 'Las gangas demasiado buenas suelen ser una trampa. Mejor quedar en persona y pagar seguro.',
 
-    /* Explanations — second mistake */
+    /* Explanations — shown with the right answer */
     s1expl: 'No gastes ese dinero ni lo devuelvas al número que te escribió. Avisa a tu banco. Si lo gastas, quizá tengas que devolverlo tú.',
     s2expl: 'Avisa a tu banco cuanto antes. Así será más fácil recuperar el dinero o parar el pago.',
     s3expl: 'Los bancos no envían enlaces por SMS para comprobar tus datos. Borra el mensaje. Si dudas, llama tú al banco con el número de tu tarjeta.',
