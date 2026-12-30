@@ -1337,14 +1337,6 @@
 }
 
 /* Neutral notice for a new achievement, shown once when an activity finishes. */
-.achievement-notice {
-  margin: var(--espacio-4) auto 0;
-  max-width: 560px;
-  font-weight: 700;
-  text-align: center;
-}
-.achievement-notice:empty { display: none; }
-
 /* Sort mode (activity-runtime sceneMode 'sort'): the scene is a card the
    person taps first; the boxes (option buttons) take it next. */
 .sort-card {
