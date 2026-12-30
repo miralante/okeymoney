@@ -12,7 +12,7 @@
     return value === (current.paidCents - current.costCents);
   }
 
-  /* explainAnswer: lo que se muestra cuando el usuario falla dos veces.
+  /* explainAnswer: lo que se muestra al acertar.
      Muestra el cálculo con el resultado correcto. */
   function explainAnswer(current) {
     var diff = current.paidCents - current.costCents;

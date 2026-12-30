@@ -195,7 +195,7 @@ takes care of:
 
 - Rendering the agent card (avatar + label + name).
 - Showing 3 shuffled option buttons.
-- Every mistake → hint, never the answer; right answer → explanation.
+- Every mistake → hint, never the answer (on the keypad the hint also says what to type); right answer → explanation.
 - After the last case: gives **one star** (every time the round is finished), credits the
   **practice wallet** via `App.wallet.credit(...)` (idempotent) and marks the activity as `done`.
 

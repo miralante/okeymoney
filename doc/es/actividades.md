@@ -199,7 +199,7 @@ se encarga de:
 
 - Pintar la tarjeta del agente (avatar + etiqueta + nombre).
 - Mostrar los 3 botones de opción barajados.
-- Cada fallo → pista, sin desvelar la respuesta; acierto → explicación.
+- Cada fallo → pista, sin desvelar la respuesta (en el teclado, la pista dice además qué escribir); acierto → explicación.
 - Tras el último caso: da **una estrella** (cada vez que se termina la ronda), acredita el
   **monedero de práctica** con `App.wallet.credit(...)` (idempotente) y marca la actividad como `done`.
 

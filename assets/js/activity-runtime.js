@@ -40,7 +40,8 @@
                         right answer comes from opts.explainAnswer(current)
                         — returns string.
 
-   Every wrong answer gets a hint, never the right answer; the explanation
+   Every wrong answer gets a hint, never the right answer, except on the
+   keypad: a typed amount cannot be found by ruling options out. The explanation
    (explanationKey, explainAnswer) comes with the right one. A finished round
    gives one star (App.stars), never an answer.
    ========================================================================== */
@@ -540,7 +541,8 @@
       hint.textContent = text;
     }
 
-    /* The same loop for sceneMode 'keypad': a hint on every miss, the explanation with the right answer. */
+    /* The same loop for sceneMode 'keypad': a hint on every miss (it says what to type),
+       the explanation with the right answer. */
     function onKeypadAnswer(value, current) {
       if (answerLocked) return;
       var feedback = $('#feedback');
@@ -561,10 +563,14 @@
       }
 
       App.feedback.encourage(feedback, App.i18n.t('fallo'));
-      showHint(current.hintKey
+      var hint = current.hintKey
         ? App.i18n.t(current.hintKey)
         : (App.i18n.has('core.challenge.hintSubtract') ? App.i18n.t('core.challenge.hintSubtract')
-          : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : '')));
+          : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : ''));
+      var expected = typeof current.answerCents === 'number'
+        ? current.answerCents
+        : current.paidCents - current.costCents;
+      showHint((hint ? hint + ' ' : '') + App.i18n.t('core.answerHint', { answer: App.money.format(expected) }));
       App.feedback.lockUntilAck($$('#options .keypad-key'), feedback, function () {
         if (submitBtn) submitBtn.disabled = false;
       });

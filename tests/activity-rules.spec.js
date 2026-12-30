@@ -1,5 +1,6 @@
 // The two rules of the shared activity runtime: a hint on every miss and never the
-// answer, and one star for a finished round, never for an answer.
+// answer (on the keypad the hint also says what to type), and one star for a finished
+// round, never for an answer.
 const { test, expect } = require('@playwright/test');
 
 const hint = (page) => page.locator('#hint');
@@ -48,7 +49,7 @@ test('the keypad gives a hint on every miss and the calculation only with the ri
   for (let miss = 0; miss < 2; miss++) {
     await type('1');
     await expect(hint(page)).not.toContainText('=');
-    await expect(hint(page)).toBeVisible();
+    await expect(hint(page)).toContainText(/(Escribe|Type): /);
     await understood(page).click();
   }
 
