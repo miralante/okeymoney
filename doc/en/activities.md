@@ -124,9 +124,9 @@ choose an extra? The cases cover food, housing, health, bills, transport,
 leisure, services, and purchases where a need is mixed with a personal
 choice. Each situation explains what problem appears if the purchase is
 missing and which part may only be a preference. The persona agent is always
-**Tú** or **Tu familia** because this decision is personal. The first wrong
-answer activates a question to help the person think; the second shows the
-explanation and the correct answer.
+**Tú** or **Tu familia** because this decision is personal. Every wrong
+answer activates a question to help the person think; the explanation shows
+with the right answer.
 
 ## 3. What do I buy first? (`tools/budget-first/`)
 
@@ -185,8 +185,8 @@ Each case is a single object inside the activity's `app.js`:
   escenaHtml: '<p>🍞 2 € · 🎮 30 € · 💧 1 €</p>',
   opciones: ['opAgua', 'opPan', 'opJuego'],  // 3 i18n keys, shuffled
   correctaIndex: 1,
-  pistaKey: 'b1pista',         // shown on first mistake
-  explicacionKey: 'b1expl'    // shown on second mistake + final reveal
+  pistaKey: 'b1pista',         // shown on every mistake
+  explicacionKey: 'b1expl'    // shown with the right answer
 }
 ```
 
@@ -195,9 +195,9 @@ takes care of:
 
 - Rendering the agent card (avatar + label + name).
 - Showing 3 shuffled option buttons.
-- First mistake → hint; second mistake → reveal the right option + explanation.
-- After the last case: credits the **practice wallet** via `App.wallet.credit(...)`
-  (idempotent) and marks the activity as `done`.
+- Every mistake → hint, never the answer; right answer → explanation.
+- After the last case: gives **one star** (every time the round is finished), credits the
+  **practice wallet** via `App.wallet.credit(...)` (idempotent) and marks the activity as `done`.
 
 ## Practice wallet
 

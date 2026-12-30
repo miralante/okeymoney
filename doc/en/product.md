@@ -102,9 +102,9 @@ declares as non-negotiable:
   returns it to the moment of the day it will be useful — the
   *transfer*.
 - **Socratic method**: faced with a decision, the person **chooses
-  first**; only if they fail are they offered **a hint** (first
-  failure) and, if they fail again, **the explanation** that
-  justifies the correct answer (second failure). They are never told
+  first**; every time they fail they are offered **a hint**, which
+  does not give the answer away; **the explanation** that justifies
+  the correct answer comes with the right answer. They are never told
   "incorrect" and nothing is taken from them: each mistake is one
   step closer to understanding, not punishment. This is the basis of
   the `hint → explanation → transfer` pattern the practice activities
@@ -117,17 +117,18 @@ The full Socratic anatomy, step by step:
    one clear, concrete question (not rhetorical, not decorative).
 2. **The person's decision**: 3–6 large options. The person chooses
    first.
-3. **Correct answer**: positive reinforcement
-   (`App.feedback.success` or `App.feedback.celebrate`), no redundant
-   copy.
-4. **First mistake**: encouragement message (`App.feedback.encourage`)
+3. **Every mistake**: encouragement message (`App.feedback.encourage`)
    + **a hint** (`App.feedback.lockUntilAck` or equivalent: reading
-   pause + continue button). The person chooses again.
-5. **Second mistake**: the correct option is highlighted; the
-   **explanation** that justifies why it is right is shown; advance.
-6. **Transfer**: on closing the round, one line connects what was
+   pause + continue button). The person chooses again, as many times
+   as they need. Failing never gives the answer.
+4. **Correct answer**: positive reinforcement
+   (`App.feedback.success`) and the **explanation** that justifies why
+   it is right.
+5. **Transfer**: on closing the round, one line connects what was
    learned to a real moment of the day when it will be useful (e.g.
    "you'll use this the next time you go to the bakery").
+6. **Star**: a finished round earns one star, also when it is
+   repeated. A single answer earns none.
 
 In v1's numeric flows (register expense, recount balance, create goal,
 add to goal) this pattern **is not applied literally** because they

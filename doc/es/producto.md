@@ -99,9 +99,9 @@ producto declara formalmente como innegociables:
   explícita que lo devuelve al momento del día en el que será útil
   — la *transferencia*.
 - **Método socrático**: ante una decisión, la persona **elige primero**,
-  y solo si falla se le ofrece **una pista** (primer fallo) y, si
-  vuelve a fallar, **la explicación** que justifica la respuesta
-  correcta (segundo fallo). Nunca se le dice "incorrecto" ni se le
+  y cada vez que falla se le ofrece **una pista**, sin desvelar la
+  respuesta; **la explicación** que justifica la respuesta correcta
+  llega al acertar. Nunca se le dice "incorrecto" ni se le
   resta nada: cada error es un paso más hacia la comprensión, no un
   castigo. Esta es la base del patrón `pista → explicación →
   transferencia` que ya usan las actividades de `tools/` — y que cualquier flujo futuro de práctica debe respetar.
@@ -112,17 +112,18 @@ La anatomía socrática completa, paso a paso, es:
    una pregunta clara y concreta (no retórica, no decorativa).
 2. **Decisión de la persona**: 3–6 opciones grandes. La persona elige
    primero.
-3. **Acierto**: refuerzo positivo (`App.feedback.success` o
-   `App.feedback.celebrate`), sin texto redundante.
-4. **Primer fallo**: mensaje de ánimo (`App.feedback.encourage`) +
+3. **Cada fallo**: mensaje de ánimo (`App.feedback.encourage`) +
    **una pista** (`App.feedback.lockUntilAck` o equivalente: pausa
-   de lectura y botón de continuar). La persona vuelve a elegir.
-5. **Segundo fallo**: la opción correcta se resalta; se muestra la
-   **explicación** que justifica por qué esa es la buena; se avanza.
-6. **Transferencia**: al cerrar la ronda, una frase conecta lo
+   de lectura y botón de continuar). La persona vuelve a elegir, sin
+   límite de intentos. La respuesta nunca se da por fallar.
+4. **Acierto**: refuerzo positivo (`App.feedback.success`) y la
+   **explicación** que justifica por qué esa es la buena.
+5. **Transferencia**: al cerrar la ronda, una frase conecta lo
    aprendido con un momento del día real en el que será útil (por
    ejemplo, "esto lo vas a usar la próxima vez que vayas a la
    panadería").
+6. **Estrella**: la ronda terminada gana una estrella, también al
+   repetirla. Una respuesta suelta no gana estrellas.
 
 En los flujos numéricos de la v1 (registrar gasto, recontar saldo,
 crear meta, aportar a meta) este patrón **no se aplica literalmente**

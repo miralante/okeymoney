@@ -1,6 +1,6 @@
 /* Okeymoney — the star counter.
-   One star for each answer that is right (App.stars.award, called by the
-   activity runtime). The total is kept with App.storage ('stars'), so the
+   One star for each finished round (App.stars.award, called by the
+   activity runtime when the round ends). The total is kept with App.storage ('stars'), so the
    gear reset clears it with the rest of the app's data. The counter and the
    goal line are painted with the suite's stars engine (stars-engine.js). */
 (function () {

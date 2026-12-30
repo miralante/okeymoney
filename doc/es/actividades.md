@@ -128,9 +128,8 @@ una cosa y eliges algo extra? Hay casos de comida, vivienda, salud, pagos,
 transporte, ocio, servicios y compras en las que una necesidad se mezcla con
 una elección personal. Cada situación explica qué problema aparece si falta
 la compra y qué parte puede ser solo una preferencia. El agente es siempre
-**Tú** o **Tu familia**, porque esta decisión es personal. El primer fallo
-activa una pregunta para ayudarte a pensar; el segundo muestra la explicación
-y la respuesta correcta.
+**Tú** o **Tu familia**, porque esta decisión es personal. Cada fallo
+activa una pregunta para ayudarte a pensar; la explicación sale al acertar.
 
 ## 3. ¿Qué compro primero? (`tools/budget-first/`)
 
@@ -189,8 +188,8 @@ Cada caso es un objeto dentro del `app.js` de la actividad:
   escenaHtml: '<p>🍞 2 € · 🎮 30 € · 💧 1 €</p>',
   opciones: ['opAgua', 'opPan', 'opJuego'],  // 3 claves i18n, barajadas
   correctaIndex: 1,
-  pistaKey: 'b1pista',         // se muestra en el primer fallo
-  explicacionKey: 'b1expl'    // se muestra en el segundo fallo + opción correcta
+  pistaKey: 'b1pista',         // se muestra en cada fallo
+  explicacionKey: 'b1expl'    // se muestra al acertar
 }
 ```
 
@@ -200,9 +199,9 @@ se encarga de:
 
 - Pintar la tarjeta del agente (avatar + etiqueta + nombre).
 - Mostrar los 3 botones de opción barajados.
-- Primer fallo → pista; segundo fallo → se revela la opción correcta + explicación.
-- Tras el último caso: acredita el **monedero de práctica** con `App.wallet.credit(...)`
-  (idempotente) y marca la actividad como `done`.
+- Cada fallo → pista, sin desvelar la respuesta; acierto → explicación.
+- Tras el último caso: da **una estrella** (cada vez que se termina la ronda), acredita el
+  **monedero de práctica** con `App.wallet.credit(...)` (idempotente) y marca la actividad como `done`.
 
 ## Monedero de práctica
 

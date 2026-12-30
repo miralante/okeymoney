@@ -36,9 +36,13 @@
                         runtime renders a numeric keypad inside #options,
                         a large display, and a "Check" button.
                         Correction is decided by opts.checkAnswer(value,
-                        current) — returns true/false. The 2nd hint and
-                        correct-answer reveal are decided by
-                        opts.explainAnswer(current) — returns string.
+                        current) — returns true/false. The explanation of a
+                        right answer comes from opts.explainAnswer(current)
+                        — returns string.
+
+   Every wrong answer gets a hint, never the right answer; the explanation
+   (explanationKey, explainAnswer) comes with the right one. A finished round
+   gives one star (App.stars), never an answer.
    ========================================================================== */
 (function () {
   'use strict';
@@ -67,8 +71,6 @@
   function run(opts) {
     var cases = [];
     var currentIndex = 0;
-    var attemptsOnCurrent = 0;
-    var totalAttempts = 0;
     var resolved = false;
     var answerLocked = false;
     /* The view on screen (renderDidactic or renderCurrentCase), so a language change can redraw it. */
@@ -405,7 +407,6 @@
           escena.appendChild(lbl2); escena.appendChild(compra);
         }
         renderKeypad(function (value) { onKeypadAnswer(value, current); });
-        attemptsOnCurrent = 0;
         return;
       } else if (sceneMarkup) {
         escena.innerHTML = sceneMarkup;
@@ -469,8 +470,6 @@
       if (sortMode) {
         $$('#options .option-btn').forEach(function (b) { b.disabled = true; });
       }
-
-      attemptsOnCurrent = 0;
     }
 
     /* A short line of guidance under the scene (sort mode). */
@@ -513,55 +512,37 @@
 
     function onAnswer(btn, chosenIdx, current) {
       if (answerLocked) return;
-      var hint = $('#hint');
       var feedback = $('#feedback');
       var allBtns = $$('#options .option-btn');
 
       if (chosenIdx === current.correctIndex) {
         btn.classList.add('correct');
-        hint.hidden = true;
-        hint.textContent = '';
+        showHint(current.explanationKey ? App.i18n.t(current.explanationKey) : '');
         App.feedback.markCorrect(btn, allBtns);
         addToBasket(btn.textContent);
         feedback.textContent = App.i18n.t('core.understood') + ' ✓';
         feedback.className = 'feedback success';
         App.feedback.success();
-        if (App.stars) App.stars.award();
         offerContinue();
         return;
       }
 
-      attemptsOnCurrent += 1;
-      totalAttempts += 1;
       btn.classList.add('encouraged');
       App.feedback.encourage(feedback, App.i18n.t('fallo'));
-
-      if (attemptsOnCurrent >= 2) {
-        allBtns.forEach(function (b) {
-          b.disabled = true;
-        });
-        hint.hidden = false;
-        hint.textContent = App.i18n.t(current.hintKey || 'pistaSigue');
-        App.feedback.lockUntilAck([], feedback, function () {
-          allBtns.forEach(function (b) {
-            if (Number(b.getAttribute('data-idx')) === current.correctIndex) b.classList.add('correct');
-          });
-          hint.textContent = App.i18n.t(current.explanationKey || current.hintKey || 'pistaSigue');
-          offerContinue();
-        });
-      } else {
-        hint.hidden = false;
-        hint.textContent = App.i18n.t(current.hintKey || 'pistaSigue');
-        App.feedback.lockUntilAck(allBtns, feedback);
-      }
+      showHint(App.i18n.t(current.hintKey || 'pistaSigue'));
+      App.feedback.lockUntilAck(allBtns, feedback);
     }
 
-    /* Socratic loop para sceneMode: 'keypad'. Mismo ritmo que onAnswer:
-       acierto → 700 ms y avanza; 1er fallo → pista; 2º fallo → explicación
-       con la response correcta visible y avanza. */
+    /* The line under the answers: the hint of a miss or the explanation of a right answer. */
+    function showHint(text) {
+      var hint = $('#hint');
+      hint.hidden = !text;
+      hint.textContent = text;
+    }
+
+    /* The same loop for sceneMode 'keypad': a hint on every miss, the explanation with the right answer. */
     function onKeypadAnswer(value, current) {
       if (answerLocked) return;
-      var hint = $('#hint');
       var feedback = $('#feedback');
       var submitBtn = $('#wizSubmit');
       if (submitBtn) submitBtn.disabled = true;
@@ -571,37 +552,22 @@
         : false;
 
       if (ok) {
+        showHint(typeof opts.explainAnswer === 'function' ? opts.explainAnswer(current) : '');
         feedback.textContent = App.i18n.t('core.understood') + ' ✓';
         feedback.className = 'feedback success';
         App.feedback.success();
-        if (App.stars) App.stars.award();
         offerContinue();
         return;
       }
 
-      attemptsOnCurrent += 1;
-      totalAttempts += 1;
       App.feedback.encourage(feedback, App.i18n.t('fallo'));
-
-      if (attemptsOnCurrent >= 2) {
-        hint.hidden = false;
-        hint.textContent = current.hintKey ? App.i18n.t(current.hintKey) : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : '');
-        App.feedback.lockUntilAck([], feedback, function () {
-          hint.textContent = typeof opts.explainAnswer === 'function'
-            ? opts.explainAnswer(current)
-            : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : '');
-          offerContinue();
-        });
-      } else {
-        hint.hidden = false;
-        hint.textContent = current.hintKey
-          ? App.i18n.t(current.hintKey)
-          : (App.i18n.has('core.challenge.hintSubtract') ? App.i18n.t('core.challenge.hintSubtract')
-            : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : ''));
-        App.feedback.lockUntilAck($$('#options .keypad-key'), feedback, function () {
-          if (submitBtn) submitBtn.disabled = false;
-        });
-      }
+      showHint(current.hintKey
+        ? App.i18n.t(current.hintKey)
+        : (App.i18n.has('core.challenge.hintSubtract') ? App.i18n.t('core.challenge.hintSubtract')
+          : (App.i18n.has('core.challenge.hint') ? App.i18n.t('core.challenge.hint') : '')));
+      App.feedback.lockUntilAck($$('#options .keypad-key'), feedback, function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
     }
 
     function offerContinue() {
@@ -618,6 +584,12 @@
           focusScene();
         }
       });
+    }
+
+    /* "Ya tienes X estrellas · A por las Y estrellas", for the achievement screen. */
+    function starLine() {
+      if (!App.stars || !window.ApptonomiaStars) return '';
+      return window.ApptonomiaStars.line(App.stars.total(), { t: App.i18n.t, reached: 'starsReached', goal: 'starsGoal' });
     }
 
     function finishActivity() {
@@ -648,6 +620,8 @@
         submitEl.style.display = 'none';
       }
 
+      /* One star for the finished round, also when it is repeated. The tokens only the first time. */
+      if (App.stars) App.stars.award();
       var already = App.wallet.activityStatus(opts.slug);
       if (!already || !already.done) {
         App.wallet.credit(opts.rewardCents, 'activity:' + opts.slug);
@@ -656,11 +630,11 @@
         feedback.textContent = App.i18n.t('completado') + ' +' +
           App.money.formatPractice(opts.rewardCents);
         feedback.className = 'feedback success';
-        App.feedback.celebrate(App.i18n.t('feedback.success'));
       } else {
         feedback.textContent = App.i18n.t('yaCompletada');
         feedback.className = 'feedback';
       }
+      App.feedback.celebrate(App.i18n.t('feedback.success'), undefined, starLine());
       refreshWalletChip();
       var transfer = document.createElement('p');
       transfer.textContent = App.i18n.t(opts.transferKey || 'objetivo');
@@ -679,8 +653,6 @@
       cases = opts.shuffleCases === false ? (opts.cases || opts.casos || []).slice() : shuffle(opts.cases || opts.casos || []);
       clearBasket();
       currentIndex = 0;
-      attemptsOnCurrent = 0;
-      totalAttempts = 0;
       resolved = false;
 
       var btnReiniciar = $('#btnRestart');
@@ -688,8 +660,6 @@
         btnReiniciar.addEventListener('click', function () {
           cases = opts.shuffleCases === false ? (opts.cases || opts.casos || []).slice() : shuffle(opts.cases || opts.casos || []);
           currentIndex = 0;
-          attemptsOnCurrent = 0;
-          totalAttempts = 0;
           btnReiniciar.hidden = true;
           /* If we ended in keypad mode, the submit was hidden by
              finishActivity(); recover it for the new round. */
