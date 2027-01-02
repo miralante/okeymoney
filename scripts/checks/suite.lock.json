@@ -119,7 +119,7 @@
     "assets/css/locale-picker.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/locale-picker.css",
-      "id": "5e6d1387afd34a58f7a96235a8a92e09fe2688bd"
+      "id": "76a1e4bf2094486ae763ce575df55c3ee5da839c"
     },
     "assets/css/suite-base.css": {
       "type": "copy",
@@ -164,17 +164,22 @@
     "assets/js/locale-picker.js": {
       "type": "copy",
       "from": "doc/templates/assets/js/locale-picker.js",
-      "id": "7f5c4d02daf5db17fe91980b1aa9d40551016612"
+      "id": "8856c7e46f9dc774549c8279eed283280b400cf7"
     },
     "assets/js/locale-settings.js": {
       "type": "copy",
       "from": "doc/templates/assets/js/locale-settings.js",
-      "id": "9ed473f858d6e9142279141a679427190352ffe3"
+      "id": "e5bfb19ff46989b865a3818cc225e387a3910525"
+    },
+    "assets/js/locale-strings.js": {
+      "type": "copy",
+      "from": "doc/templates/assets/js/locale-strings.js",
+      "id": "2b3066b7210ba9335787891787fdf030cc1c6445"
     },
     "assets/js/prepaint.js": {
       "type": "copy",
       "from": "scripts/suite/prepaint.js",
-      "id": "c9eb51f99f02fa47309098e4db2f8e9244172c58"
+      "id": "725278716f0d1dedc75a580c5fe425ec37b4e721"
     },
     "assets/js/stars-engine.js": {
       "type": "copy",
@@ -286,7 +291,7 @@
     "scripts/checks/check-config.js": {
       "type": "copy",
       "from": "scripts/suite/check-config.js",
-      "id": "57157f18a978c593c98c6c7374c49b73d15d6e56"
+      "id": "9f1619a2ded7ed0f89019e694225203d17a16b1a"
     },
     "scripts/checks/check-deploy.js": {
       "type": "copy",

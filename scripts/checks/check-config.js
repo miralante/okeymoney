@@ -71,8 +71,8 @@ const PROFILES = {
     },
     absolutePath: true,          // nested pages (/celebration/) need an absolute strings path
     personalReset: true,         // the drawer offers "personal data" reset: personalReset() must exist
-    // The app's own rows, moved into the drawer by the component. Each must exist in index.html
-    // after the #settingsExtra container.
+    // The app's own controls in the drawer. Each is declared in the config's rows, or written in
+    // index.html after the #settingsExtra container.
     drawerControls: ['btnHideLegend', 'btnHideNumpad', 'btnDimCelebration', 'btnKeySound',
       'btnErrorSound', 'btnFingerText', 'restMinutesInput', 'restMinutesUp', 'restMinutesDown',
       'btnShowTimer', 'btnHandContrast', 'btnClearAll'],
@@ -95,7 +95,7 @@ if (!configPath) {
 }
 const pickerJs = path.join(path.dirname(configPath), 'locale-picker.js');
 /* The shared picker and the drawer it loads: byte-identical copies of the template's. */
-const SHARED_PICKER_FILES = ['locale-picker.js', 'locale-settings.js'];
+const SHARED_PICKER_FILES = ['locale-picker.js', 'locale-settings.js', 'locale-strings.js'];
 const pickerCss = CSS_CANDIDATES.map((p) => path.join(ROOT, p)).find((f) => fs.existsSync(f));
 
 /* Strips block comments and line comments, so prose such as "No settingsHref: ..."
@@ -184,8 +184,8 @@ if (cfg) {
 }
 
 /* The app's own drawer rows: the container named by extraRowsId exists in index.html,
-   and each control listed in the profile sits after it (the component moves them into
-   the drawer). */
+   and each control listed in the profile is declared in the config's rows or sits after
+   the container (the component moves both into the drawer). */
 if (PROFILE.drawerControls) {
   const indexPath = path.join(ROOT, 'index.html');
   const html = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
@@ -195,8 +195,10 @@ if (PROFILE.drawerControls) {
   if (at === -1) {
     fail(`index.html: no #${containerId} container, so the drawer has none of the app's own rows`);
   } else {
+    const declared = ((cfg && cfg.rows) || []).filter((row) => row.type === 'toggle').map((row) => row.id);
     for (const id of PROFILE.drawerControls) {
       report.checks++;
+      if (declared.includes(id)) continue;
       const pos = html.indexOf(`id="${id}"`);
       if (pos === -1) fail(`index.html: drawer control #${id} is missing`);
       else if (pos < at) fail(`index.html: drawer control #${id} sits before #${containerId}`);

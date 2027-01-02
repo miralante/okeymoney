@@ -235,41 +235,49 @@ html:lang(en) [data-suite-lang]:not(:lang(en)) { display: none; }
 .locale-settings-trigger:focus-visible { border-color: var(--lp-accent, var(--accent, #1B6CA8)); }
 .locale-settings-trigger:focus-visible,
 .locale-settings-close:focus-visible,
-.locale-settings-options button:focus-visible { outline: 3px solid var(--lp-accent, var(--accent, #1B6CA8)); outline-offset: 2px; }
-.locale-settings-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  background: rgba(26, 26, 46, 0.38);
-  opacity: 0;
-  transition: opacity 0.16s ease;
-}
-.locale-settings-backdrop.is-open { opacity: 1; }
+.locale-settings-options button:focus-visible,
+.locale-settings-action:focus-visible { outline: 3px solid var(--lp-accent, var(--accent, #1B6CA8)); outline-offset: 2px; }
+/* A modal <dialog> pinned to the right edge: the resets undo the centred box that
+   browsers give it. Closed, it is not displayed. */
 .locale-settings-drawer {
   position: fixed;
-  z-index: 901;
-  top: 0;
-  right: 0;
+  inset: 0 0 0 auto;
+  margin: 0 0 0 auto;
   width: min(390px, 100vw);
+  max-width: 100vw;
   height: 100vh;
+  height: 100dvh;
+  max-height: none;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px;
   box-sizing: border-box;
   background: var(--color-surface, #FFFFFF);
   color: var(--color-text, #1A1A2E);
+  border: 0;
   border-left: 2px solid var(--color-border, #D8D2C8);
   box-shadow: -10px 0 28px rgba(26, 26, 46, 0.18);
   transform: translateX(100%);
-  visibility: hidden;
-  transition: transform 0.16s ease;
+  /* display and overlay keep the closed dialog painted while it slides out; a
+     browser without them closes it with no animation. */
+  transition: transform 0.16s ease, overlay 0.16s ease allow-discrete, display 0.16s ease allow-discrete;
 }
-.locale-settings-drawer.is-open { transform: translateX(0); visibility: visible; }
+.locale-settings-drawer[open] { transform: translateX(0); }
+@starting-style {
+  .locale-settings-drawer[open] { transform: translateX(100%); }
+}
+.locale-settings-drawer::backdrop { background: rgba(26, 26, 46, 0.38); }
+@media (prefers-reduced-motion: reduce) {
+  .locale-settings-drawer { transition: none; }
+}
 .locale-settings-drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .locale-settings-drawer h2 { margin: 0; font-size: 1.35em; }
 .locale-settings-close { min-width: 44px; min-height: 44px; border: 2px solid currentColor; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
 .locale-settings-drawer-body { display: grid; gap: 22px; margin-top: 26px; }
 .locale-settings-row { display: grid; gap: 10px; font-weight: 700; }
 .locale-settings-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.locale-settings-row p { margin: 0; font-weight: 400; }
+.locale-settings-action,
 .locale-settings-options button { min-height: 44px; padding: 8px 12px; border: 2px solid var(--color-border, #D8D2C8); border-radius: 10px; background: var(--color-surface, #FFFFFF); color: inherit; cursor: pointer; }
 .locale-settings-options button[aria-pressed="true"] { border-color: var(--lp-accent, var(--accent, #1B6CA8)); background: var(--accent-soft, #E3EEF6); }
 .locale-settings-check { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }

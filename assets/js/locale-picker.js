@@ -26,7 +26,8 @@
      dinámico ("Idioma: Español").
    - Panel con `role="listbox"`, opciones con `role="option"` y
      `aria-selected`.
-   - Cierre con Escape, click-fuera, o selección.
+   - Teclado: flechas, Inicio y Fin mueven; Intro o Espacio eligen.
+   - Cierre con Escape, Tab, click-fuera, o selección.
    - Foco se mantiene en el botón al cerrar.
 
    Visualmente:
@@ -100,12 +101,102 @@
   var _discoveredLocales = null;  /* populado por discoverLocales */
   var _activeLocale = null;        /* populado por discoverLocales */
 
-  /* El cajón del ⚙️ vive en locale-settings.js. Se carga junto a este script
-     (misma carpeta) y solo en las páginas que muestran ajustes. */
+  /* The texts (locale-strings.js) and the ⚙️ drawer (locale-settings.js) are loaded
+     from this script's folder. */
   var SELF_SRC = (document.currentScript && document.currentScript.src) || '';
-  var SETTINGS_SRC = cfg.settingsSrc ||
-    (SELF_SRC ? SELF_SRC.replace(/locale-picker\.js([?#].*)?$/, 'locale-settings.js') : 'locale-settings.js');
+  function sibling(name) {
+    return SELF_SRC ? SELF_SRC.replace(/locale-picker\.js([?#].*)?$/, name) : name;
+  }
+  var STRINGS_SRC = sibling('locale-strings.js');
+  var SETTINGS_SRC = cfg.settingsSrc || sibling('locale-settings.js');
   var settingsApi = null;
+
+  function currentLocale() {
+    var engine = window.App && window.App.i18n;
+    var loc = engine && typeof engine.locale === 'function' ? engine.locale() : '';
+    return String(loc || document.documentElement.lang || DEFAULT_LOCALE).slice(0, 2).toLowerCase();
+  }
+
+  /* The component's texts in the page's language. */
+  function copy(locale) {
+    var all = window.LocalePickerStrings || {};
+    return all[locale || currentLocale()] || all[DEFAULT_LOCALE] || all.en || {};
+  }
+
+  /* ============================================================
+     The app's own rows, declared in cfg.rows and drawn into #<extraRowsId>.
+     This runs while the script runs, so an app that loads the picker before its
+     own scripts finds the controls there. The component draws them and moves them
+     into the drawer; what each control does stays in the app (ids and classes).
+
+       { type: 'choice', label, groupLabel?, buttonClass, data, options: [{ value, label? , text? }], help? }
+       { type: 'toggle', label, id, aria?, help? }
+       { type: 'slot',   id }     an element of the page, moved here as it is
+       { type: 'note',   help }
+
+     label, groupLabel, aria and help are keys of the app's own dictionaries.
+     ============================================================ */
+  function appText(el, key, attr) {
+    var engine = window.App && window.App.i18n;
+    el.setAttribute(attr || 'data-i18n', key);
+    if (!engine || typeof engine.t !== 'function') return;
+    if (attr === 'data-i18n-aria') el.setAttribute('aria-label', engine.t(key));
+    else el.textContent = engine.t(key);
+  }
+
+  function element(tag, className) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (tag === 'button') el.type = 'button';
+    return el;
+  }
+
+  var rowBuilders = {
+    choice: function (row) {
+      var box = element('div', 'setting-row');
+      var label = box.appendChild(element('span', 'setting-label'));
+      appText(label, row.label);
+      var group = box.appendChild(element('span', 'text-group'));
+      group.setAttribute('role', 'group');
+      if (row.groupLabel) appText(group, row.groupLabel, 'data-i18n-aria');
+      else { label.id = 'setting-' + row.label; group.setAttribute('aria-labelledby', label.id); }
+      row.options.forEach(function (option) {
+        var button = group.appendChild(element('button', 'btn-icon ' + row.buttonClass));
+        button.setAttribute(row.data, option.value);
+        button.setAttribute('aria-pressed', 'false');
+        if (option.label) appText(button, option.label);
+        else button.textContent = option.text;
+      });
+      return box;
+    },
+    toggle: function (row) {
+      var box = element('div', 'setting-row');
+      appText(box.appendChild(element('span', 'setting-label')), row.label);
+      var button = box.appendChild(element('button', 'btn-icon'));
+      button.id = row.id;
+      button.setAttribute('aria-pressed', 'false');
+      if (row.aria) appText(button, row.aria, 'data-i18n-aria');
+      return box;
+    },
+    slot: function (row) { return document.getElementById(row.id); },
+    note: function () { return null; }
+  };
+
+  function renderAppRows() {
+    var host = EXTRA_ROWS_ID && document.getElementById(EXTRA_ROWS_ID);
+    if (!host || !cfg.rows) return;
+    cfg.rows.forEach(function (row) {
+      var box = rowBuilders[row.type](row);
+      if (row.help) {
+        var help = element('p', 'locale-settings-help');
+        appText(help, row.help);
+        if (box) box.appendChild(help);
+        else box = help;
+      }
+      if (box) host.appendChild(box);
+    });
+  }
+  renderAppRows();
 
   function settingsEnv() {
     return {
@@ -113,16 +204,16 @@
       EXTRA_ROWS_ID: EXTRA_ROWS_ID, LANGUAGE_IN_DRAWER: LANGUAGE_IN_DRAWER,
       SETTINGS_KEY: SETTINGS_KEY, SOUND_SETTINGS_KEY: SOUND_SETTINGS_KEY,
       SOUND_SETTINGS_ENABLED: SOUND_SETTINGS_ENABLED, RESET_PREFIX: RESET_PREFIX,
-      TEXT_BASE_TOKEN: TEXT_BASE_TOKEN
+      TEXT_BASE_TOKEN: TEXT_BASE_TOKEN, copy: copy
     };
   }
 
-  function loadSettingsModule(done) {
-    if (window.LocalePickerSettings) { done(); return; }
+  function loadScript(src, ready, done) {
+    if (ready()) { done(); return; }
     var script = document.createElement('script');
-    script.src = SETTINGS_SRC;
+    script.src = src;
     script.onload = done;
-    script.onerror = done; /* sin el cajón, el idioma sigue funcionando */
+    script.onerror = done; /* without the drawer, the language still works */
     document.head.appendChild(script);
   }
 
@@ -157,7 +248,7 @@
   };
 
   function buildSettingsDrawer() {
-    if (!window.LocalePickerSettings) return;
+    if (!window.LocalePickerSettings || !window.LocalePickerStrings) return;
     settingsApi = window.LocalePickerSettings.create(settingsEnv());
     settingsApi.build();
   }
@@ -238,7 +329,7 @@
     btn.className = 'locale-picker-btn';
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Idioma: ' + activeLabel);
+    btn.setAttribute('aria-label', (copy(active).pickerLabel || '') + activeLabel);
     btn.innerHTML = '<span class="locale-picker-current">' + active.toUpperCase() + '</span>' +
                      '<svg class="locale-picker-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">' +
                      '<path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -248,13 +339,15 @@
     var panel = document.createElement('ul');
     panel.className = 'locale-picker-panel';
     panel.setAttribute('role', 'listbox');
-    panel.setAttribute('aria-label', 'Idiomas disponibles');
+    panel.setAttribute('aria-label', copy(active).pickerList || '');
 
     locales.forEach(function (loc) {
       var label = nativeLabel(loc);
       var li = document.createElement('li');
       li.setAttribute('role', 'option');
       li.setAttribute('data-locale', loc);
+      li.setAttribute('tabindex', '-1');
+      li.setAttribute('lang', loc);
       if (loc === active) li.setAttribute('aria-selected', 'true');
       li.innerHTML = '<span class="locale-picker-code">' + loc.toUpperCase() + '</span>' +
                      '<span class="locale-picker-name">' + label + '</span>';
@@ -265,31 +358,64 @@
     root.appendChild(btn);
     root.appendChild(panel);
 
-    /* Eventos */
-    btn.addEventListener('click', function () { toggle(panel, btn); });
-    panel.addEventListener('click', function (e) {
-      var li = e.target.closest('li[data-locale]');
-      if (!li) return;
+    /* Events. The list works as a listbox: arrows, Home and End move, Enter or
+       Space choose, Escape and Tab close it. */
+    function choose(li) {
       var chosen = li.getAttribute('data-locale');
       close(panel, btn);
       apply(chosen, active);
+    }
+    function options() { return Array.prototype.slice.call(panel.querySelectorAll('li[data-locale]')); }
+    btn.addEventListener('click', function () { toggle(panel, btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      open(panel, btn);
+    });
+    panel.addEventListener('click', function (e) {
+      var li = e.target.closest('li[data-locale]');
+      if (li) choose(li);
+    });
+    panel.addEventListener('keydown', function (e) {
+      var items = options();
+      var at = items.indexOf(document.activeElement);
+      var to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (to !== undefined) {
+        e.preventDefault();
+        items[(to + items.length) % items.length].focus();
+      } else if ((e.key === 'Enter' || e.key === ' ') && at !== -1) {
+        e.preventDefault();
+        choose(items[at]);
+      } else if (e.key === 'Tab') {
+        close(panel, btn);
+      }
+    });
+    /* Escape closes the list only: preventDefault keeps the drawer, a modal
+       dialog, open, and stopPropagation keeps the app's own handlers out. */
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !panel.classList.contains('is-open')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      close(panel, btn);
     });
     document.addEventListener('click', function (e) {
       if (!root.contains(e.target)) close(panel, btn);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close(panel, btn);
     });
   }
 
   function open(panel, btn) {
     panel.classList.add('is-open');
     btn.setAttribute('aria-expanded', 'true');
+    var selected = panel.querySelector('[aria-selected="true"]') || panel.querySelector('li');
+    if (selected) selected.focus();
   }
+  /* The focus goes back to the button only when it was in the list. */
   function close(panel, btn) {
+    if (!panel.classList.contains('is-open')) return;
+    var hadFocus = panel.contains(document.activeElement) || document.activeElement === btn;
     panel.classList.remove('is-open');
     btn.setAttribute('aria-expanded', 'false');
-    btn.focus();
+    if (hadFocus) btn.focus();
   }
   function toggle(panel, btn) {
     if (panel.classList.contains('is-open')) close(panel, btn);
@@ -344,7 +470,9 @@
     var btn = document.querySelector('.locale-picker-btn');
     if (btn) {
       btn.querySelector('.locale-picker-current').textContent = chosen.toUpperCase();
-      btn.setAttribute('aria-label', 'Idioma: ' + (nativeLabel(chosen)));
+      btn.setAttribute('aria-label', (copy(chosen).pickerLabel || '') + nativeLabel(chosen));
+      var list = document.querySelector('.locale-picker-panel');
+      if (list) list.setAttribute('aria-label', copy(chosen).pickerList || '');
     }
     if (settingsApi) settingsApi.refresh();
     document.querySelectorAll('.locale-picker-panel li[data-locale]').forEach(function (li) {
@@ -404,8 +532,13 @@
          fila de idioma va dentro del cajón, ya ha movido #locale-picker
          allí: buildUI() lo rellena donde esté. */
       var showLanguage = function () { buildUI(locales, current); };
-      if (ENABLE_SETTINGS) loadSettingsModule(function () { buildSettingsDrawer(); showLanguage(); });
-      else showLanguage();
+      loadScript(STRINGS_SRC, function () { return !!window.LocalePickerStrings; }, function () {
+        if (!ENABLE_SETTINGS) { showLanguage(); return; }
+        loadScript(SETTINGS_SRC, function () { return !!window.LocalePickerSettings; }, function () {
+          buildSettingsDrawer();
+          showLanguage();
+        });
+      });
     });
   }
 

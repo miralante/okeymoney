@@ -7,7 +7,9 @@
    Load it as a plain <script src> (no defer, no async) in <head>, before the
    stylesheets and before the engine. It sets <html lang>, and the page title and
    meta description when the app configures them, before the first paint. The
-   engine translates the text when it loads.
+   engine translates the text when it loads. It also sets data-theme from the
+   choice saved by the settings drawer, so a dark or high-contrast page does not
+   flash light.
 
    Its settings are data attributes on its own <script> tag, so the file is the
    same in every app and the CSP stays script-src 'self' (no inline code):
@@ -72,6 +74,16 @@
     }
     return '';
   }
+
+  /* The drawer saves under "<storage key>:accessibility" (locale-settings.js). With
+     nothing saved the attribute is left alone. */
+  try {
+    var look = JSON.parse(localStorage.getItem(storageKey + ':accessibility') || 'null');
+    if (look) {
+      var theme = look.contrast === true ? 'contrast' : (look.theme === 'dark' ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+  } catch (e) { /* storage off or unreadable */ }
 
   var engine = window.App && App.i18n ? App.i18n : null;
   var locale = engine && typeof engine.locale === 'function'
