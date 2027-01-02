@@ -201,6 +201,8 @@ for (const { url, kind, status, text, reads } of COMMON_PAGES) {
     page.on('response', (r) => { if (r.status() >= 400 && !r.request().isNavigationRequest()) errors.push(`${r.status()} ${r.url()}`); });
     const response = await page.goto(url);
     expect(response.status()).toBe(status);
+    /* The gear is built after the load, once the languages are known: wait for it before reading the page. */
+    await expect(page.locator('.suite-chrome-header .locale-settings-trigger')).toBeVisible();
     expect(await partProblems(page, kind), 'missing parts').toEqual([]);
     if (text) await expect(page.locator(text)).toHaveText(reads, { useInnerText: true });
     /* The skip link may be written by the page itself: it must be one, lead to the page and be seen on focus. */

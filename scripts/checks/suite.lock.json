@@ -405,7 +405,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "c046c74f4e5f65ddc436738b0a9f096fa8610690"
+      "id": "256b77077fc0226857c828012a0ce6abea88b77d"
     }
   }
 }
