@@ -140,7 +140,8 @@ async function languageLocator(page, language) {
        before the click, which is when it may be needed. `exerciseLanguages()` closes it
        in its `finally`. */
     const drawer = page.locator('#accessibility-settings');
-    if (await drawer.count() && !await drawer.isVisible().catch(() => false)) {
+    /* `open`, not isVisible(): a closed drawer stays painted while it slides out. */
+    if (await drawer.count() && !await drawer.evaluate(node => node.open).catch(() => false)) {
       await page.locator('.locale-settings-trigger').click();
       await drawer.waitFor({ state: 'visible', timeout: 5000 });
     }
@@ -166,8 +167,10 @@ async function languageLocator(page, language) {
    functions that follow in runRoute() would run into it, failing far from the cause. */
 async function closeSettingsDrawer(page) {
   const drawer = page.locator('#accessibility-settings');
-  if (!await drawer.count() || !await drawer.isVisible().catch(() => false)) return;
-  await drawer.locator('[data-settings-close]').click().catch(() => {});
+  if (!await drawer.count()) return;
+  if (await drawer.evaluate(node => node.open).catch(() => false)) {
+    await drawer.locator('[data-settings-close]').click().catch(() => {});
+  }
   await drawer.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
 }
 
